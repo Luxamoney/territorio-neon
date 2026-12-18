@@ -1,0 +1,5374 @@
+{
+ "versao": "lote3",
+ "nota": "Lote 3: 389 perguntas, 13 temas, dificuldade 1-3 (Marcos gerou, Clovis conferiu os fatos).",
+ "categorias": [
+  "Futebol",
+  "TV e Novela",
+  "Games",
+  "Internet e Memes",
+  "Música",
+  "Artes",
+  "Tecnologia",
+  "Mundo",
+  "Matemática",
+  "História",
+  "Geografia",
+  "Ciências",
+  "Fatos Curiosos",
+  "Esportes",
+  "Cinema e Séries"
+ ],
+ "perguntas": [
+  {
+   "id": "FUT01",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual seleção ganhou mais Copas do Mundo masculinas?",
+   "opcoes": [
+    "Brasil",
+    "Alemanha",
+    "Itália",
+    "Argentina"
+   ],
+   "resposta": "Brasil"
+  },
+  {
+   "id": "FUT02",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em que ano o Brasil conquistou o pentacampeonato?",
+   "opcoes": [
+    "1994",
+    "1998",
+    "2002",
+    "2006"
+   ],
+   "resposta": "2002"
+  },
+  {
+   "id": "FUT03",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual clube é chamado de \"Timão\"?",
+   "opcoes": [
+    "Palmeiras",
+    "Corinthians",
+    "Santos",
+    "Grêmio"
+   ],
+   "resposta": "Corinthians"
+  },
+  {
+   "id": "FUT04",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em qual clube brasileiro Pelé jogou a maior parte da carreira?",
+   "opcoes": [
+    "Santos",
+    "Flamengo",
+    "São Paulo",
+    "Botafogo"
+   ],
+   "resposta": "Santos"
+  },
+  {
+   "id": "FUT05",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em que ano aconteceu o 7 a 1 da Alemanha sobre o Brasil?",
+   "resposta": "2014",
+   "opcoes": [
+    "2010",
+    "2014",
+    "2018",
+    "2006"
+   ]
+  },
+  {
+   "id": "FUT06",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Onde o Brasil ganhou sua primeira Copa do Mundo, em 1958?",
+   "opcoes": [
+    "Suécia",
+    "Chile",
+    "México",
+    "Inglaterra"
+   ],
+   "resposta": "Suécia"
+  },
+  {
+   "id": "TV01",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual emissora exibe o Jornal Nacional?",
+   "opcoes": [
+    "SBT",
+    "Record",
+    "Globo",
+    "Band"
+   ],
+   "resposta": "Globo"
+  },
+  {
+   "id": "TV02",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "A série \"Chaves\" foi criada em qual país?",
+   "opcoes": [
+    "Espanha",
+    "México",
+    "Argentina",
+    "Colômbia"
+   ],
+   "resposta": "México"
+  },
+  {
+   "id": "TV03",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual é o nome da vilã de \"Avenida Brasil\"?",
+   "opcoes": [
+    "Nazaré",
+    "Carminha",
+    "Odete Roitman",
+    "Flora"
+   ],
+   "resposta": "Carminha"
+  },
+  {
+   "id": "TV04",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Odete Roitman é a vilã de qual novela?",
+   "opcoes": [
+    "Vale Tudo",
+    "Senhora do Destino",
+    "A Favorita",
+    "Avenida Brasil"
+   ],
+   "resposta": "Vale Tudo"
+  },
+  {
+   "id": "TV05",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em que ano estreou o primeiro Big Brother Brasil?",
+   "resposta": "2002",
+   "opcoes": [
+    "2000",
+    "2002",
+    "2005",
+    "1999"
+   ]
+  },
+  {
+   "id": "TV06",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem comandou o \"Domingão\" na Globo de 1989 a 2021?",
+   "opcoes": [
+    "Gugu",
+    "Faustão",
+    "Luciano Huck",
+    "Silvio Santos"
+   ],
+   "resposta": "Faustão"
+  },
+  {
+   "id": "GAM01",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual empresa criou o personagem Mario?",
+   "opcoes": [
+    "Sega",
+    "Sony",
+    "Nintendo",
+    "Capcom"
+   ],
+   "resposta": "Nintendo"
+  },
+  {
+   "id": "GAM02",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em Minecraft, qual criatura verde explode quando chega perto?",
+   "opcoes": [
+    "Zumbi",
+    "Creeper",
+    "Enderman",
+    "Slime"
+   ],
+   "resposta": "Creeper"
+  },
+  {
+   "id": "GAM03",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é o nome do herói de \"The Legend of Zelda\"?",
+   "opcoes": [
+    "Zelda",
+    "Link",
+    "Ganon",
+    "Navi"
+   ],
+   "resposta": "Link"
+  },
+  {
+   "id": "GAM04",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em Among Us, como se chama quem sabota a nave?",
+   "opcoes": [
+    "Traidor",
+    "Impostor",
+    "Espião",
+    "Sabotador"
+   ],
+   "resposta": "Impostor"
+  },
+  {
+   "id": "GAM05",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em que ano o primeiro PlayStation foi lançado no Japão?",
+   "resposta": "1994",
+   "opcoes": [
+    "1990",
+    "1994",
+    "1998",
+    "2000"
+   ]
+  },
+  {
+   "id": "GAM06",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual destes jogos foi lançado primeiro?",
+   "opcoes": [
+    "Pong",
+    "Super Mario Bros.",
+    "Minecraft",
+    "Fortnite"
+   ],
+   "resposta": "Pong"
+  },
+  {
+   "id": "NET01",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual rede social tinha um passarinho azul como logo antes de virar X?",
+   "opcoes": [
+    "Facebook",
+    "Twitter",
+    "Instagram",
+    "Orkut"
+   ],
+   "resposta": "Twitter"
+  },
+  {
+   "id": "NET02",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "O meme \"Nazaré confusa\" mostra qual atriz?",
+   "opcoes": [
+    "Renata Sorrah",
+    "Regina Duarte",
+    "Glória Pires",
+    "Susana Vieira"
+   ],
+   "resposta": "Renata Sorrah"
+  },
+  {
+   "id": "NET03",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual música é usada no \"Rickroll\"?",
+   "opcoes": [
+    "Take On Me",
+    "Never Gonna Give You Up",
+    "Africa",
+    "Billie Jean"
+   ],
+   "resposta": "Never Gonna Give You Up"
+  },
+  {
+   "id": "NET04",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em que ano o YouTube foi criado?",
+   "resposta": "2005",
+   "opcoes": [
+    "1999",
+    "2005",
+    "2008",
+    "2010"
+   ]
+  },
+  {
+   "id": "NET05",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual rede social, febre no Brasil nos anos 2000, tinha \"comunidades\" e \"depoimentos\"?",
+   "opcoes": [
+    "Orkut",
+    "MySpace",
+    "Fotolog",
+    "Hi5"
+   ],
+   "resposta": "Orkut"
+  },
+  {
+   "id": "MUS01",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem compôs \"Garota de Ipanema\" com Vinicius de Moraes?",
+   "opcoes": [
+    "Tom Jobim",
+    "Chico Buarque",
+    "Caetano Veloso",
+    "João Gilberto"
+   ],
+   "resposta": "Tom Jobim"
+  },
+  {
+   "id": "MUS02",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem é conhecida como \"Rainha dos Baixinhos\"?",
+   "opcoes": [
+    "Angélica",
+    "Eliana",
+    "Xuxa",
+    "Mara Maravilha"
+   ],
+   "resposta": "Xuxa"
+  },
+  {
+   "id": "MUS03",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "De qual cidade eram os Mamonas Assassinas?",
+   "opcoes": [
+    "Guarulhos",
+    "Campinas",
+    "Santos",
+    "Osasco"
+   ],
+   "resposta": "Guarulhos"
+  },
+  {
+   "id": "MUS04",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quantas cordas tem um violão comum?",
+   "resposta": "6",
+   "opcoes": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ]
+  },
+  {
+   "id": "MUS05",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual ritmo nasceu em Pernambuco e é dançado com sombrinha colorida?",
+   "opcoes": [
+    "Frevo",
+    "Samba",
+    "Forró",
+    "Axé"
+   ],
+   "resposta": "Frevo"
+  },
+  {
+   "id": "ART01",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem pintou a Mona Lisa?",
+   "opcoes": [
+    "Michelangelo",
+    "Leonardo da Vinci",
+    "Rafael",
+    "Van Gogh"
+   ],
+   "resposta": "Leonardo da Vinci"
+  },
+  {
+   "id": "ART02",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quem pintou o \"Abaporu\"?",
+   "opcoes": [
+    "Anita Malfatti",
+    "Tarsila do Amaral",
+    "Di Cavalcanti",
+    "Portinari"
+   ],
+   "resposta": "Tarsila do Amaral"
+  },
+  {
+   "id": "ART03",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem escreveu \"Dom Casmurro\"?",
+   "opcoes": [
+    "José de Alencar",
+    "Machado de Assis",
+    "Jorge Amado",
+    "Clarice Lispector"
+   ],
+   "resposta": "Machado de Assis"
+  },
+  {
+   "id": "ART04",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Em que ano o Cristo Redentor foi inaugurado?",
+   "resposta": "1931",
+   "opcoes": [
+    "1908",
+    "1931",
+    "1950",
+    "1965"
+   ]
+  },
+  {
+   "id": "TEC01",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem fundou a Microsoft com Paul Allen?",
+   "opcoes": [
+    "Steve Jobs",
+    "Bill Gates",
+    "Mark Zuckerberg",
+    "Elon Musk"
+   ],
+   "resposta": "Bill Gates"
+  },
+  {
+   "id": "TEC02",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quantos bits tem um byte?",
+   "resposta": "8",
+   "opcoes": [
+    "4",
+    "8",
+    "16",
+    "32"
+   ]
+  },
+  {
+   "id": "TEC03",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em que ano foi lançado o primeiro iPhone?",
+   "resposta": "2007",
+   "opcoes": [
+    "2003",
+    "2007",
+    "2010",
+    "2012"
+   ]
+  },
+  {
+   "id": "TEC04",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual peça do computador é chamada de \"cérebro\"?",
+   "opcoes": [
+    "Memória RAM",
+    "Processador",
+    "Placa de vídeo",
+    "Fonte"
+   ],
+   "resposta": "Processador"
+  },
+  {
+   "id": "MUN01",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual é a capital da Austrália?",
+   "opcoes": [
+    "Sydney",
+    "Melbourne",
+    "Canberra",
+    "Perth"
+   ],
+   "resposta": "Canberra"
+  },
+  {
+   "id": "MUN02",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é o maior oceano do mundo?",
+   "opcoes": [
+    "Atlântico",
+    "Índico",
+    "Pacífico",
+    "Ártico"
+   ],
+   "resposta": "Pacífico"
+  },
+  {
+   "id": "MUN03",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quantos estados tem o Brasil, sem contar o Distrito Federal?",
+   "resposta": "26",
+   "opcoes": [
+    "24",
+    "26",
+    "27",
+    "30"
+   ]
+  },
+  {
+   "id": "MUN04",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual a altura aproximada do Monte Everest?",
+   "resposta": "8.849 m",
+   "opcoes": [
+    "6.962 m",
+    "7.546 m",
+    "8.849 m",
+    "9.120 m"
+   ]
+  },
+  {
+   "id": "MUN05",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual país tem a maior população do mundo, segundo a ONU (2023)?",
+   "opcoes": [
+    "China",
+    "Índia",
+    "Estados Unidos",
+    "Indonésia"
+   ],
+   "resposta": "Índia"
+  },
+  {
+   "id": "MUN06",
+   "categoria": "Mundo",
+   "formato": "falsa",
+   "dificuldade": 1,
+   "pergunta": "Qual destas frases é falsa?",
+   "opcoes": [
+    "O Sol é uma estrela",
+    "A capital do Canadá é Toronto",
+    "O Brasil faz fronteira com a Argentina"
+   ],
+   "resposta": "A capital do Canadá é Toronto"
+  },
+  {
+   "id": "FUT07",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quantos jogadores cada time tem em campo numa partida oficial de futebol?",
+   "opcoes": [
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "resposta": "11"
+  },
+  {
+   "id": "FUT08",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual clube é conhecido como \"Mengão\"?",
+   "opcoes": [
+    "Fluminense",
+    "Flamengo",
+    "Vasco",
+    "Botafogo"
+   ],
+   "resposta": "Flamengo"
+  },
+  {
+   "id": "FUT09",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em que país foi disputada a Copa do Mundo de 2014?",
+   "opcoes": [
+    "Brasil",
+    "Alemanha",
+    "Rússia",
+    "África do Sul"
+   ],
+   "resposta": "Brasil"
+  },
+  {
+   "id": "FUT10",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual jogador argentino é famoso pela \"mão de Deus\" na Copa de 1986?",
+   "opcoes": [
+    "Messi",
+    "Maradona",
+    "Batistuta",
+    "Riquelme"
+   ],
+   "resposta": "Maradona"
+  },
+  {
+   "id": "TV07",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em \"Chaves\", onde o personagem Chaves costuma se esconder?",
+   "opcoes": [
+    "No armário",
+    "No barril",
+    "Debaixo da escada",
+    "Na fonte"
+   ],
+   "resposta": "No barril"
+  },
+  {
+   "id": "TV08",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual apresentador ficou famoso pelo bordão \"Quem quer dinheiro?\"",
+   "opcoes": [
+    "Gugu",
+    "Silvio Santos",
+    "Faustão",
+    "Raul Gil"
+   ],
+   "resposta": "Silvio Santos"
+  },
+  {
+   "id": "TV09",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual canal de TV foi fundado por Silvio Santos?",
+   "opcoes": [
+    "Globo",
+    "Record",
+    "SBT",
+    "Band"
+   ],
+   "resposta": "SBT"
+  },
+  {
+   "id": "TV10",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Como se chama o apresentador do BBB que comandou o programa de 2002 a 2016?",
+   "opcoes": [
+    "Tiago Leifert",
+    "Pedro Bial",
+    "Tadeu Schmidt",
+    "Marcos Mion"
+   ],
+   "resposta": "Pedro Bial"
+  },
+  {
+   "id": "GAM07",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é o nome do ouriço azul mascote da Sega?",
+   "opcoes": [
+    "Sonic",
+    "Knuckles",
+    "Tails",
+    "Shadow"
+   ],
+   "resposta": "Sonic"
+  },
+  {
+   "id": "GAM08",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em Pokémon, qual é o tipo do Pikachu?",
+   "opcoes": [
+    "Fogo",
+    "Água",
+    "Elétrico",
+    "Planta"
+   ],
+   "resposta": "Elétrico"
+  },
+  {
+   "id": "GAM09",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual empresa fabrica o console Xbox?",
+   "opcoes": [
+    "Sony",
+    "Nintendo",
+    "Microsoft",
+    "Sega"
+   ],
+   "resposta": "Microsoft"
+  },
+  {
+   "id": "GAM10",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em \"Free Fire\", quantos jogadores começam uma partida clássica?",
+   "opcoes": [
+    "50",
+    "64",
+    "100",
+    "150"
+   ],
+   "resposta": "50"
+  },
+  {
+   "id": "NET06",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual app ficou famoso pelos vídeos curtos de dancinha e é dono do \"For You\"?",
+   "opcoes": [
+    "Snapchat",
+    "TikTok",
+    "Vine",
+    "Kwai"
+   ],
+   "resposta": "TikTok"
+  },
+  {
+   "id": "NET07",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual rede social da Meta é conhecida pelos \"stories\" e \"reels\"?",
+   "opcoes": [
+    "Instagram",
+    "TikTok",
+    "Snapchat",
+    "X"
+   ],
+   "resposta": "Instagram"
+  },
+  {
+   "id": "NET08",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Como se chama a transmissão ao vivo no Instagram e em outras redes?",
+   "opcoes": [
+    "Story",
+    "Live",
+    "Reels",
+    "Feed"
+   ],
+   "resposta": "Live"
+  },
+  {
+   "id": "NET09",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "O que significa a sigla \"kkkk\" nas conversas brasileiras?",
+   "opcoes": [
+    "Raiva",
+    "Risada",
+    "Tristeza",
+    "Sono"
+   ],
+   "resposta": "Risada"
+  },
+  {
+   "id": "NET10",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual plataforma é mais usada para transmitir partidas de games ao vivo?",
+   "opcoes": [
+    "LinkedIn",
+    "Twitch",
+    "Pinterest",
+    "Tumblr"
+   ],
+   "resposta": "Twitch"
+  },
+  {
+   "id": "MUS06",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem é conhecido como o \"Rei do Baião\"?",
+   "opcoes": [
+    "Luiz Gonzaga",
+    "Dominguinhos",
+    "Gilberto Gil",
+    "Alceu Valença"
+   ],
+   "resposta": "Luiz Gonzaga"
+  },
+  {
+   "id": "MUS07",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual cantora brasileira lançou o hit \"Envolver\"?",
+   "opcoes": [
+    "Ludmilla",
+    "Anitta",
+    "Pabllo Vittar",
+    "Iza"
+   ],
+   "resposta": "Anitta"
+  },
+  {
+   "id": "MUS08",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual banda britânica tinha John Lennon e Paul McCartney?",
+   "opcoes": [
+    "Rolling Stones",
+    "Queen",
+    "The Beatles",
+    "Oasis"
+   ],
+   "resposta": "The Beatles"
+  },
+  {
+   "id": "MUS09",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem é chamado de \"Rei do Pop\"?",
+   "opcoes": [
+    "Elvis Presley",
+    "Michael Jackson",
+    "Prince",
+    "Freddie Mercury"
+   ],
+   "resposta": "Michael Jackson"
+  },
+  {
+   "id": "MUS10",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem é chamado de \"Rei\" da música brasileira, cantor de \"Detalhes\"?",
+   "opcoes": [
+    "Roberto Carlos",
+    "Erasmo Carlos",
+    "Tim Maia",
+    "Wando"
+   ],
+   "resposta": "Roberto Carlos"
+  },
+  {
+   "id": "ART05",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem pintou \"A Noite Estrelada\"?",
+   "opcoes": [
+    "Monet",
+    "Van Gogh",
+    "Picasso",
+    "Dalí"
+   ],
+   "resposta": "Van Gogh"
+  },
+  {
+   "id": "ART06",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem escreveu \"O Pequeno Príncipe\"?",
+   "opcoes": [
+    "Júlio Verne",
+    "Antoine de Saint-Exupéry",
+    "Victor Hugo",
+    "Albert Camus"
+   ],
+   "resposta": "Antoine de Saint-Exupéry"
+  },
+  {
+   "id": "ART07",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem criou a Turma da Mônica?",
+   "opcoes": [
+    "Ziraldo",
+    "Mauricio de Sousa",
+    "Monteiro Lobato",
+    "Laerte"
+   ],
+   "resposta": "Mauricio de Sousa"
+  },
+  {
+   "id": "ART08",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem escreveu \"Romeu e Julieta\"?",
+   "opcoes": [
+    "Shakespeare",
+    "Cervantes",
+    "Dante",
+    "Molière"
+   ],
+   "resposta": "Shakespeare"
+  },
+  {
+   "id": "ART09",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem criou o Sítio do Picapau Amarelo?",
+   "opcoes": [
+    "Monteiro Lobato",
+    "Ziraldo",
+    "Ariano Suassuna",
+    "Jorge Amado"
+   ],
+   "resposta": "Monteiro Lobato"
+  },
+  {
+   "id": "ART10",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem escreveu \"O Auto da Compadecida\"?",
+   "opcoes": [
+    "Ariano Suassuna",
+    "Graciliano Ramos",
+    "Nelson Rodrigues",
+    "Jorge Amado"
+   ],
+   "resposta": "Ariano Suassuna"
+  },
+  {
+   "id": "TEC05",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual empresa criou o sistema Android?",
+   "opcoes": [
+    "Apple",
+    "Google",
+    "Microsoft",
+    "Samsung"
+   ],
+   "resposta": "Google"
+  },
+  {
+   "id": "TEC06",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "O que significa a sigla \"Wi-Fi\" na prática?",
+   "opcoes": [
+    "Rede sem fio",
+    "Cabo de rede",
+    "Tipo de bateria",
+    "Placa de vídeo"
+   ],
+   "resposta": "Rede sem fio"
+  },
+  {
+   "id": "TEC07",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem fundou a Apple com Steve Wozniak?",
+   "opcoes": [
+    "Bill Gates",
+    "Steve Jobs",
+    "Jeff Bezos",
+    "Larry Page"
+   ],
+   "resposta": "Steve Jobs"
+  },
+  {
+   "id": "TEC08",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual destas é uma linguagem de programação?",
+   "opcoes": [
+    "HTML5",
+    "Python",
+    "JPEG",
+    "USB"
+   ],
+   "resposta": "Python"
+  },
+  {
+   "id": "TEC09",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual empresa é dona do WhatsApp?",
+   "opcoes": [
+    "Google",
+    "Meta",
+    "Microsoft",
+    "Apple"
+   ],
+   "resposta": "Meta"
+  },
+  {
+   "id": "TEC10",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quantos bytes tem, aproximadamente, 1 kilobyte?",
+   "opcoes": [
+    "10",
+    "100",
+    "1.000",
+    "1.000.000"
+   ],
+   "resposta": "1.000"
+  },
+  {
+   "id": "MUN07",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é o maior país do mundo em área?",
+   "opcoes": [
+    "China",
+    "Canadá",
+    "Rússia",
+    "Brasil"
+   ],
+   "resposta": "Rússia"
+  },
+  {
+   "id": "MUN08",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é a capital do Japão?",
+   "opcoes": [
+    "Quioto",
+    "Tóquio",
+    "Osaka",
+    "Pequim"
+   ],
+   "resposta": "Tóquio"
+  },
+  {
+   "id": "MUN09",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual rio passa pela floresta amazônica e é um dos maiores do mundo?",
+   "opcoes": [
+    "Nilo",
+    "Amazonas",
+    "Mississippi",
+    "Paraná"
+   ],
+   "resposta": "Amazonas"
+  },
+  {
+   "id": "MUN10",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em qual continente fica o Egito?",
+   "opcoes": [
+    "Ásia",
+    "Europa",
+    "África",
+    "Oceania"
+   ],
+   "resposta": "África"
+  },
+  {
+   "id": "MAT001",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quanto é 7 × 8?",
+   "opcoes": [
+    "54",
+    "56",
+    "58",
+    "64"
+   ],
+   "resposta": "56"
+  },
+  {
+   "id": "MAT002",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quanto é 25% de 200?",
+   "opcoes": [
+    "25",
+    "40",
+    "50",
+    "75"
+   ],
+   "resposta": "50"
+  },
+  {
+   "id": "MAT003",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quantos lados tem um hexágono?",
+   "opcoes": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "resposta": "6"
+  },
+  {
+   "id": "MAT004",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quantos minutos há em 3 horas?",
+   "opcoes": [
+    "120",
+    "150",
+    "180",
+    "200"
+   ],
+   "resposta": "180"
+  },
+  {
+   "id": "MAT005",
+   "categoria": "Matemática",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "Todo número par termina em 0, 2, 4, 6 ou 8.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "MAT006",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quanto é 9 ao quadrado?",
+   "opcoes": [
+    "18",
+    "72",
+    "81",
+    "99"
+   ],
+   "resposta": "81"
+  },
+  {
+   "id": "MAT007",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quantos graus tem um ângulo reto?",
+   "opcoes": [
+    "45°",
+    "90°",
+    "180°",
+    "360°"
+   ],
+   "resposta": "90°"
+  },
+  {
+   "id": "MAT008",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quanto é 1.000 dividido por 4?",
+   "opcoes": [
+    "25",
+    "200",
+    "250",
+    "400"
+   ],
+   "resposta": "250"
+  },
+  {
+   "id": "MAT009",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em algarismos romanos, quanto vale o X?",
+   "opcoes": [
+    "5",
+    "10",
+    "50",
+    "100"
+   ],
+   "resposta": "10"
+  },
+  {
+   "id": "MAT010",
+   "categoria": "Matemática",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "A soma dos ângulos internos de qualquer triângulo é 180°.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "MAT011",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quantos zeros tem o número um milhão?",
+   "opcoes": [
+    "5",
+    "6",
+    "7",
+    "9"
+   ],
+   "resposta": "6"
+  },
+  {
+   "id": "MAT012",
+   "categoria": "Matemática",
+   "formato": "falsa",
+   "dificuldade": 1,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Uma dúzia tem 12 unidades",
+    "Uma dezena tem 10 unidades",
+    "Uma centena tem 1.000 unidades",
+    "Meia dúzia tem 6 unidades"
+   ],
+   "resposta": "Uma centena tem 1.000 unidades"
+  },
+  {
+   "id": "MAT013",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quanto é 15% de 80?",
+   "opcoes": [
+    "8",
+    "10",
+    "12",
+    "15"
+   ],
+   "resposta": "12"
+  },
+  {
+   "id": "MAT014",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual é a raiz quadrada de 144?",
+   "opcoes": [
+    "11",
+    "12",
+    "13",
+    "14"
+   ],
+   "resposta": "12"
+  },
+  {
+   "id": "MAT015",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quanto é 1/2 + 1/4?",
+   "opcoes": [
+    "2/6",
+    "1/8",
+    "2/4",
+    "3/4"
+   ],
+   "resposta": "3/4"
+  },
+  {
+   "id": "MAT016",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual é o próximo número primo depois do 7?",
+   "opcoes": [
+    "8",
+    "9",
+    "11",
+    "13"
+   ],
+   "resposta": "11"
+  },
+  {
+   "id": "MAT017",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Um tênis de R$ 80 está com 25% de desconto. Quanto ele custa?",
+   "opcoes": [
+    "R$ 55",
+    "R$ 60",
+    "R$ 64",
+    "R$ 65"
+   ],
+   "resposta": "R$ 60"
+  },
+  {
+   "id": "MAT018",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quantas arestas tem um cubo?",
+   "opcoes": [
+    "6",
+    "8",
+    "12",
+    "16"
+   ],
+   "resposta": "12"
+  },
+  {
+   "id": "MAT019",
+   "categoria": "Matemática",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "O número 1 é considerado um número primo.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Falso"
+  },
+  {
+   "id": "MAT020",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quanto é 13 × 7?",
+   "opcoes": [
+    "81",
+    "89",
+    "91",
+    "97"
+   ],
+   "resposta": "91"
+  },
+  {
+   "id": "MAT021",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual algarismo romano representa o número 50?",
+   "opcoes": [
+    "C",
+    "D",
+    "L",
+    "V"
+   ],
+   "resposta": "L"
+  },
+  {
+   "id": "MAT022",
+   "categoria": "Matemática",
+   "formato": "falsa",
+   "dificuldade": 2,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Todo quadrado é um retângulo",
+    "Um cubo tem 8 faces",
+    "Uma volta completa tem 360°",
+    "Um pentágono tem 5 lados"
+   ],
+   "resposta": "Um cubo tem 8 faces"
+  },
+  {
+   "id": "MAT023",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quanto é 2 elevado a 10?",
+   "opcoes": [
+    "100",
+    "512",
+    "1.000",
+    "1.024"
+   ],
+   "resposta": "1.024"
+  },
+  {
+   "id": "MAT024",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quanto é a metade de 1/3?",
+   "opcoes": [
+    "1/5",
+    "1/6",
+    "1/8",
+    "2/3"
+   ],
+   "resposta": "1/6"
+  },
+  {
+   "id": "MAT025",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Quantas diagonais tem um hexágono?",
+   "opcoes": [
+    "6",
+    "8",
+    "9",
+    "12"
+   ],
+   "resposta": "9"
+  },
+  {
+   "id": "MAT026",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual é o menor número divisível ao mesmo tempo por 2, 3, 4 e 5?",
+   "opcoes": [
+    "30",
+    "60",
+    "90",
+    "120"
+   ],
+   "resposta": "60"
+  },
+  {
+   "id": "MAT027",
+   "categoria": "Matemática",
+   "formato": "vf",
+   "dificuldade": 3,
+   "pergunta": "0,999... (com 9 repetindo para sempre) é exatamente igual a 1.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "MAT028",
+   "categoria": "Matemática",
+   "formato": "falsa",
+   "dificuldade": 3,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Zero é um número par",
+    "7 é um número primo",
+    "15 é um número primo",
+    "2 é o único primo par"
+   ],
+   "resposta": "15 é um número primo"
+  },
+  {
+   "id": "MAT029",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Em algarismos romanos, que ano é MCMXCIV?",
+   "opcoes": [
+    "1984",
+    "1994",
+    "1996",
+    "2004"
+   ],
+   "resposta": "1994"
+  },
+  {
+   "id": "MAT030",
+   "categoria": "Matemática",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Quantos números primos existem entre 1 e 20?",
+   "opcoes": [
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "resposta": "8"
+  },
+  {
+   "id": "HIS001",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em que ano a frota de Cabral chegou ao Brasil?",
+   "opcoes": [
+    "1492",
+    "1500",
+    "1522",
+    "1808"
+   ],
+   "resposta": "1500"
+  },
+  {
+   "id": "HIS002",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem proclamou a Independência do Brasil?",
+   "opcoes": [
+    "Dom Pedro I",
+    "Dom Pedro II",
+    "Tiradentes",
+    "Deodoro da Fonseca"
+   ],
+   "resposta": "Dom Pedro I"
+  },
+  {
+   "id": "HIS003",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem assinou a Lei Áurea, que aboliu a escravidão no Brasil?",
+   "opcoes": [
+    "Princesa Isabel",
+    "Princesa Leopoldina",
+    "Rainha Maria I",
+    "Imperatriz Teresa Cristina"
+   ],
+   "resposta": "Princesa Isabel"
+  },
+  {
+   "id": "HIS004",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem comandou a viagem que chegou à América em 1492?",
+   "opcoes": [
+    "Cristóvão Colombo",
+    "Pedro Álvares Cabral",
+    "Vasco da Gama",
+    "Fernão de Magalhães"
+   ],
+   "resposta": "Cristóvão Colombo"
+  },
+  {
+   "id": "HIS005",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual povo antigo construiu as pirâmides de Gizé?",
+   "opcoes": [
+    "Egípcios",
+    "Romanos",
+    "Maias",
+    "Gregos"
+   ],
+   "resposta": "Egípcios"
+  },
+  {
+   "id": "HIS006",
+   "categoria": "História",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "Tiradentes foi um dos líderes da Inconfidência Mineira.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "HIS007",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual cidade era a capital do Brasil antes de Brasília?",
+   "opcoes": [
+    "Salvador",
+    "Rio de Janeiro",
+    "São Paulo",
+    "Belo Horizonte"
+   ],
+   "resposta": "Rio de Janeiro"
+  },
+  {
+   "id": "HIS008",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem foi o primeiro homem a pisar na Lua?",
+   "opcoes": [
+    "Neil Armstrong",
+    "Buzz Aldrin",
+    "Yuri Gagarin",
+    "Michael Collins"
+   ],
+   "resposta": "Neil Armstrong"
+  },
+  {
+   "id": "HIS009",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em que dia se comemora a Independência do Brasil?",
+   "opcoes": [
+    "7 de setembro",
+    "15 de novembro",
+    "21 de abril",
+    "1º de maio"
+   ],
+   "resposta": "7 de setembro"
+  },
+  {
+   "id": "HIS010",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem é chamado de \"Pai da Aviação\" no Brasil?",
+   "opcoes": [
+    "Santos Dumont",
+    "Bartolomeu de Gusmão",
+    "Oswaldo Cruz",
+    "Rui Barbosa"
+   ],
+   "resposta": "Santos Dumont"
+  },
+  {
+   "id": "HIS011",
+   "categoria": "História",
+   "formato": "falsa",
+   "dificuldade": 1,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Júlio César foi líder romano",
+    "A 2ª Guerra acabou em 1945",
+    "Os egípcios ergueram o Coliseu",
+    "Cleópatra reinou no Egito"
+   ],
+   "resposta": "Os egípcios ergueram o Coliseu"
+  },
+  {
+   "id": "HIS012",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual navio famoso afundou em 1912 depois de bater num iceberg?",
+   "opcoes": [
+    "Titanic",
+    "Lusitania",
+    "Britannic",
+    "Queen Mary"
+   ],
+   "resposta": "Titanic"
+  },
+  {
+   "id": "HIS013",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em que ano foi proclamada a República no Brasil?",
+   "opcoes": [
+    "1822",
+    "1888",
+    "1889",
+    "1891"
+   ],
+   "resposta": "1889"
+  },
+  {
+   "id": "HIS014",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em que ano começou a Primeira Guerra Mundial?",
+   "opcoes": [
+    "1905",
+    "1914",
+    "1918",
+    "1939"
+   ],
+   "resposta": "1914"
+  },
+  {
+   "id": "HIS015",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quem foi o primeiro presidente do Brasil?",
+   "opcoes": [
+    "Deodoro da Fonseca",
+    "Floriano Peixoto",
+    "Getúlio Vargas",
+    "Prudente de Morais"
+   ],
+   "resposta": "Deodoro da Fonseca"
+  },
+  {
+   "id": "HIS016",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em que ano Brasília foi inaugurada?",
+   "opcoes": [
+    "1950",
+    "1960",
+    "1964",
+    "1970"
+   ],
+   "resposta": "1960"
+  },
+  {
+   "id": "HIS017",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quem criou a prensa de tipos móveis na Europa, por volta de 1450?",
+   "opcoes": [
+    "Johannes Gutenberg",
+    "Galileu Galilei",
+    "Isaac Newton",
+    "Leonardo da Vinci"
+   ],
+   "resposta": "Johannes Gutenberg"
+  },
+  {
+   "id": "HIS018",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em que ano caiu o Muro de Berlim?",
+   "opcoes": [
+    "1985",
+    "1989",
+    "1991",
+    "1994"
+   ],
+   "resposta": "1989"
+  },
+  {
+   "id": "HIS019",
+   "categoria": "História",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "A Revolução Francesa começou em 1789.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "HIS020",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual presidente criou a CLT, as leis trabalhistas, em 1943?",
+   "opcoes": [
+    "Getúlio Vargas",
+    "Juscelino Kubitschek",
+    "Eurico Gaspar Dutra",
+    "Jânio Quadros"
+   ],
+   "resposta": "Getúlio Vargas"
+  },
+  {
+   "id": "HIS021",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quem foi o primeiro ser humano a ir ao espaço, em 1961?",
+   "opcoes": [
+    "Yuri Gagarin",
+    "Neil Armstrong",
+    "John Glenn",
+    "Alan Shepard"
+   ],
+   "resposta": "Yuri Gagarin"
+  },
+  {
+   "id": "HIS022",
+   "categoria": "História",
+   "formato": "falsa",
+   "dificuldade": 2,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Dom Pedro II foi imperador",
+    "Tiradentes morreu em 1792",
+    "A Lei Áurea é de 1888",
+    "Brasília é capital desde 1922"
+   ],
+   "resposta": "Brasília é capital desde 1922"
+  },
+  {
+   "id": "HIS023",
+   "categoria": "História",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "A Grande Muralha da China foi construída pelos romanos.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Falso"
+  },
+  {
+   "id": "HIS024",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual cidade foi atingida pela primeira bomba atômica usada em guerra, em 1945?",
+   "opcoes": [
+    "Hiroshima",
+    "Nagasaki",
+    "Tóquio",
+    "Osaka"
+   ],
+   "resposta": "Hiroshima"
+  },
+  {
+   "id": "HIS025",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Em que ano a família real portuguesa chegou ao Brasil?",
+   "opcoes": [
+    "1500",
+    "1792",
+    "1808",
+    "1822"
+   ],
+   "resposta": "1808"
+  },
+  {
+   "id": "HIS026",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Em que ano terminou a Guerra do Paraguai?",
+   "opcoes": [
+    "1865",
+    "1870",
+    "1889",
+    "1895"
+   ],
+   "resposta": "1870"
+  },
+  {
+   "id": "HIS027",
+   "categoria": "História",
+   "formato": "vf",
+   "dificuldade": 3,
+   "pergunta": "A Guerra dos Cem Anos durou exatamente 100 anos.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Falso"
+  },
+  {
+   "id": "HIS028",
+   "categoria": "História",
+   "formato": "falsa",
+   "dificuldade": 3,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Vargas criou a Petrobras",
+    "JK construiu Brasília",
+    "Deodoro proclamou a República",
+    "Dom Pedro I aboliu a escravidão"
+   ],
+   "resposta": "Dom Pedro I aboliu a escravidão"
+  },
+  {
+   "id": "HIS029",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual cidade foi a primeira capital do Brasil, de 1549 a 1763?",
+   "opcoes": [
+    "Salvador",
+    "Recife",
+    "Olinda",
+    "Rio de Janeiro"
+   ],
+   "resposta": "Salvador"
+  },
+  {
+   "id": "HIS030",
+   "categoria": "História",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual tratado de 1494 dividiu as terras novas entre Portugal e Espanha?",
+   "opcoes": [
+    "Tordesilhas",
+    "Versalhes",
+    "Madri",
+    "Utrecht"
+   ],
+   "resposta": "Tordesilhas"
+  },
+  {
+   "id": "GEO001",
+   "categoria": "Geografia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é a capital da Argentina?",
+   "opcoes": [
+    "Buenos Aires",
+    "Santiago",
+    "Montevidéu",
+    "Lima"
+   ],
+   "resposta": "Buenos Aires"
+  },
+  {
+   "id": "GEO002",
+   "categoria": "Geografia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é o maior estado do Brasil em área?",
+   "opcoes": [
+    "Amazonas",
+    "Pará",
+    "Mato Grosso",
+    "Minas Gerais"
+   ],
+   "resposta": "Amazonas"
+  },
+  {
+   "id": "GEO003",
+   "categoria": "Geografia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual país tem a bandeira branca com um círculo vermelho no centro?",
+   "opcoes": [
+    "Japão",
+    "China",
+    "Coreia do Sul",
+    "Vietnã"
+   ],
+   "resposta": "Japão"
+  },
+  {
+   "id": "GEO004",
+   "categoria": "Geografia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é a capital de Minas Gerais?",
+   "opcoes": [
+    "Belo Horizonte",
+    "Uberlândia",
+    "Juiz de Fora",
+    "Ouro Preto"
+   ],
+   "resposta": "Belo Horizonte"
+  },
+  {
+   "id": "GEO005",
+   "categoria": "Geografia",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "O Brasil faz fronteira com o Chile.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Falso"
+  },
+  {
+   "id": "GEO006",
+   "categoria": "Geografia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é o maior deserto quente do mundo?",
+   "opcoes": [
+    "Saara",
+    "Atacama",
+    "Gobi",
+    "Kalahari"
+   ],
+   "resposta": "Saara"
+  },
+  {
+   "id": "GEO007",
+   "categoria": "Geografia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é a capital do Rio Grande do Sul?",
+   "opcoes": [
+    "Porto Alegre",
+    "Caxias do Sul",
+    "Pelotas",
+    "Florianópolis"
+   ],
+   "resposta": "Porto Alegre"
+  },
+  {
+   "id": "GEO008",
+   "categoria": "Geografia",
+   "formato": "falsa",
+   "dificuldade": 1,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Paris fica na França",
+    "Roma fica na Itália",
+    "Madri fica em Portugal",
+    "Berlim fica na Alemanha"
+   ],
+   "resposta": "Madri fica em Portugal"
+  },
+  {
+   "id": "GEO009",
+   "categoria": "Geografia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual país tem uma folha de bordo vermelha na bandeira?",
+   "opcoes": [
+    "Canadá",
+    "Estados Unidos",
+    "Suíça",
+    "Áustria"
+   ],
+   "resposta": "Canadá"
+  },
+  {
+   "id": "GEO010",
+   "categoria": "Geografia",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual é a capital da Turquia?",
+   "opcoes": [
+    "Ancara",
+    "Istambul",
+    "Esmirna",
+    "Antália"
+   ],
+   "resposta": "Ancara"
+  },
+  {
+   "id": "GEO011",
+   "categoria": "Geografia",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual rio passa por Londres?",
+   "opcoes": [
+    "Tâmisa",
+    "Sena",
+    "Reno",
+    "Danúbio"
+   ],
+   "resposta": "Tâmisa"
+  },
+  {
+   "id": "GEO012",
+   "categoria": "Geografia",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Palmas é a capital de qual estado brasileiro?",
+   "opcoes": [
+    "Tocantins",
+    "Goiás",
+    "Maranhão",
+    "Piauí"
+   ],
+   "resposta": "Tocantins"
+  },
+  {
+   "id": "GEO013",
+   "categoria": "Geografia",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual é o país mais populoso da África?",
+   "opcoes": [
+    "Nigéria",
+    "Egito",
+    "Etiópia",
+    "África do Sul"
+   ],
+   "resposta": "Nigéria"
+  },
+  {
+   "id": "GEO014",
+   "categoria": "Geografia",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "O Rio São Francisco é conhecido como \"Velho Chico\".",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "GEO015",
+   "categoria": "Geografia",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual é o ponto mais alto do Brasil?",
+   "opcoes": [
+    "Pico da Neblina",
+    "Pico da Bandeira",
+    "Monte Roraima",
+    "Pedra da Mina"
+   ],
+   "resposta": "Pico da Neblina"
+  },
+  {
+   "id": "GEO016",
+   "categoria": "Geografia",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual país tem bandeira vermelha com uma estrela amarela grande e quatro menores?",
+   "opcoes": [
+    "China",
+    "Vietnã",
+    "Coreia do Norte",
+    "Cuba"
+   ],
+   "resposta": "China"
+  },
+  {
+   "id": "GEO017",
+   "categoria": "Geografia",
+   "formato": "falsa",
+   "dificuldade": 2,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Recife é capital de Pernambuco",
+    "Manaus é capital do Amazonas",
+    "Natal é capital do Ceará",
+    "Goiânia é capital de Goiás"
+   ],
+   "resposta": "Natal é capital do Ceará"
+  },
+  {
+   "id": "GEO018",
+   "categoria": "Geografia",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual é a capital da Suíça?",
+   "opcoes": [
+    "Berna",
+    "Zurique",
+    "Genebra",
+    "Basileia"
+   ],
+   "resposta": "Berna"
+  },
+  {
+   "id": "GEO019",
+   "categoria": "Geografia",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual é a capital da Nova Zelândia?",
+   "opcoes": [
+    "Wellington",
+    "Auckland",
+    "Christchurch",
+    "Queenstown"
+   ],
+   "resposta": "Wellington"
+  },
+  {
+   "id": "GEO020",
+   "categoria": "Geografia",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual país tem um cedro verde no centro da bandeira?",
+   "opcoes": [
+    "Líbano",
+    "Síria",
+    "Jordânia",
+    "Israel"
+   ],
+   "resposta": "Líbano"
+  },
+  {
+   "id": "GEO021",
+   "categoria": "Geografia",
+   "formato": "vf",
+   "dificuldade": 3,
+   "pergunta": "O Lago Titicaca fica na fronteira entre o Peru e a Bolívia.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "GEO022",
+   "categoria": "Geografia",
+   "formato": "falsa",
+   "dificuldade": 3,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "O Nilo deságua no Mediterrâneo",
+    "O Danúbio passa por Viena",
+    "O Sena passa por Paris",
+    "O Reno passa por Madri"
+   ],
+   "resposta": "O Reno passa por Madri"
+  },
+  {
+   "id": "CIE001",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual planeta é conhecido como \"Planeta Vermelho\"?",
+   "opcoes": [
+    "Saturno",
+    "Júpiter",
+    "Marte",
+    "Vênus"
+   ],
+   "resposta": "Marte"
+  },
+  {
+   "id": "CIE002",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual gás as plantas absorvem do ar para fazer fotossíntese?",
+   "opcoes": [
+    "Gás carbônico",
+    "Nitrogênio",
+    "Hélio",
+    "Oxigênio"
+   ],
+   "resposta": "Gás carbônico"
+  },
+  {
+   "id": "CIE003",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é o maior órgão do corpo humano?",
+   "opcoes": [
+    "Intestino",
+    "Fígado",
+    "Pulmão",
+    "Pele"
+   ],
+   "resposta": "Pele"
+  },
+  {
+   "id": "CIE004",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "A que temperatura a água ferve ao nível do mar?",
+   "opcoes": [
+    "80 °C",
+    "120 °C",
+    "90 °C",
+    "100 °C"
+   ],
+   "resposta": "100 °C"
+  },
+  {
+   "id": "CIE005",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é o planeta mais próximo do Sol?",
+   "opcoes": [
+    "Mercúrio",
+    "Vênus",
+    "Marte",
+    "Terra"
+   ],
+   "resposta": "Mercúrio"
+  },
+  {
+   "id": "CIE006",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é a fórmula química da água?",
+   "opcoes": [
+    "O2",
+    "NaCl",
+    "CO2",
+    "H2O"
+   ],
+   "resposta": "H2O"
+  },
+  {
+   "id": "CIE007",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quantos ossos tem o corpo de um adulto, em média?",
+   "opcoes": [
+    "206",
+    "306",
+    "226",
+    "186"
+   ],
+   "resposta": "206"
+  },
+  {
+   "id": "CIE008",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é o maior planeta do Sistema Solar?",
+   "opcoes": [
+    "Urano",
+    "Saturno",
+    "Júpiter",
+    "Netuno"
+   ],
+   "resposta": "Júpiter"
+  },
+  {
+   "id": "CIE009",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "O sal de cozinha é formado por sódio e qual outro elemento?",
+   "opcoes": [
+    "Cálcio",
+    "Flúor",
+    "Potássio",
+    "Cloro"
+   ],
+   "resposta": "Cloro"
+  },
+  {
+   "id": "CIE010",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual é o símbolo químico do ouro?",
+   "opcoes": [
+    "Au",
+    "Or",
+    "Go",
+    "Ag"
+   ],
+   "resposta": "Au"
+  },
+  {
+   "id": "CIE011",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual vitamina o corpo produz quando a pele recebe luz do sol?",
+   "opcoes": [
+    "Vitamina B12",
+    "Vitamina A",
+    "Vitamina C",
+    "Vitamina D"
+   ],
+   "resposta": "Vitamina D"
+  },
+  {
+   "id": "CIE012",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual tipo de sangue é chamado de \"doador universal\"?",
+   "opcoes": [
+    "B positivo",
+    "O negativo",
+    "A negativo",
+    "AB positivo"
+   ],
+   "resposta": "O negativo"
+  },
+  {
+   "id": "CIE013",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Quantos corações tem um polvo?",
+   "opcoes": [
+    "8",
+    "3",
+    "1",
+    "2"
+   ],
+   "resposta": "3"
+  },
+  {
+   "id": "CIE014",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual metal fica líquido em temperatura ambiente?",
+   "opcoes": [
+    "Mercúrio",
+    "Alumínio",
+    "Chumbo",
+    "Estanho"
+   ],
+   "resposta": "Mercúrio"
+  },
+  {
+   "id": "CIE015",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quanto tempo a luz do Sol leva, mais ou menos, para chegar à Terra?",
+   "opcoes": [
+    "8 minutos",
+    "1 dia",
+    "8 horas",
+    "8 segundos"
+   ],
+   "resposta": "8 minutos"
+  },
+  {
+   "id": "CIE016",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual é o osso mais longo do corpo humano?",
+   "opcoes": [
+    "Tíbia",
+    "Úmero",
+    "Fêmur",
+    "Coluna"
+   ],
+   "resposta": "Fêmur"
+  },
+  {
+   "id": "CIE017",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual é o menor osso do corpo humano, que fica no ouvido?",
+   "opcoes": [
+    "Estribo",
+    "Cóccix",
+    "Falange",
+    "Rótula"
+   ],
+   "resposta": "Estribo"
+  },
+  {
+   "id": "CIE018",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual planeta gira \"deitado\", com o eixo quase de lado?",
+   "opcoes": [
+    "Marte",
+    "Netuno",
+    "Urano",
+    "Saturno"
+   ],
+   "resposta": "Urano"
+  },
+  {
+   "id": "CIE019",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual gás existe em maior quantidade no ar que respiramos?",
+   "opcoes": [
+    "Argônio",
+    "Oxigênio",
+    "Nitrogênio",
+    "Gás carbônico"
+   ],
+   "resposta": "Nitrogênio"
+  },
+  {
+   "id": "CIE020",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual elemento químico tem o símbolo K?",
+   "opcoes": [
+    "Potássio",
+    "Criptônio",
+    "Carbono",
+    "Cálcio"
+   ],
+   "resposta": "Potássio"
+  },
+  {
+   "id": "CIE021",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Em qual planeta um dia dura mais que um ano inteiro?",
+   "opcoes": [
+    "Mercúrio",
+    "Vênus",
+    "Marte",
+    "Netuno"
+   ],
+   "resposta": "Vênus"
+  },
+  {
+   "id": "CIE022",
+   "categoria": "Ciências",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual é a velocidade aproximada da luz no vácuo?",
+   "opcoes": [
+    "30 mil km/s",
+    "300 mil km/s",
+    "300 km/s",
+    "3 milhões km/s"
+   ],
+   "resposta": "300 mil km/s"
+  },
+  {
+   "id": "CIE023",
+   "categoria": "Ciências",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "A Lua tem luz própria.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Falso"
+  },
+  {
+   "id": "CIE024",
+   "categoria": "Ciências",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "Para a botânica, o tomate é um fruto.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "CIE025",
+   "categoria": "Ciências",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "Nós usamos só 10% do nosso cérebro.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Falso"
+  },
+  {
+   "id": "CIE026",
+   "categoria": "Ciências",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "O som viaja mais rápido na água do que no ar.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "CIE027",
+   "categoria": "Ciências",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "Morcegos são completamente cegos.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Falso"
+  },
+  {
+   "id": "CIE028",
+   "categoria": "Ciências",
+   "formato": "falsa",
+   "dificuldade": 1,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Saturno tem anéis",
+    "A Terra gira em volta do Sol",
+    "Plutão é o maior planeta",
+    "A Lua orbita a Terra"
+   ],
+   "resposta": "Plutão é o maior planeta"
+  },
+  {
+   "id": "CIE029",
+   "categoria": "Ciências",
+   "formato": "falsa",
+   "dificuldade": 1,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Aranhas são insetos",
+    "Golfinhos são mamíferos",
+    "Pinguins são aves",
+    "Sapos são anfíbios"
+   ],
+   "resposta": "Aranhas são insetos"
+  },
+  {
+   "id": "CIE030",
+   "categoria": "Ciências",
+   "formato": "falsa",
+   "dificuldade": 2,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Diamante é feito de carbono",
+    "Ferro enferruja com água",
+    "Gelo é mais denso que água",
+    "O ar contém oxigênio"
+   ],
+   "resposta": "Gelo é mais denso que água"
+  },
+  {
+   "id": "CUR001",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é o maior animal do planeta?",
+   "opcoes": [
+    "Girafa",
+    "Tubarão-baleia",
+    "Baleia-azul",
+    "Elefante-africano"
+   ],
+   "resposta": "Baleia-azul"
+  },
+  {
+   "id": "CUR002",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em qual país nasceu a pizza?",
+   "opcoes": [
+    "Estados Unidos",
+    "Grécia",
+    "França",
+    "Itália"
+   ],
+   "resposta": "Itália"
+  },
+  {
+   "id": "CUR003",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual é o único mamífero que voa de verdade, sem só planar?",
+   "opcoes": [
+    "Colugo",
+    "Esquilo-voador",
+    "Morcego",
+    "Petauro"
+   ],
+   "resposta": "Morcego"
+  },
+  {
+   "id": "CUR004",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "O panda-gigante se alimenta principalmente de quê?",
+   "opcoes": [
+    "Peixes",
+    "Frutas",
+    "Bambu",
+    "Eucalipto"
+   ],
+   "resposta": "Bambu"
+  },
+  {
+   "id": "CUR005",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "A palavra \"salário\" vem do latim e tem ligação com qual produto?",
+   "opcoes": [
+    "Ouro",
+    "Trigo",
+    "Prata",
+    "Sal"
+   ],
+   "resposta": "Sal"
+  },
+  {
+   "id": "CUR006",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em qual país foram inventados os fogos de artifício?",
+   "opcoes": [
+    "Índia",
+    "China",
+    "Itália",
+    "Japão"
+   ],
+   "resposta": "China"
+  },
+  {
+   "id": "CUR007",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual destes animais dorme cerca de 20 horas por dia?",
+   "opcoes": [
+    "Girafa",
+    "Coala",
+    "Golfinho",
+    "Cavalo"
+   ],
+   "resposta": "Coala"
+  },
+  {
+   "id": "CUR008",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Por que os flamingos são cor-de-rosa?",
+   "opcoes": [
+    "De nascença",
+    "Do sol forte",
+    "Pela comida que comem",
+    "Pela água salgada"
+   ],
+   "resposta": "Pela comida que comem"
+  },
+  {
+   "id": "CUR009",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual destes alimentos praticamente não estraga, se bem guardado?",
+   "opcoes": [
+    "Queijo",
+    "Pão",
+    "Mel",
+    "Leite"
+   ],
+   "resposta": "Mel"
+  },
+  {
+   "id": "CUR010",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Em que ano a Coca-Cola foi criada, nos Estados Unidos?",
+   "opcoes": [
+    "1850",
+    "1906",
+    "1886",
+    "1920"
+   ],
+   "resposta": "1886"
+  },
+  {
+   "id": "CUR011",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual avião Santos Dumont fez voar em Paris, em 1906?",
+   "opcoes": [
+    "Spirit",
+    "14-Bis",
+    "Demoiselle",
+    "Flyer"
+   ],
+   "resposta": "14-Bis"
+  },
+  {
+   "id": "CUR012",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "A palavra \"robô\" ficou famosa por uma peça de 1920 de qual país?",
+   "opcoes": [
+    "Estados Unidos",
+    "Alemanha",
+    "Japão",
+    "Tchecoslováquia"
+   ],
+   "resposta": "Tchecoslováquia"
+  },
+  {
+   "id": "CUR013",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual fruta é, na verdade, várias frutinhas grudadas numa só?",
+   "opcoes": [
+    "Abacaxi",
+    "Banana",
+    "Melancia",
+    "Manga"
+   ],
+   "resposta": "Abacaxi"
+  },
+  {
+   "id": "CUR014",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Quantos olhos tem uma abelha?",
+   "opcoes": [
+    "3",
+    "6",
+    "2",
+    "5"
+   ],
+   "resposta": "5"
+  },
+  {
+   "id": "CUR015",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Que animal da Austrália carrega o filhote numa bolsa na barriga?",
+   "opcoes": [
+    "Ornitorrinco",
+    "Canguru",
+    "Emu",
+    "Dingo"
+   ],
+   "resposta": "Canguru"
+  },
+  {
+   "id": "CUR016",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é o animal terrestre mais rápido?",
+   "opcoes": [
+    "Antílope",
+    "Guepardo (chita)",
+    "Cavalo",
+    "Leão"
+   ],
+   "resposta": "Guepardo (chita)"
+  },
+  {
+   "id": "CUR017",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "O sanduíche ganhou o nome de um nobre inglês. Qual era o título dele?",
+   "opcoes": [
+    "Duque de York",
+    "Conde de Sandwich",
+    "Lorde Byron",
+    "Rei Jorge"
+   ],
+   "resposta": "Conde de Sandwich"
+  },
+  {
+   "id": "CUR018",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual é o único continente sem formigas nativas?",
+   "opcoes": [
+    "Oceania",
+    "Antártida",
+    "Ásia",
+    "Europa"
+   ],
+   "resposta": "Antártida"
+  },
+  {
+   "id": "CUR019",
+   "categoria": "Fatos Curiosos",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "O primeiro e-mail enviado entre computadores diferentes, já usando o @, é de qual década?",
+   "opcoes": [
+    "Anos 1960",
+    "Anos 1980",
+    "Anos 1970",
+    "Anos 1990"
+   ],
+   "resposta": "Anos 1970"
+  },
+  {
+   "id": "CUR020",
+   "categoria": "Fatos Curiosos",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "A língua da girafa é escura, quase roxa.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "CUR021",
+   "categoria": "Fatos Curiosos",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "Peixinho-dourado tem memória de só 3 segundos.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Falso"
+  },
+  {
+   "id": "CUR022",
+   "categoria": "Fatos Curiosos",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "Avestruzes enterram a cabeça na areia quando sentem medo.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Falso"
+  },
+  {
+   "id": "CUR023",
+   "categoria": "Fatos Curiosos",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "No cavalo-marinho, é o macho que fica \"grávido\".",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "CUR024",
+   "categoria": "Fatos Curiosos",
+   "formato": "vf",
+   "dificuldade": 3,
+   "pergunta": "Bananas são levemente radioativas.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "CUR025",
+   "categoria": "Fatos Curiosos",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "Um raio nunca cai duas vezes no mesmo lugar.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Falso"
+  },
+  {
+   "id": "CUR026",
+   "categoria": "Fatos Curiosos",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "O beija-flor consegue voar para trás.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "CUR027",
+   "categoria": "Fatos Curiosos",
+   "formato": "falsa",
+   "dificuldade": 2,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Gatos ronronam",
+    "Cobras têm pálpebras",
+    "Sapos põem ovos",
+    "Corujas giram o pescoço"
+   ],
+   "resposta": "Cobras têm pálpebras"
+  },
+  {
+   "id": "CUR028",
+   "categoria": "Fatos Curiosos",
+   "formato": "falsa",
+   "dificuldade": 3,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Polvos têm sangue azul",
+    "Torre Eiffel cresce no verão",
+    "Garfo surgiu antes da colher",
+    "Já existiram cenouras roxas"
+   ],
+   "resposta": "Garfo surgiu antes da colher"
+  },
+  {
+   "id": "CUR029",
+   "categoria": "Fatos Curiosos",
+   "formato": "falsa",
+   "dificuldade": 2,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Pinguins vivem no Polo Norte",
+    "Corcova de camelo é gordura",
+    "Ursos-polares têm pele preta",
+    "Tartarugas botam ovos"
+   ],
+   "resposta": "Pinguins vivem no Polo Norte"
+  },
+  {
+   "id": "CUR030",
+   "categoria": "Fatos Curiosos",
+   "formato": "falsa",
+   "dificuldade": 1,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Pipoca é feita de milho",
+    "Chocolate vem do cacau",
+    "Tofu é feito de soja",
+    "Queijo é feito de trigo"
+   ],
+   "resposta": "Queijo é feito de trigo"
+  },
+  {
+   "id": "MUN011",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em qual cidade fica o Coliseu?",
+   "opcoes": [
+    "Madri",
+    "Paris",
+    "Atenas",
+    "Roma"
+   ],
+   "resposta": "Roma"
+  },
+  {
+   "id": "MUN012",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual país tem o formato de uma bota no mapa?",
+   "opcoes": [
+    "Portugal",
+    "Itália",
+    "Grécia",
+    "Espanha"
+   ],
+   "resposta": "Itália"
+  },
+  {
+   "id": "MUN013",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é o idioma oficial da Argentina?",
+   "opcoes": [
+    "Inglês",
+    "Italiano",
+    "Português",
+    "Espanhol"
+   ],
+   "resposta": "Espanhol"
+  },
+  {
+   "id": "MUN014",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é a moeda do Reino Unido?",
+   "opcoes": [
+    "Euro",
+    "Libra esterlina",
+    "Franco",
+    "Dólar"
+   ],
+   "resposta": "Libra esterlina"
+  },
+  {
+   "id": "MUN015",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em qual país fica Machu Picchu?",
+   "opcoes": [
+    "México",
+    "Chile",
+    "Peru",
+    "Bolívia"
+   ],
+   "resposta": "Peru"
+  },
+  {
+   "id": "MUN016",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual é a moeda oficial do Japão?",
+   "opcoes": [
+    "Yuan",
+    "Iene",
+    "Rupia",
+    "Won"
+   ],
+   "resposta": "Iene"
+  },
+  {
+   "id": "MUN017",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em qual país fica o Taj Mahal?",
+   "opcoes": [
+    "Turquia",
+    "Paquistão",
+    "Índia",
+    "Irã"
+   ],
+   "resposta": "Índia"
+  },
+  {
+   "id": "MUN018",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "A Estátua da Liberdade foi presente de qual país aos EUA?",
+   "opcoes": [
+    "Inglaterra",
+    "França",
+    "Espanha",
+    "Itália"
+   ],
+   "resposta": "França"
+  },
+  {
+   "id": "MUN019",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Em qual país fica Petra, a antiga cidade esculpida na rocha?",
+   "opcoes": [
+    "Egito",
+    "Turquia",
+    "Jordânia",
+    "Marrocos"
+   ],
+   "resposta": "Jordânia"
+  },
+  {
+   "id": "MUN020",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual idioma tem mais falantes nativos no mundo?",
+   "opcoes": [
+    "Hindi",
+    "Mandarim",
+    "Espanhol",
+    "Inglês"
+   ],
+   "resposta": "Mandarim"
+  },
+  {
+   "id": "MUN021",
+   "categoria": "Mundo",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual é a moeda oficial da Suíça?",
+   "opcoes": [
+    "Coroa",
+    "Franco suíço",
+    "Marco",
+    "Euro"
+   ],
+   "resposta": "Franco suíço"
+  },
+  {
+   "id": "MUN022",
+   "categoria": "Mundo",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "A Rússia fica em dois continentes: Europa e Ásia.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "MUN023",
+   "categoria": "Mundo",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "O Vaticano é o menor país do mundo.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "MUN024",
+   "categoria": "Mundo",
+   "formato": "falsa",
+   "dificuldade": 2,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Angola fala português",
+    "O México fala espanhol",
+    "O Chile fala inglês",
+    "A Áustria fala alemão"
+   ],
+   "resposta": "O Chile fala inglês"
+  },
+  {
+   "id": "MUN025",
+   "categoria": "Mundo",
+   "formato": "falsa",
+   "dificuldade": 3,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "O Big Ben fica em Londres",
+    "A Acrópole fica em Atenas",
+    "Sagrada Família fica em Roma",
+    "Torre de Pisa fica na Itália"
+   ],
+   "resposta": "Sagrada Família fica em Roma"
+  },
+  {
+   "id": "FUT011",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual seleção venceu a Copa do Mundo de 1970, no México?",
+   "opcoes": [
+    "Brasil",
+    "Itália",
+    "Alemanha Ocidental",
+    "Inglaterra"
+   ],
+   "resposta": "Brasil"
+  },
+  {
+   "id": "FUT012",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual clube é conhecido como \"Verdão\"?",
+   "opcoes": [
+    "Corinthians",
+    "Palmeiras",
+    "Santos",
+    "São Paulo"
+   ],
+   "resposta": "Palmeiras"
+  },
+  {
+   "id": "FUT013",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual craque brasileiro tem o apelido de \"Fenômeno\"?",
+   "opcoes": [
+    "Romário",
+    "Rivaldo",
+    "Ronaldo",
+    "Ronaldinho Gaúcho"
+   ],
+   "resposta": "Ronaldo"
+  },
+  {
+   "id": "FUT014",
+   "categoria": "Futebol",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "Uma partida oficial de futebol tem dois tempos de 45 minutos.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "FUT015",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual seleção venceu o Brasil no jogo decisivo da Copa de 1950, o \"Maracanaço\"?",
+   "opcoes": [
+    "Argentina",
+    "Uruguai",
+    "Itália",
+    "Suécia"
+   ],
+   "resposta": "Uruguai"
+  },
+  {
+   "id": "FUT016",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em que ano o Brasil foi tetracampeão, com Romário e Bebeto?",
+   "opcoes": [
+    "1990",
+    "1994",
+    "1998",
+    "2002"
+   ],
+   "resposta": "1994"
+  },
+  {
+   "id": "FUT017",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual seleção venceu a Copa do Mundo de 2022, no Catar?",
+   "opcoes": [
+    "França",
+    "Croácia",
+    "Argentina",
+    "Brasil"
+   ],
+   "resposta": "Argentina"
+  },
+  {
+   "id": "FUT018",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quem venceu o Brasil na final da Copa do Mundo de 1998?",
+   "opcoes": [
+    "Itália",
+    "Alemanha",
+    "Holanda",
+    "França"
+   ],
+   "resposta": "França"
+  },
+  {
+   "id": "FUT019",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual clube é chamado de \"Tricolor do Morumbi\"?",
+   "opcoes": [
+    "Fluminense",
+    "Grêmio",
+    "São Paulo",
+    "Bahia"
+   ],
+   "resposta": "São Paulo"
+  },
+  {
+   "id": "FUT020",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual é o nome oficial do estádio do Maracanã?",
+   "opcoes": [
+    "Mário Filho",
+    "Magalhães Pinto",
+    "Cícero Pompeu de Toledo",
+    "Paulo Machado de Carvalho"
+   ],
+   "resposta": "Mário Filho"
+  },
+  {
+   "id": "FUT021",
+   "categoria": "Futebol",
+   "formato": "falsa",
+   "dificuldade": 2,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Pelé ganhou três Copas",
+    "Zagallo venceu como técnico",
+    "Brasil venceu a Copa de 1986",
+    "Cafu foi capitão no penta"
+   ],
+   "resposta": "Brasil venceu a Copa de 1986"
+  },
+  {
+   "id": "FUT022",
+   "categoria": "Futebol",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "Ronaldinho Gaúcho foi eleito melhor do mundo pela FIFA em 2004 e 2005.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "FUT023",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual italiano perdeu o último pênalti da final da Copa de 1994?",
+   "opcoes": [
+    "Roberto Baggio",
+    "Paolo Maldini",
+    "Franco Baresi",
+    "Alessandro Del Piero"
+   ],
+   "resposta": "Roberto Baggio"
+  },
+  {
+   "id": "FUT024",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual seleção o Brasil venceu na final da Copa de 1962?",
+   "opcoes": [
+    "Hungria",
+    "Suécia",
+    "Tchecoslováquia",
+    "Iugoslávia"
+   ],
+   "resposta": "Tchecoslováquia"
+  },
+  {
+   "id": "FUT025",
+   "categoria": "Futebol",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Em que cidade foi disputada a final da Copa de 2002?",
+   "opcoes": [
+    "Seul",
+    "Tóquio",
+    "Yokohama",
+    "Osaka"
+   ],
+   "resposta": "Yokohama"
+  },
+  {
+   "id": "TV011",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em \"Chaves\", quem vive cobrando o aluguel atrasado da vila?",
+   "opcoes": [
+    "Seu Madruga",
+    "Senhor Barriga",
+    "Professor Girafales",
+    "Nhonho"
+   ],
+   "resposta": "Senhor Barriga"
+  },
+  {
+   "id": "TV012",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em qual programa aparece a boneca de pano Emília?",
+   "opcoes": [
+    "Castelo Rá-Tim-Bum",
+    "Sítio do Picapau Amarelo",
+    "TV Colosso",
+    "Xou da Xuxa"
+   ],
+   "resposta": "Sítio do Picapau Amarelo"
+  },
+  {
+   "id": "TV013",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual emissora exibiu originalmente o \"Castelo Rá-Tim-Bum\"?",
+   "opcoes": [
+    "Globo",
+    "SBT",
+    "TV Cultura",
+    "Band"
+   ],
+   "resposta": "TV Cultura"
+  },
+  {
+   "id": "TV014",
+   "categoria": "TV e Novela",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "Silvio Santos ficou famoso por jogar aviõezinhos de dinheiro para a plateia.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "TV015",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "A vilã Nazaré Tedesco é de qual novela?",
+   "opcoes": [
+    "Avenida Brasil",
+    "Senhora do Destino",
+    "A Favorita",
+    "Celebridade"
+   ],
+   "resposta": "Senhora do Destino"
+  },
+  {
+   "id": "TV016",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem apresentou o \"Caldeirão\" na Globo de 2000 a 2021?",
+   "opcoes": [
+    "Serginho Groisman",
+    "Luciano Huck",
+    "Marcos Mion",
+    "Fausto Silva"
+   ],
+   "resposta": "Luciano Huck"
+  },
+  {
+   "id": "TV017",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "De qual programa de humor é o bordão \"Cala a boca, Magda!\"?",
+   "opcoes": [
+    "Zorra Total",
+    "A Praça é Nossa",
+    "Sai de Baixo",
+    "Casseta & Planeta"
+   ],
+   "resposta": "Sai de Baixo"
+  },
+  {
+   "id": "TV018",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "O vilão Félix, vivido por Mateus Solano, é de qual novela?",
+   "opcoes": [
+    "Avenida Brasil",
+    "Amor à Vida",
+    "Império",
+    "Fina Estampa"
+   ],
+   "resposta": "Amor à Vida"
+  },
+  {
+   "id": "TV019",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em \"A Grande Família\", qual personagem era vivido por Marco Nanini?",
+   "opcoes": [
+    "Agostinho",
+    "Tuco",
+    "Lineu",
+    "Beiçola"
+   ],
+   "resposta": "Lineu"
+  },
+  {
+   "id": "TV020",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "A novela \"Pantanal\" (1990) foi exibida originalmente por qual emissora?",
+   "opcoes": [
+    "Globo",
+    "SBT",
+    "Band",
+    "Manchete"
+   ],
+   "resposta": "Manchete"
+  },
+  {
+   "id": "TV021",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "A novela \"Escrava Isaura\" (1976) foi baseada no livro de qual autor?",
+   "opcoes": [
+    "José de Alencar",
+    "Machado de Assis",
+    "Bernardo Guimarães",
+    "Aluísio Azevedo"
+   ],
+   "resposta": "Bernardo Guimarães"
+  },
+  {
+   "id": "TV022",
+   "categoria": "TV e Novela",
+   "formato": "falsa",
+   "dificuldade": 1,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Didi era Renato Aragão",
+    "Mussum era dos Trapalhões",
+    "Chapolin é brasileiro",
+    "Sítio é de Monteiro Lobato"
+   ],
+   "resposta": "Chapolin é brasileiro"
+  },
+  {
+   "id": "TV023",
+   "categoria": "TV e Novela",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "A TV Globo foi inaugurada em 1965.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "TV024",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Quem interpretou a Viúva Porcina em \"Roque Santeiro\" (1985)?",
+   "opcoes": [
+    "Betty Faria",
+    "Regina Duarte",
+    "Glória Pires",
+    "Susana Vieira"
+   ],
+   "resposta": "Regina Duarte"
+  },
+  {
+   "id": "TV025",
+   "categoria": "TV e Novela",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual foi a primeira emissora de TV do Brasil, inaugurada em 1950?",
+   "opcoes": [
+    "TV Tupi",
+    "TV Record",
+    "TV Excelsior",
+    "TV Globo"
+   ],
+   "resposta": "TV Tupi"
+  },
+  {
+   "id": "GAM011",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é o nome do irmão de Mario, que usa roupa verde?",
+   "opcoes": [
+    "Wario",
+    "Toad",
+    "Luigi",
+    "Yoshi"
+   ],
+   "resposta": "Luigi"
+  },
+  {
+   "id": "GAM012",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual jogo russo tem peças de 4 blocos que caem e somem ao completar linhas?",
+   "opcoes": [
+    "Pac-Man",
+    "Tetris",
+    "Columns",
+    "Candy Crush"
+   ],
+   "resposta": "Tetris"
+  },
+  {
+   "id": "GAM013",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é o nome da princesa que Mario costuma resgatar?",
+   "opcoes": [
+    "Zelda",
+    "Daisy",
+    "Peach",
+    "Rosalina"
+   ],
+   "resposta": "Peach"
+  },
+  {
+   "id": "GAM014",
+   "categoria": "Games",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "O Pokémon número 1 da Pokédex é o Bulbasaur.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "GAM015",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "O que significa a sigla do jogo \"GTA\"?",
+   "opcoes": [
+    "Great Town Action",
+    "Grand Theft Auto",
+    "Gangster Turbo Attack",
+    "Grand Total Arena"
+   ],
+   "resposta": "Grand Theft Auto"
+  },
+  {
+   "id": "GAM016",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual jogo de futebol da EA passou a se chamar \"EA Sports FC\"?",
+   "opcoes": [
+    "PES",
+    "FIFA",
+    "Football Manager",
+    "Rocket League"
+   ],
+   "resposta": "FIFA"
+  },
+  {
+   "id": "GAM017",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual é o nome do vilão tartaruga dos jogos do Mario?",
+   "opcoes": [
+    "Ganon",
+    "Eggman",
+    "Bowser",
+    "King Dedede"
+   ],
+   "resposta": "Bowser"
+  },
+  {
+   "id": "GAM018",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual é o nome do cientista vilão dos jogos do Sonic?",
+   "opcoes": [
+    "Dr. Wily",
+    "Dr. Eggman",
+    "Dr. Neo Cortex",
+    "Bowser"
+   ],
+   "resposta": "Dr. Eggman"
+  },
+  {
+   "id": "GAM019",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em que ano o Nintendo Switch foi lançado?",
+   "opcoes": [
+    "2013",
+    "2015",
+    "2017",
+    "2019"
+   ],
+   "resposta": "2017"
+  },
+  {
+   "id": "GAM020",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual empresa brasileira distribuía os consoles da Sega no Brasil?",
+   "opcoes": [
+    "Gradiente",
+    "Tectoy",
+    "Playtronic",
+    "Dynacom"
+   ],
+   "resposta": "Tectoy"
+  },
+  {
+   "id": "GAM021",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em \"Street Fighter\", qual lutador brasileiro tem pele verde e solta choques?",
+   "opcoes": [
+    "Dhalsim",
+    "Guile",
+    "Blanka",
+    "Zangief"
+   ],
+   "resposta": "Blanka"
+  },
+  {
+   "id": "GAM022",
+   "categoria": "Games",
+   "formato": "falsa",
+   "dificuldade": 2,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Kirby é rosa",
+    "Yoshi é um dinossauro",
+    "Pac-Man é da Nintendo",
+    "Lara Croft é de Tomb Raider"
+   ],
+   "resposta": "Pac-Man é da Nintendo"
+  },
+  {
+   "id": "GAM023",
+   "categoria": "Games",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "Em \"Mortal Kombat\", o golpe final que acaba com o rival se chama Fatality.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "GAM024",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Mario estreou com o nome \"Jumpman\" em qual jogo de 1981?",
+   "opcoes": [
+    "Mario Bros.",
+    "Donkey Kong",
+    "Pac-Man",
+    "Popeye"
+   ],
+   "resposta": "Donkey Kong"
+  },
+  {
+   "id": "GAM025",
+   "categoria": "Games",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual designer japonês criou Mario e Zelda?",
+   "opcoes": [
+    "Hideo Kojima",
+    "Satoru Iwata",
+    "Shigeru Miyamoto",
+    "Yuji Naka"
+   ],
+   "resposta": "Shigeru Miyamoto"
+  },
+  {
+   "id": "NET011",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual app de fotos que somem tem um fantasminha como logo?",
+   "opcoes": [
+    "Snapchat",
+    "Pinterest",
+    "Tumblr",
+    "Instagram"
+   ],
+   "resposta": "Snapchat"
+  },
+  {
+   "id": "NET012",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "O que significa \"GG\" no fim de uma partida online?",
+   "opcoes": [
+    "Good game",
+    "Go go",
+    "Great goal",
+    "Game galera"
+   ],
+   "resposta": "Good game"
+  },
+  {
+   "id": "NET013",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual símbolo é usado para criar uma hashtag?",
+   "opcoes": [
+    "@",
+    "#",
+    "&",
+    "*"
+   ],
+   "resposta": "#"
+  },
+  {
+   "id": "NET014",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual buscador virou verbo, como em \"dá um ___ aí\"?",
+   "opcoes": [
+    "Bing",
+    "Yahoo",
+    "Google",
+    "Cadê"
+   ],
+   "resposta": "Google"
+  },
+  {
+   "id": "NET015",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual app de mensagens tem um aviãozinho de papel como logo?",
+   "opcoes": [
+    "WhatsApp",
+    "Telegram",
+    "Signal",
+    "Messenger"
+   ],
+   "resposta": "Telegram"
+  },
+  {
+   "id": "NET016",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Como se chama o meme do cachorro Shiba Inu com frases coloridas?",
+   "opcoes": [
+    "Grumpy",
+    "Nyan",
+    "Doge",
+    "Pepe"
+   ],
+   "resposta": "Doge"
+  },
+  {
+   "id": "NET017",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual gata de meme ficou famosa pela cara sempre emburrada?",
+   "opcoes": [
+    "Nyan Cat",
+    "Grumpy Cat",
+    "Keyboard Cat",
+    "Longcat"
+   ],
+   "resposta": "Grumpy Cat"
+  },
+  {
+   "id": "NET018",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em que ano a Wikipédia foi lançada?",
+   "opcoes": [
+    "1998",
+    "2001",
+    "2004",
+    "2007"
+   ],
+   "resposta": "2001"
+  },
+  {
+   "id": "NET019",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Complete o meme brasileiro: \"Já acabou, ___?\"",
+   "opcoes": [
+    "Tereza",
+    "Larissa",
+    "Jéssica",
+    "Bianca"
+   ],
+   "resposta": "Jéssica"
+  },
+  {
+   "id": "NET020",
+   "categoria": "Internet e Memes",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "O Orkut foi criado por um engenheiro que trabalhava no Google.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "NET021",
+   "categoria": "Internet e Memes",
+   "formato": "vf",
+   "dificuldade": 3,
+   "pergunta": "O primeiro vídeo postado no YouTube foi gravado num zoológico.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "NET022",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "O que significa \"LOL\" nas conversas em inglês?",
+   "opcoes": [
+    "Rindo muito alto",
+    "Muito obrigado",
+    "Até logo",
+    "Estou online"
+   ],
+   "resposta": "Rindo muito alto"
+  },
+  {
+   "id": "NET023",
+   "categoria": "Internet e Memes",
+   "formato": "falsa",
+   "dificuldade": 1,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Gmail é do Google",
+    "Wikipédia é colaborativa",
+    "WhatsApp é da Apple",
+    "Android é do Google"
+   ],
+   "resposta": "WhatsApp é da Apple"
+  },
+  {
+   "id": "NET024",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Quem é considerado o criador da World Wide Web (www)?",
+   "opcoes": [
+    "Bill Gates",
+    "Steve Jobs",
+    "Tim Berners-Lee",
+    "Vint Cerf"
+   ],
+   "resposta": "Tim Berners-Lee"
+  },
+  {
+   "id": "NET025",
+   "categoria": "Internet e Memes",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual cientista inventou a palavra \"meme\", em 1976?",
+   "opcoes": [
+    "Carl Sagan",
+    "Richard Dawkins",
+    "Stephen Hawking",
+    "Charles Darwin"
+   ],
+   "resposta": "Richard Dawkins"
+  },
+  {
+   "id": "MUS011",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual cantora é chamada de \"Rainha do Rock\" brasileiro?",
+   "opcoes": [
+    "Pitty",
+    "Cássia Eller",
+    "Rita Lee",
+    "Elis Regina"
+   ],
+   "resposta": "Rita Lee"
+  },
+  {
+   "id": "MUS012",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual banda gravou \"Que País É Este\" em 1987?",
+   "opcoes": [
+    "Titãs",
+    "Legião Urbana",
+    "Capital Inicial",
+    "Paralamas do Sucesso"
+   ],
+   "resposta": "Legião Urbana"
+  },
+  {
+   "id": "MUS013",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual dupla eternizou \"Evidências\", o hino dos karaokês, em 1990?",
+   "opcoes": [
+    "Zezé Di Camargo & Luciano",
+    "Chitãozinho & Xororó",
+    "Leandro & Leonardo",
+    "Bruno & Marrone"
+   ],
+   "resposta": "Chitãozinho & Xororó"
+  },
+  {
+   "id": "MUS014",
+   "categoria": "Música",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "Ivete Sangalo ficou famosa como vocalista da Banda Eva.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "MUS015",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem canta \"Ai Se Eu Te Pego\", hit mundial de 2011?",
+   "opcoes": [
+    "Gusttavo Lima",
+    "Luan Santana",
+    "Michel Teló",
+    "Lucas Lucco"
+   ],
+   "resposta": "Michel Teló"
+  },
+  {
+   "id": "MUS016",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual rapper lançou o álbum \"AmarElo\" em 2019?",
+   "opcoes": [
+    "Criolo",
+    "Emicida",
+    "Djonga",
+    "Mano Brown"
+   ],
+   "resposta": "Emicida"
+  },
+  {
+   "id": "MUS017",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual grupo de rap lançou \"Sobrevivendo no Inferno\" (1997)?",
+   "opcoes": [
+    "Facção Central",
+    "Planet Hemp",
+    "Racionais MC's",
+    "Thaíde & DJ Hum"
+   ],
+   "resposta": "Racionais MC's"
+  },
+  {
+   "id": "MUS018",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual cantor é conhecido como \"Rei do Rock\"?",
+   "opcoes": [
+    "Chuck Berry",
+    "Elvis Presley",
+    "Little Richard",
+    "Jerry Lee Lewis"
+   ],
+   "resposta": "Elvis Presley"
+  },
+  {
+   "id": "MUS019",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quantas são as notas musicais (dó, ré, mi...)?",
+   "opcoes": [
+    "5",
+    "7",
+    "8",
+    "12"
+   ],
+   "resposta": "7"
+  },
+  {
+   "id": "MUS020",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Quem compôs \"Aquarela do Brasil\" (1939)?",
+   "opcoes": [
+    "Noel Rosa",
+    "Pixinguinha",
+    "Ary Barroso",
+    "Cartola"
+   ],
+   "resposta": "Ary Barroso"
+  },
+  {
+   "id": "MUS021",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual cantora gravou \"Como Nossos Pais\", de Belchior, em 1976?",
+   "opcoes": [
+    "Gal Costa",
+    "Elis Regina",
+    "Maria Bethânia",
+    "Nara Leão"
+   ],
+   "resposta": "Elis Regina"
+  },
+  {
+   "id": "MUS022",
+   "categoria": "Música",
+   "formato": "falsa",
+   "dificuldade": 2,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Gil foi ministro da Cultura",
+    "Freddie Mercury era do Queen",
+    "Cazuza foi do Barão Vermelho",
+    "Anitta nasceu em Salvador"
+   ],
+   "resposta": "Anitta nasceu em Salvador"
+  },
+  {
+   "id": "MUS023",
+   "categoria": "Música",
+   "formato": "vf",
+   "dificuldade": 3,
+   "pergunta": "\"Asa Branca\" foi composta por Luiz Gonzaga e Humberto Teixeira.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "MUS024",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual festival de 1985 no Rio reuniu Queen, Iron Maiden e Ozzy?",
+   "opcoes": [
+    "Lollapalooza",
+    "Hollywood Rock",
+    "Rock in Rio",
+    "Monsters of Rock"
+   ],
+   "resposta": "Rock in Rio"
+  },
+  {
+   "id": "MUS025",
+   "categoria": "Música",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual movimento dos anos 60 teve Caetano Veloso e Gilberto Gil à frente?",
+   "opcoes": [
+    "Bossa Nova",
+    "Jovem Guarda",
+    "Tropicália",
+    "Clube da Esquina"
+   ],
+   "resposta": "Tropicália"
+  },
+  {
+   "id": "ART011",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quem pintou o quadro \"O Grito\"?",
+   "opcoes": [
+    "Edvard Munch",
+    "Van Gogh",
+    "Pablo Picasso",
+    "Salvador Dalí"
+   ],
+   "resposta": "Edvard Munch"
+  },
+  {
+   "id": "ART012",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quem esculpiu a famosa estátua de mármore \"Davi\", exposta em Florença?",
+   "opcoes": [
+    "Michelangelo",
+    "Rafael",
+    "Auguste Rodin",
+    "Bernini"
+   ],
+   "resposta": "Michelangelo"
+  },
+  {
+   "id": "ART013",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual pintor espanhol ficou famoso pelos relógios \"derretidos\"?",
+   "opcoes": [
+    "Salvador Dalí",
+    "Pablo Picasso",
+    "Francisco de Goya",
+    "Joan Miró"
+   ],
+   "resposta": "Salvador Dalí"
+  },
+  {
+   "id": "ART014",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quem escreveu \"Grande Sertão: Veredas\"?",
+   "opcoes": [
+    "Guimarães Rosa",
+    "Graciliano Ramos",
+    "Jorge Amado",
+    "Clarice Lispector"
+   ],
+   "resposta": "Guimarães Rosa"
+  },
+  {
+   "id": "ART015",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem escreveu a saga \"Harry Potter\"?",
+   "opcoes": [
+    "J. K. Rowling",
+    "J. R. R. Tolkien",
+    "C. S. Lewis",
+    "Rick Riordan"
+   ],
+   "resposta": "J. K. Rowling"
+  },
+  {
+   "id": "ART016",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual arquiteto projetou os principais prédios de Brasília?",
+   "opcoes": [
+    "Oscar Niemeyer",
+    "Burle Marx",
+    "Lina Bo Bardi",
+    "Paulo Mendes da Rocha"
+   ],
+   "resposta": "Oscar Niemeyer"
+  },
+  {
+   "id": "ART017",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Picasso foi um dos criadores de qual movimento artístico?",
+   "opcoes": [
+    "Cubismo",
+    "Impressionismo",
+    "Barroco",
+    "Surrealismo"
+   ],
+   "resposta": "Cubismo"
+  },
+  {
+   "id": "ART018",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quem criou o Homem-Aranha junto com o desenhista Steve Ditko?",
+   "opcoes": [
+    "Stan Lee",
+    "Jack Kirby",
+    "Bob Kane",
+    "Jerry Siegel"
+   ],
+   "resposta": "Stan Lee"
+  },
+  {
+   "id": "ART019",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem escreveu \"Dom Quixote\"?",
+   "opcoes": [
+    "Miguel de Cervantes",
+    "Dante Alighieri",
+    "Luís de Camões",
+    "Victor Hugo"
+   ],
+   "resposta": "Miguel de Cervantes"
+  },
+  {
+   "id": "ART020",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual artista da pop art pintou as famosas latas de sopa Campbell?",
+   "opcoes": [
+    "Andy Warhol",
+    "Roy Lichtenstein",
+    "Keith Haring",
+    "Jackson Pollock"
+   ],
+   "resposta": "Andy Warhol"
+  },
+  {
+   "id": "ART021",
+   "categoria": "Artes",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual escultor barroco mineiro fez os Profetas de Congonhas?",
+   "opcoes": [
+    "Aleijadinho",
+    "Mestre Valentim",
+    "Victor Brecheret",
+    "Candido Portinari"
+   ],
+   "resposta": "Aleijadinho"
+  },
+  {
+   "id": "ART022",
+   "categoria": "Artes",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "Van Gogh vendeu milhares de quadros e ficou rico ainda em vida.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Falso"
+  },
+  {
+   "id": "ART023",
+   "categoria": "Artes",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "O Batman foi criado antes do Homem-Aranha.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "ART024",
+   "categoria": "Artes",
+   "formato": "falsa",
+   "dificuldade": 1,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Frida Kahlo era mexicana",
+    "Machado fundou a ABL",
+    "A Torre Eiffel fica em Paris",
+    "Tarsila pintou \"Guernica\""
+   ],
+   "resposta": "Tarsila pintou \"Guernica\""
+  },
+  {
+   "id": "ART025",
+   "categoria": "Artes",
+   "formato": "falsa",
+   "dificuldade": 3,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Portinari era brasileiro",
+    "Monet era francês",
+    "Botticelli era espanhol",
+    "Rembrandt era holandês"
+   ],
+   "resposta": "Botticelli era espanhol"
+  },
+  {
+   "id": "TEC011",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "O que significa a sigla \"USB\", das entradas do computador?",
+   "opcoes": [
+    "Universal Serial Bus",
+    "Unidade de Sinal Básico",
+    "Ultra Speed Base",
+    "United System Board"
+   ],
+   "resposta": "Universal Serial Bus"
+  },
+  {
+   "id": "TEC012",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem criou o Facebook em 2004?",
+   "opcoes": [
+    "Mark Zuckerberg",
+    "Jack Dorsey",
+    "Larry Page",
+    "Elon Musk"
+   ],
+   "resposta": "Mark Zuckerberg"
+  },
+  {
+   "id": "TEC013",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual memória do computador perde os dados quando ele é desligado?",
+   "opcoes": [
+    "RAM",
+    "ROM",
+    "SSD",
+    "HD"
+   ],
+   "resposta": "RAM"
+  },
+  {
+   "id": "TEC014",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual empresa fabrica os celulares da linha Galaxy?",
+   "opcoes": [
+    "Samsung",
+    "LG",
+    "Motorola",
+    "Xiaomi"
+   ],
+   "resposta": "Samsung"
+  },
+  {
+   "id": "TEC015",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual sistema operacional tem um pinguim como mascote?",
+   "opcoes": [
+    "Linux",
+    "Windows",
+    "macOS",
+    "Android"
+   ],
+   "resposta": "Linux"
+  },
+  {
+   "id": "TEC016",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quem fundou a Amazon?",
+   "opcoes": [
+    "Jeff Bezos",
+    "Elon Musk",
+    "Larry Ellison",
+    "Jack Ma"
+   ],
+   "resposta": "Jeff Bezos"
+  },
+  {
+   "id": "TEC017",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Quem é considerada a primeira programadora da história?",
+   "opcoes": [
+    "Ada Lovelace",
+    "Grace Hopper",
+    "Marie Curie",
+    "Hedy Lamarr"
+   ],
+   "resposta": "Ada Lovelace"
+  },
+  {
+   "id": "TEC018",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "No Windows, Ctrl + qual letra copia um texto?",
+   "opcoes": [
+    "C",
+    "V",
+    "X",
+    "Z"
+   ],
+   "resposta": "C"
+  },
+  {
+   "id": "TEC019",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Como se chama o golpe de mensagem falsa que tenta roubar suas senhas?",
+   "opcoes": [
+    "Phishing",
+    "Spam",
+    "Cookie",
+    "Firewall"
+   ],
+   "resposta": "Phishing"
+  },
+  {
+   "id": "TEC020",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual computador eletrônico gigante foi apresentado nos EUA em 1946?",
+   "opcoes": [
+    "ENIAC",
+    "UNIVAC",
+    "Apple I",
+    "IBM PC"
+   ],
+   "resposta": "ENIAC"
+  },
+  {
+   "id": "TEC021",
+   "categoria": "Tecnologia",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em que ano o Google foi fundado?",
+   "opcoes": [
+    "1998",
+    "1995",
+    "2001",
+    "2004"
+   ],
+   "resposta": "1998"
+  },
+  {
+   "id": "TEC022",
+   "categoria": "Tecnologia",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "O nome Bluetooth é uma homenagem a um antigo rei viking.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "TEC023",
+   "categoria": "Tecnologia",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "O mouse de computador foi inventado depois do primeiro iPhone.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Falso"
+  },
+  {
+   "id": "TEC024",
+   "categoria": "Tecnologia",
+   "formato": "falsa",
+   "dificuldade": 1,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Linux é um sistema aberto",
+    "Steve Jobs fundou o Google",
+    "A Nintendo é japonesa",
+    "O Gmail é do Google"
+   ],
+   "resposta": "Steve Jobs fundou o Google"
+  },
+  {
+   "id": "TEC025",
+   "categoria": "Tecnologia",
+   "formato": "falsa",
+   "dificuldade": 2,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "GPS usa satélites",
+    "1 GB tem cerca de 1.000 MB",
+    "HD é mais rápido que SSD",
+    "CPU é o processador"
+   ],
+   "resposta": "HD é mais rápido que SSD"
+  },
+  {
+   "id": "ESP001",
+   "categoria": "Esportes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quantos pontos vale uma cesta de fora do arco no basquete?",
+   "opcoes": [
+    "3",
+    "2",
+    "4",
+    "1"
+   ],
+   "resposta": "3"
+  },
+  {
+   "id": "ESP002",
+   "categoria": "Esportes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quantos jogadores cada time tem em quadra no vôlei?",
+   "opcoes": [
+    "6",
+    "5",
+    "7",
+    "4"
+   ],
+   "resposta": "6"
+  },
+  {
+   "id": "ESP003",
+   "categoria": "Esportes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Quantas vezes Ayrton Senna foi campeão mundial de Fórmula 1?",
+   "opcoes": [
+    "3",
+    "2",
+    "4",
+    "5"
+   ],
+   "resposta": "3"
+  },
+  {
+   "id": "ESP004",
+   "categoria": "Esportes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em qual cidade aconteceram os Jogos Olímpicos de 2016?",
+   "opcoes": [
+    "Rio de Janeiro",
+    "São Paulo",
+    "Londres",
+    "Tóquio"
+   ],
+   "resposta": "Rio de Janeiro"
+  },
+  {
+   "id": "ESP005",
+   "categoria": "Esportes",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "No tênis, como os ingleses chamam o placar zero?",
+   "opcoes": [
+    "Love",
+    "Nil",
+    "Deuce",
+    "Ace"
+   ],
+   "resposta": "Love"
+  },
+  {
+   "id": "ESP006",
+   "categoria": "Esportes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual tenista brasileiro foi número 1 do mundo e tri de Roland Garros?",
+   "opcoes": [
+    "Guga",
+    "Fernando Meligeni",
+    "Thomaz Bellucci",
+    "João Fonseca"
+   ],
+   "resposta": "Guga"
+  },
+  {
+   "id": "ESP007",
+   "categoria": "Esportes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em que ano o Brasil ganhou seu primeiro ouro olímpico no futebol masculino?",
+   "opcoes": [
+    "2016",
+    "2012",
+    "2008",
+    "1996"
+   ],
+   "resposta": "2016"
+  },
+  {
+   "id": "ESP008",
+   "categoria": "Esportes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual piloto brasileiro foi campeão da Fórmula 1 em 1972 e 1974?",
+   "opcoes": [
+    "Emerson Fittipaldi",
+    "Nelson Piquet",
+    "Rubens Barrichello",
+    "Felipe Massa"
+   ],
+   "resposta": "Emerson Fittipaldi"
+  },
+  {
+   "id": "ESP009",
+   "categoria": "Esportes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual ginasta brasileira ganhou o ouro no salto nas Olimpíadas de Tóquio 2020?",
+   "opcoes": [
+    "Rebeca Andrade",
+    "Daiane dos Santos",
+    "Flávia Saraiva",
+    "Jade Barbosa"
+   ],
+   "resposta": "Rebeca Andrade"
+  },
+  {
+   "id": "ESP010",
+   "categoria": "Esportes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quantos minutos dura um round padrão no UFC?",
+   "opcoes": [
+    "5",
+    "3",
+    "10",
+    "2"
+   ],
+   "resposta": "5"
+  },
+  {
+   "id": "ESP011",
+   "categoria": "Esportes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual jamaicano ganhou o ouro dos 100 m rasos em 2008, 2012 e 2016?",
+   "opcoes": [
+    "Usain Bolt",
+    "Carl Lewis",
+    "Asafa Powell",
+    "Yohan Blake"
+   ],
+   "resposta": "Usain Bolt"
+  },
+  {
+   "id": "ESP012",
+   "categoria": "Esportes",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual esporte é disputado no Tour de France?",
+   "opcoes": [
+    "Ciclismo",
+    "Atletismo",
+    "Automobilismo",
+    "Hipismo"
+   ],
+   "resposta": "Ciclismo"
+  },
+  {
+   "id": "ESP013",
+   "categoria": "Esportes",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quantas medalhas de ouro Michael Phelps ganhou em Pequim 2008?",
+   "opcoes": [
+    "8",
+    "6",
+    "7",
+    "10"
+   ],
+   "resposta": "8"
+  },
+  {
+   "id": "ESP014",
+   "categoria": "Esportes",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Anderson Silva foi campeão do UFC em qual categoria?",
+   "opcoes": [
+    "Peso médio",
+    "Peso pesado",
+    "Peso leve",
+    "Peso pena"
+   ],
+   "resposta": "Peso médio"
+  },
+  {
+   "id": "ESP015",
+   "categoria": "Esportes",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Em que ano o vôlei masculino do Brasil ganhou seu primeiro ouro olímpico?",
+   "opcoes": [
+    "1992",
+    "1984",
+    "2004",
+    "1996"
+   ],
+   "resposta": "1992"
+  },
+  {
+   "id": "ESP016",
+   "categoria": "Esportes",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Na NBA, quanto tempo dura cada quarto de jogo?",
+   "opcoes": [
+    "12 minutos",
+    "10 minutos",
+    "15 minutos",
+    "20 minutos"
+   ],
+   "resposta": "12 minutos"
+  },
+  {
+   "id": "ESP017",
+   "categoria": "Esportes",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "Oscar Schmidt, o \"Mão Santa\", ficou famoso jogando basquete.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "ESP018",
+   "categoria": "Esportes",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "Marta foi eleita a melhor jogadora do mundo pela FIFA seis vezes, entre 2006 e 2018.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "ESP019",
+   "categoria": "Esportes",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "O torneio de Wimbledon é jogado em quadra de saibro.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Falso"
+  },
+  {
+   "id": "ESP020",
+   "categoria": "Esportes",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "Nelson Piquet nunca foi campeão mundial de Fórmula 1.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Falso"
+  },
+  {
+   "id": "ESP021",
+   "categoria": "Esportes",
+   "formato": "falsa",
+   "dificuldade": 1,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "O judô surgiu no Japão",
+    "O vôlei de praia é olímpico",
+    "O rúgbi usa bola oval",
+    "O basquete surgiu no Brasil"
+   ],
+   "resposta": "O basquete surgiu no Brasil"
+  },
+  {
+   "id": "ESP022",
+   "categoria": "Esportes",
+   "formato": "falsa",
+   "dificuldade": 2,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Senna morreu em Ímola, 1994",
+    "Barrichello foi campeão F1",
+    "Massa correu pela Ferrari",
+    "Fittipaldi venceu a Indy 500"
+   ],
+   "resposta": "Barrichello foi campeão F1"
+  },
+  {
+   "id": "CIN001",
+   "categoria": "Cinema e Séries",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual filme conta a história de um navio que afunda após bater num iceberg?",
+   "opcoes": [
+    "Titanic",
+    "Poseidon",
+    "Piratas do Caribe",
+    "Náufrago"
+   ],
+   "resposta": "Titanic"
+  },
+  {
+   "id": "CIN002",
+   "categoria": "Cinema e Séries",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual filme brasileiro tem os personagens Buscapé e Zé Pequeno?",
+   "opcoes": [
+    "Cidade de Deus",
+    "Tropa de Elite",
+    "Carandiru",
+    "Central do Brasil"
+   ],
+   "resposta": "Cidade de Deus"
+  },
+  {
+   "id": "CIN003",
+   "categoria": "Cinema e Séries",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em \"Tropa de Elite\", quem grita \"Pede pra sair!\"?",
+   "opcoes": [
+    "Capitão Nascimento",
+    "Zé Pequeno",
+    "Matias",
+    "Neto"
+   ],
+   "resposta": "Capitão Nascimento"
+  },
+  {
+   "id": "CIN004",
+   "categoria": "Cinema e Séries",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual série mostra o professor de química Walter White?",
+   "opcoes": [
+    "Breaking Bad",
+    "Better Call Saul",
+    "Ozark",
+    "Narcos"
+   ],
+   "resposta": "Breaking Bad"
+  },
+  {
+   "id": "CIN005",
+   "categoria": "Cinema e Séries",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual animação da Disney tem a música \"Livre Estou\" (Let It Go)?",
+   "opcoes": [
+    "Frozen",
+    "Enrolados",
+    "Moana",
+    "Valente"
+   ],
+   "resposta": "Frozen"
+  },
+  {
+   "id": "CIN006",
+   "categoria": "Cinema e Séries",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Em \"O Rei Leão\", quem é o tio malvado de Simba?",
+   "opcoes": [
+    "Scar",
+    "Mufasa",
+    "Rafiki",
+    "Zazu"
+   ],
+   "resposta": "Scar"
+  },
+  {
+   "id": "CIN007",
+   "categoria": "Cinema e Séries",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual série tem os amigos Ross, Rachel, Monica e Joey?",
+   "opcoes": [
+    "Friends",
+    "How I Met Your Mother",
+    "Seinfeld",
+    "The Big Bang Theory"
+   ],
+   "resposta": "Friends"
+  },
+  {
+   "id": "CIN008",
+   "categoria": "Cinema e Séries",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em qual série as famílias disputam o Trono de Ferro?",
+   "opcoes": [
+    "Game of Thrones",
+    "The Witcher",
+    "Vikings",
+    "The Crown"
+   ],
+   "resposta": "Game of Thrones"
+  },
+  {
+   "id": "CIN009",
+   "categoria": "Cinema e Séries",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quem dirigiu o filme \"Jurassic Park\" (1993)?",
+   "opcoes": [
+    "Steven Spielberg",
+    "James Cameron",
+    "George Lucas",
+    "Ridley Scott"
+   ],
+   "resposta": "Steven Spielberg"
+  },
+  {
+   "id": "CIN010",
+   "categoria": "Cinema e Séries",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual atriz foi indicada ao Oscar por \"Central do Brasil\"?",
+   "opcoes": [
+    "Fernanda Montenegro",
+    "Fernanda Torres",
+    "Glória Pires",
+    "Sônia Braga"
+   ],
+   "resposta": "Fernanda Montenegro"
+  },
+  {
+   "id": "CIN011",
+   "categoria": "Cinema e Séries",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Qual filme brasileiro ganhou o Oscar de filme internacional em 2025?",
+   "opcoes": [
+    "Ainda Estou Aqui",
+    "Cidade de Deus",
+    "Central do Brasil",
+    "Bacurau"
+   ],
+   "resposta": "Ainda Estou Aqui"
+  },
+  {
+   "id": "CIN012",
+   "categoria": "Cinema e Séries",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em \"Matrix\" (1999), qual pílula Neo escolhe tomar?",
+   "opcoes": [
+    "Vermelha",
+    "Azul",
+    "Verde",
+    "Amarela"
+   ],
+   "resposta": "Vermelha"
+  },
+  {
+   "id": "CIN013",
+   "categoria": "Cinema e Séries",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Em \"De Volta para o Futuro\", qual carro vira máquina do tempo?",
+   "opcoes": [
+    "DeLorean",
+    "Mustang",
+    "Fusca",
+    "Cadillac"
+   ],
+   "resposta": "DeLorean"
+  },
+  {
+   "id": "CIN014",
+   "categoria": "Cinema e Séries",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Em que ano estreou \"Toy Story\", o primeiro longa todo feito em computador?",
+   "opcoes": [
+    "1995",
+    "1999",
+    "1991",
+    "2001"
+   ],
+   "resposta": "1995"
+  },
+  {
+   "id": "CIN015",
+   "categoria": "Cinema e Séries",
+   "formato": "multipla",
+   "dificuldade": 1,
+   "pergunta": "Qual série sul-coreana de 2021 mostra jogos infantis mortais?",
+   "opcoes": [
+    "Round 6",
+    "Kingdom",
+    "Sweet Home",
+    "Alice in Borderland"
+   ],
+   "resposta": "Round 6"
+  },
+  {
+   "id": "CIN016",
+   "categoria": "Cinema e Séries",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Quem dirigiu o filme \"Cidade de Deus\" (2002)?",
+   "opcoes": [
+    "Fernando Meirelles",
+    "Walter Salles",
+    "José Padilha",
+    "Kleber Mendonça Filho"
+   ],
+   "resposta": "Fernando Meirelles"
+  },
+  {
+   "id": "CIN017",
+   "categoria": "Cinema e Séries",
+   "formato": "multipla",
+   "dificuldade": 3,
+   "pergunta": "Qual foi o 1º filme não falado em inglês a ganhar o Oscar de melhor filme (2020)?",
+   "opcoes": [
+    "Parasita",
+    "Roma",
+    "Coringa",
+    "1917"
+   ],
+   "resposta": "Parasita"
+  },
+  {
+   "id": "CIN018",
+   "categoria": "Cinema e Séries",
+   "formato": "multipla",
+   "dificuldade": 2,
+   "pergunta": "Quem fez o Coringa em \"Batman: O Cavaleiro das Trevas\" (2008)?",
+   "opcoes": [
+    "Heath Ledger",
+    "Joaquin Phoenix",
+    "Jared Leto",
+    "Jack Nicholson"
+   ],
+   "resposta": "Heath Ledger"
+  },
+  {
+   "id": "CIN019",
+   "categoria": "Cinema e Séries",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "Em \"Up: Altas Aventuras\", a casa voa presa a pipas.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Falso"
+  },
+  {
+   "id": "CIN020",
+   "categoria": "Cinema e Séries",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "Em \"Procurando Nemo\", o pai de Nemo se chama Marlin.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "CIN021",
+   "categoria": "Cinema e Séries",
+   "formato": "vf",
+   "dificuldade": 1,
+   "pergunta": "A família de \"Os Simpsons\" mora na cidade de Springfield.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "CIN022",
+   "categoria": "Cinema e Séries",
+   "formato": "vf",
+   "dificuldade": 2,
+   "pergunta": "Em \"La Casa de Papel\", os ladrões usam máscaras de Salvador Dalí.",
+   "opcoes": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "resposta": "Verdadeiro"
+  },
+  {
+   "id": "CIN023",
+   "categoria": "Cinema e Séries",
+   "formato": "falsa",
+   "dificuldade": 1,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Shrek é um ogro",
+    "Nemo é um peixe-palhaço",
+    "Bambi é um coelho",
+    "Dumbo é um elefante"
+   ],
+   "resposta": "Bambi é um coelho"
+  },
+  {
+   "id": "CIN024",
+   "categoria": "Cinema e Séries",
+   "formato": "falsa",
+   "dificuldade": 1,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "Harry estuda em Hogwarts",
+    "Frodo leva o Um Anel",
+    "Batman mora em Metrópolis",
+    "O Hulk fica verde"
+   ],
+   "resposta": "Batman mora em Metrópolis"
+  },
+  {
+   "id": "CIN025",
+   "categoria": "Cinema e Séries",
+   "formato": "falsa",
+   "dificuldade": 3,
+   "pergunta": "Qual destas é FALSA?",
+   "opcoes": [
+    "\"Psicose\" é de Hitchcock",
+    "\"Kill Bill\" é de Tarantino",
+    "\"Tubarão\" é de Spielberg",
+    "\"E.T.\" é de Tarantino"
+   ],
+   "resposta": "\"E.T.\" é de Tarantino"
+  }
+ ]
+}

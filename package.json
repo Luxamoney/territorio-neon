@@ -1,0 +1,25 @@
+{
+  "name": "territorio-neon",
+  "version": "1.0.0",
+  "description": "Jogo de tabuleiro de festa com trivia para jogar com os amigos no navegador",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "tsc -p . && vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "peerjs": "^1.5.5"
+  },
+  "type": "module"
+}
