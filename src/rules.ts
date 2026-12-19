@@ -16,20 +16,39 @@ export interface Player {
   hand: CardId[];
   cardsPlayed: number;
   cartographer: boolean;
+  /** Troféus ganhos em minigame e defesas (podem ser roubados). */
+  earnedTrophies: number;
+  /** Vitórias em minigames (contam no ranking). */
+  minigameWins: number;
+  /** Dica Hackeada: a próxima pergunta esconde 2 alternativas erradas. */
+  hint: boolean;
+  /** Seguro: +6 moedas se perder um terreno antes do próximo turno. */
+  insured: boolean;
+  /** Overclock: próximo minigame vale x1,25. */
+  overclock: boolean;
   /** Ofertas do lojista para este jogador nesta rodada (null = já comprada). */
   offer: (ShopItem | null)[];
 }
 
-export type CardId = "escudo" | "maoLeve" | "cartografo" | "bomba" | "ladrao" | "chantagem";
+export type CardId =
+  | "escudo" | "maoLeve" | "cartografo" | "bomba" | "ladrao" | "chantagem"
+  | "dica" | "seguro" | "overclock" | "sabotagem" | "imposto" | "hackerLoja";
 export type ShopItem = CardId | "trofeu";
 
-export const CARDS: Record<CardId, { name: string; text: string; target: "ownTile" | "player" | "none"; price: number }> = {
+export const CARDS: Record<CardId, { name: string; text: string; target: "ownTile" | "enemyTile" | "player" | "none"; price: number }> = {
   escudo: { name: "Escudo", text: "Anula o próximo ataque contra o terreno escolhido.", target: "ownTile", price: 4 },
   maoLeve: { name: "Mão Leve", text: "Rouba 4 moedas de um jogador.", target: "player", price: 4 },
   cartografo: { name: "Cartógrafo", text: "Neste turno você pode ocupar ou atacar um terreno que não é vizinho.", target: "none", price: 4 },
   bomba: { name: "Bomba de Moedas", text: "Todos os outros perdem 3 moedas.", target: "none", price: 4 },
   ladrao: { name: "Ladrão de Troféu", text: "Duelo de trivia contra quem tem troféu comprado ou roubado. Ganhou, rouba 1. Usa sua ação.", target: "player", price: 7 },
   chantagem: { name: "Chantagem", text: "O alvo te paga 5 moedas. Sem 5 moedas, perde 1 troféu comprado ou roubado; sem troféu, você leva todas as moedas dele.", target: "player", price: 8 },
+  // Reunião 19/12 (Marcos + diretor criativo Victor): cartas novas.
+  dica: { name: "Dica Hackeada", text: "Na sua próxima pergunta, 2 alternativas erradas somem.", target: "none", price: 3 },
+  seguro: { name: "Seguro", text: "Se você perder um terreno antes do seu próximo turno, recebe 6 moedas.", target: "none", price: 3 },
+  overclock: { name: "Overclock", text: "Sua pontuação no próximo minigame vale x1,25.", target: "none", price: 5 },
+  sabotagem: { name: "Sabotagem", text: "Derruba a muralha e o escudo de um terreno inimigo (selecione no mapa).", target: "enemyTile", price: 5 },
+  imposto: { name: "Imposto", text: "Cada rival com mais moedas que você te paga 2.", target: "none", price: 4 },
+  hackerLoja: { name: "Hacker de Loja", text: "Troca as 3 ofertas do lojista para você nesta rodada.", target: "none", price: 3 },
 };
 const CARD_IDS = Object.keys(CARDS) as CardId[];
 
@@ -56,7 +75,31 @@ export interface Tile {
   owner: PlayerId | null;
   wall: boolean;
   shield: boolean;
-  immuneUntilRound: number;
+  /** Quantas vezes o dono defendeu este terreno (prédios vão quebrando: 1 rachado, 2 quebrado, 3+ fumaça). */
+  defesas: number;
+  /** Rodada da última defesa contada (no máximo 1 por rodada). */
+  lastDefRound: number;
+  /** Rodada do último ataque sofrido (prédio fica avariado logo depois). */
+  hitRound: number;
+}
+
+export type MinigameId = "fuga" | "codigo" | "palavra" | "puzzle" | "bomba" | "memoria";
+export const MINIGAMES: Record<MinigameId, { name: string; seconds: number; how: string }> = {
+  fuga: { name: "Fuga do Robô", seconds: 45, how: "Desvie dos obstáculos trocando de pista (← → ou A D) e pegue chips. 3 vidas." },
+  codigo: { name: "Código Secreto", seconds: 60, how: "Descubra a senha de 4 cores. Verde: cor e lugar certos. Amarelo: cor certa no lugar errado." },
+  palavra: { name: "Hack de Palavra", seconds: 60, how: "Adivinhe a palavra de 5 letras em 6 tentativas. Verde: lugar certo. Amarelo: existe na palavra." },
+  puzzle: { name: "Holo-Quebra-Cabeça", seconds: 45, how: "Troque as peças de lugar (clique em duas) até montar a imagem." },
+  bomba: { name: "Desarme a Bomba", seconds: 60, how: "Leia as pistas e corte os fios na ordem certa. 3 bombas." },
+  memoria: { name: "Memória Neon", seconds: 45, how: "Repita a sequência de luzes (clique ou teclas 1 2 3 4). A cada acerto ela cresce 1." },
+};
+const MINIGAME_IDS = Object.keys(MINIGAMES) as MinigameId[];
+
+/** Uma linha do resultado do minigame. */
+export interface MinigameRow {
+  player: PlayerId;
+  score: number;
+  place: number;
+  prize: string;
 }
 
 export interface Question {
@@ -73,7 +116,11 @@ export interface Question {
 export type Phase =
   | { kind: "lobby" }
   | { kind: "turn" }
-  | { kind: "pickCategory"; attacker: PlayerId; defender: PlayerId; tile: number; stake?: "tile" | "trophy"; deadline?: number }
+  | { kind: "pickCategory"; attacker: PlayerId; defender: PlayerId; tile: number; stake?: "tile" | "trophy"; deadline?: number; themes?: string[] }
+  // Terreno livre: quem escolheu o terreno escolhe 1 entre 3 temas.
+  | { kind: "occupyPick"; player: PlayerId; tile: number; themes: string[]; deadline: number }
+  // Minigame no fim da rodada: todos jogam a mesma partida (mesma semente) e mandam a pontuação.
+  | { kind: "minigame"; game: MinigameId; seed: number; startAt: number; deadline: number; scores: Record<PlayerId, number> }
   | {
       // Terreno livre: todos respondem (moedas para os mais rápidos). Só quem escolheu pode levar, e só se acertar.
       kind: "occupyQuestion";
@@ -95,7 +142,7 @@ export type Phase =
       wins: Record<PlayerId, number>;
       stake?: "tile" | "trophy";
     }
-  | { kind: "result"; message: string; until: number; marks?: Mark[] }
+  | { kind: "result"; message: string; until: number; marks?: Mark[]; minigame?: { game: MinigameId; rows: MinigameRow[] }; next?: "round" }
   | { kind: "gameOver"; ranking: RankingEntry[] };
 
 /** Quem respondeu o quê na última pergunta (para a tela de resultado). */
@@ -118,6 +165,7 @@ export interface RankingEntry {
   trophies: number;
   tiles: number;
   coins: number;
+  minigameWins: number;
   lobbyPoints: number;
   title?: string;
 }
@@ -137,6 +185,8 @@ export interface Settings {
   trophyOfferChance: number;
   /** Moedas para quem acerta a pergunta do terreno livre, do mais rápido ao mais lento. */
   quizCoins: number[];
+  /** Modo local (um PC só): o minigame é jogado um de cada vez, então o prazo é maior. */
+  hotseat?: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -145,7 +195,8 @@ export const DEFAULT_SETTINGS: Settings = {
   wallCost: 4,
   trophyBasePrice: 15,
   trophyPriceStep: 5,
-  attackFromRound: 4,
+  // Pedido do Victor (19/12): ataque liberado a partir da 2ª rodada.
+  attackFromRound: 2,
   answerSeconds: 30,
   regionCrownTrophies: 2,
   cardSellPrice: 2,
@@ -165,6 +216,8 @@ export interface GameState {
   phase: Phase;
   log: string[];
   usedQuestions: string[];
+  /** Minigames ainda não jogados neste ciclo (gira sem repetir). */
+  mgDeck?: MinigameId[];
   toast?: Toast;
   /** Chat da sala (lobby e partida). */
   chat: ChatLine[];
@@ -191,6 +244,8 @@ export type Action =
   | { type: "pass" }
   | { type: "pickCategory"; category: string }
   | { type: "answer"; option: string }
+  | { type: "pickTheme"; category: string }
+  | { type: "mgScore"; score: number }
   | { type: "tick" }
   | { type: "chat"; text: string };
 
@@ -212,7 +267,7 @@ export function makeTiles(): Tile[] {
     for (let col = 0; col < COLS; col++) {
       // 6 regiões de 2x2.
       const region = Math.floor(row / 2) * 3 + Math.floor(col / 2);
-      tiles.push({ id: row * COLS + col, row, col, region, owner: null, wall: false, shield: false, immuneUntilRound: 0 });
+      tiles.push({ id: row * COLS + col, row, col, region, owner: null, wall: false, shield: false, defesas: 0, lastDefRound: 0, hitRound: 0 });
     }
   }
   return tiles;
@@ -243,7 +298,7 @@ export function currentPlayer(s: GameState): PlayerId | undefined {
 
 /** Troféus que podem ser roubados: só os comprados ou roubados (coroa de distrito só se perde perdendo o terreno). */
 export function stealableTrophies(p: Player): number {
-  return Math.max(0, p.boughtTrophies + p.stolenTrophies);
+  return Math.max(0, p.boughtTrophies + p.stolenTrophies + (p.earnedTrophies ?? 0));
 }
 
 export function trophyPrice(s: GameState, p: Player): number {
@@ -261,7 +316,7 @@ export function trophiesOf(s: GameState, id: PlayerId): number {
   if (!p) return 0;
   let crowns = 0;
   for (let r = 0; r < REGION_NAMES.length; r++) if (regionOwner(s, r) === id) crowns++;
-  return Math.max(0, p.boughtTrophies + p.stolenTrophies + crowns * s.settings.regionCrownTrophies);
+  return Math.max(0, p.boughtTrophies + p.stolenTrophies + (p.earnedTrophies ?? 0) + crowns * s.settings.regionCrownTrophies);
 }
 
 export function canReach(s: GameState, p: Player, tile: Tile): boolean {
@@ -288,14 +343,20 @@ export function cardLimit(s: GameState, p: Player): number {
   return hasPower(s, p.id, POWER.circuito) ? 2 : 1;
 }
 
-/** Chip de Dica: qual alternativa errada some para este jogador (ou null). Sorteio fixo por pergunta e rodada. */
-export function hiddenOption(s: GameState, id: PlayerId, q: Question): string | null {
-  if (!hasPower(s, id, POWER.chip) || !q.opcoes) return null;
+/** Alternativas erradas escondidas para este jogador: Chip de Dica (1) e Dica Hackeada (2). Sorteio fixo por pergunta e rodada. */
+export function hiddenOptions(s: GameState, id: PlayerId, q: Question): string[] {
+  if (!q.opcoes) return [];
+  const p = s.players.find((x) => x.id === id);
+  const n = Math.max(p?.hint ? 2 : 0, hasPower(s, id, POWER.chip) ? 1 : 0);
   const wrong = q.opcoes.filter((o) => o !== String(q.resposta)).sort();
-  if (wrong.length < 2) return null;
+  // Sempre sobra pelo menos 1 errada, senão a resposta fica entregue.
+  const k = Math.min(n, wrong.length - 1);
+  if (k <= 0) return [];
   let h = s.round;
   for (const ch of q.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return wrong[h % wrong.length];
+  const out: string[] = [];
+  for (let i = 0; i < k; i++) out.push(wrong.splice(h % wrong.length, 1)[0]);
+  return out;
 }
 
 export function coinsWord(n: number): string {
@@ -404,18 +465,90 @@ function resetTurnFlags(s: GameState) {
   }
 }
 
+function beginTurn(s: GameState) {
+  s.phase = { kind: "turn" };
+  // Seguro vale até o começo do próximo turno de quem comprou.
+  const p = s.players.find((x) => x.id === currentPlayer(s));
+  if (p) p.insured = false;
+}
+
 function advance(s: GameState, env: Env) {
   resetTurnFlags(s);
   s.turnIndex++;
   if (s.turnIndex < s.order.length) {
-    s.phase = { kind: "turn" };
+    beginTurn(s);
     return;
   }
+  // Pedido do Victor (19/12): minigame SEMPRE no fim da rodada, depois que todos jogaram.
+  startMinigame(s, env);
+}
+
+function nextRound(s: GameState, env: Env) {
   if (s.round >= s.settings.rounds) {
     finish(s);
     return;
   }
   startRound(s, env);
+}
+
+/** Segundos de apresentação do minigame (regras + contagem) antes de começar. */
+export const MG_INTRO_SECONDS = 6;
+/** Tolerância para a pontuação chegar pela rede. */
+export const MG_GRACE_SECONDS = 10;
+
+function startMinigame(s: GameState, env: Env) {
+  if (!s.mgDeck || s.mgDeck.length === 0) {
+    const deck = [...MINIGAME_IDS];
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(env.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    s.mgDeck = deck;
+  }
+  const game = s.mgDeck[0];
+  s.mgDeck = s.mgDeck.slice(1);
+  const secs = MINIGAMES[game].seconds;
+  const startAt = env.now + MG_INTRO_SECONDS * 1000;
+  const n = s.players.filter((p) => p.connected).length;
+  // Num PC só cada um joga na sua vez; online todo mundo joga ao mesmo tempo.
+  const span = s.settings.hotseat ? n * (secs + 30) : secs + MG_GRACE_SECONDS;
+  s.phase = { kind: "minigame", game, seed: Math.floor(env.random() * 2 ** 31), startAt, deadline: startAt + span * 1000, scores: {} };
+  log(s, `Fim da rodada ${s.round}: minigame ${MINIGAMES[game].name}!`);
+}
+
+function resolveMinigame(s: GameState, env: Env) {
+  const ph = s.phase;
+  if (ph.kind !== "minigame") return;
+  const finalRound = s.round >= s.settings.rounds;
+  const rows: MinigameRow[] = s.players.map((p) => ({ player: p.id, score: Math.max(0, Math.round(ph.scores[p.id] ?? 0)), place: 0, prize: "" }));
+  rows.sort((a, b) => b.score - a.score);
+  rows.forEach((r, i) => (r.place = i > 0 && r.score === rows[i - 1].score ? rows[i - 1].place : i + 1));
+  const second = s.players.length === 2 ? 2 : 4;
+  const winners: string[] = [];
+  for (const r of rows) {
+    const p = s.players.find((x) => x.id === r.player)!;
+    p.overclock = false;
+    if (r.score <= 0) {
+      r.prize = "—";
+      continue;
+    }
+    if (r.place === 1) {
+      const t = finalRound ? 2 : 1;
+      p.earnedTrophies = (p.earnedTrophies ?? 0) + t;
+      p.minigameWins = (p.minigameWins ?? 0) + 1;
+      r.prize = `+${trophiesWord(t)}`;
+      winners.push(p.name);
+    } else if (r.place === 2) {
+      p.coins += second;
+      r.prize = `+${coinsWord(second)}`;
+    } else if (r.place === 3) {
+      p.coins += 2;
+      r.prize = `+${coinsWord(2)}`;
+    } else r.prize = "—";
+  }
+  const message = winners.length ? `${winners.join(" e ")} ${winners.length > 1 ? "venceram" : "venceu"} o ${MINIGAMES[ph.game].name}!` : `Ninguém pontuou no ${MINIGAMES[ph.game].name}.`;
+  log(s, message);
+  s.phase = { kind: "result", message, until: env.now + 9000, minigame: { game: ph.game, rows }, next: "round" };
 }
 
 function startRound(s: GameState, env: Env) {
@@ -425,6 +558,7 @@ function startRound(s: GameState, env: Env) {
     const income = s.tiles.filter((t) => t.owner === p.id).length;
     p.coins += income + (hasPower(s, p.id, POWER.docas) ? 2 : 0);
     p.offer = rollOffer(s, env);
+    p.insured = false;
   }
   // Quem tem menos troféus joga primeiro (empate: menos terrenos).
   const tilesOf = (id: PlayerId) => s.tiles.filter((t) => t.owner === id).length;
@@ -441,7 +575,7 @@ function startRound(s: GameState, env: Env) {
     }
   }
   log(s, `Rodada ${s.round} começou. Renda: 1 moeda por terreno (+2 para quem domina ${REGION_NAMES[POWER.docas]}).`);
-  s.phase = { kind: "turn" };
+  beginTurn(s);
 }
 
 function finish(s: GameState) {
@@ -450,6 +584,7 @@ function finish(s: GameState) {
     trophies: trophiesOf(s, p.id),
     tiles: s.tiles.filter((t) => t.owner === p.id).length,
     coins: p.coins,
+    minigameWins: p.minigameWins ?? 0,
     lobbyPoints: 0,
   }));
   entries.sort((a, b) => b.trophies - a.trophies || b.tiles - a.tiles || b.coins - a.coins);
@@ -490,6 +625,10 @@ function resolveOccupy(s: GameState, env: Env) {
       prizes.push(`${p.name} +${n}`);
     }
   });
+  for (const id of Object.keys(ph.answers)) {
+    const p = s.players.find((x) => x.id === id);
+    if (p) p.hint = false;
+  }
   const coinsMsg = prizes.length ? ` Moedas: ${prizes.join(", ")}.` : "";
   const marks = marksOf(ph.answers, s.players.filter((p) => p.connected || ph.answers[p.id]).map((p) => p.id), correct);
   if (winner) {
@@ -514,6 +653,10 @@ function resolveDuelRound(s: GameState, env: Env) {
   else winner = d;
   const wins = { ...ph.wins, [winner]: (ph.wins[winner] ?? 0) + 1 };
   const needed = Math.ceil(ph.bestOf / 2);
+  for (const id of [a, d]) {
+    const p = s.players.find((x) => x.id === id);
+    if (p && ph.answers[id]) p.hint = false;
+  }
   if ((wins[a] ?? 0) < needed && (wins[d] ?? 0) < needed) {
     s.phase = {
       ...ph,
@@ -538,26 +681,73 @@ function resolveDuelRound(s: GameState, env: Env) {
     }
     return;
   }
+  tile.hitRound = s.round;
   if ((wins[a] ?? 0) >= needed) {
     tile.owner = a;
     tile.wall = false;
+    tile.shield = false;
     const loot = Math.min(1, def.coins);
     def.coins -= loot;
     att.coins += loot;
-    endTurn(s, env, `${att.name} venceu o duelo e tomou um terreno de ${def.name}! Resposta: ${correct}.`, marks);
+    let extra = "";
+    // Recompensa: tomar um terreno que resistiu 3+ vezes vale 1 troféu.
+    if (tile.defesas >= 3) {
+      att.earnedTrophies = (att.earnedTrophies ?? 0) + 1;
+      extra += ` Derrubou uma fortaleza com ${tile.defesas} defesas: +1 troféu!`;
+    }
+    tile.defesas = 0;
+    tile.lastDefRound = 0;
+    if (def.insured) {
+      def.insured = false;
+      def.coins += 6;
+      extra += ` O Seguro pagou 6 moedas para ${def.name}.`;
+    }
+    endTurn(s, env, `${att.name} venceu o duelo e tomou um terreno de ${def.name}! Resposta: ${correct}.${extra}`, marks);
   } else {
     tile.wall = false;
-    tile.immuneUntilRound = s.round + 1;
     const pay = Math.min(2, att.coins);
     att.coins -= pay;
     def.coins += pay;
     const gain = pay > 0 ? ` e ganhou ${coinsWord(pay)} de ${att.name}` : ` contra ${att.name}`;
-    endTurn(s, env, `${def.name} defendeu o terreno${gain}. Resposta: ${correct}.`, marks);
+    let extra = "";
+    // Pedido do Victor (19/12): sem escudo depois da defesa. O prédio vai quebrando e cada
+    // defesa conta (no máximo 1 por rodada). Na 2ª, 4ª e 6ª defesa o dono ganha 1 troféu.
+    if (tile.lastDefRound !== s.round) {
+      tile.defesas++;
+      tile.lastDefRound = s.round;
+      if (tile.defesas % 2 === 0 && tile.defesas <= 6) {
+        def.earnedTrophies = (def.earnedTrophies ?? 0) + 1;
+        extra = ` ${tile.defesas}ª defesa deste terreno: +1 troféu de resistência!`;
+      }
+    }
+    endTurn(s, env, `${def.name} defendeu o terreno${gain}. Resposta: ${correct}.${extra}`, marks);
   }
 }
 
-/** Segundos que o defensor tem para escolher o tema antes de ser sorteado. */
-export const PICK_SECONDS = 12;
+/** Segundos para escolher o tema antes de ser sorteado (pedido do Victor, 19/12: 30 s). */
+export const PICK_SECONDS = 30;
+/** Quantos temas o defensor vê para escolher (sorteados entre todos). */
+export const DEFENSE_THEMES = 6;
+
+function pickThemes(env: Env, n: number): string[] {
+  const all = categories(env.bank);
+  for (let i = all.length - 1; i > 0; i--) {
+    const j = Math.floor(env.random() * (i + 1));
+    [all[i], all[j]] = [all[j], all[i]];
+  }
+  return all.slice(0, n);
+}
+
+function startOccupyQuestion(s: GameState, env: Env, player: PlayerId, tile: number, category: string) {
+  s.phase = {
+    kind: "occupyQuestion",
+    player,
+    tile,
+    question: shuffleOptions(drawQuestion(s, env, category), env),
+    deadline: env.now + s.settings.answerSeconds * 1000,
+    answers: {},
+  };
+}
 
 function startDuel(s: GameState, env: Env, ph: Extract<Phase, { kind: "pickCategory" }>, category: string) {
   const tile = s.tiles[ph.tile];
@@ -602,6 +792,11 @@ export function apply(prev: GameState, from: PlayerId, action: Action, env: Env)
         hand: [],
         cardsPlayed: 0,
         cartographer: false,
+        earnedTrophies: 0,
+        minigameWins: 0,
+        hint: false,
+        insured: false,
+        overclock: false,
         offer: [],
       });
       log(s, `${action.name} entrou na sala.`);
@@ -630,7 +825,8 @@ export function apply(prev: GameState, from: PlayerId, action: Action, env: Env)
     }
     case "tick": {
       if (ph.kind === "result" && env.now >= ph.until) {
-        advance(s, env);
+        if (ph.next === "round") nextRound(s, env);
+        else advance(s, env);
         return s;
       }
       if (ph.kind === "duel" && env.now >= ph.deadline) {
@@ -642,9 +838,18 @@ export function apply(prev: GameState, from: PlayerId, action: Action, env: Env)
         return s;
       }
       if (ph.kind === "pickCategory" && ph.deadline && env.now >= ph.deadline) {
-        const cats = categories(env.bank);
+        const cats = ph.themes?.length ? ph.themes : categories(env.bank);
         startDuel(s, env, ph, cats[Math.floor(env.random() * cats.length)]);
         log(s, `${playerName(s, ph.defender)} demorou: o tema foi sorteado.`);
+        return s;
+      }
+      if (ph.kind === "occupyPick" && env.now >= ph.deadline) {
+        startOccupyQuestion(s, env, ph.player, ph.tile, ph.themes[Math.floor(env.random() * ph.themes.length)]);
+        log(s, `${playerName(s, ph.player)} demorou: o tema foi sorteado.`);
+        return s;
+      }
+      if (ph.kind === "minigame" && env.now >= ph.deadline) {
+        resolveMinigame(s, env);
         return s;
       }
       return prev;
@@ -670,14 +875,8 @@ export function apply(prev: GameState, from: PlayerId, action: Action, env: Env)
         if (!tile || tile.owner) return prev;
         if (!canReach(s, me, tile)) return prev;
         // Terreno livre é de graça, mas todo mundo disputa a mesma pergunta.
-        s.phase = {
-          kind: "occupyQuestion",
-          player: from,
-          tile: tile.id,
-          question: shuffleOptions(drawQuestion(s, env), env),
-          deadline: env.now + s.settings.answerSeconds * 1000,
-          answers: {},
-        };
+        // Pedido do Victor (19/12): antes, quem escolheu o terreno escolhe 1 entre 3 temas.
+        s.phase = { kind: "occupyPick", player: from, tile: tile.id, themes: pickThemes(env, 3), deadline: env.now + PICK_SECONDS * 1000 };
         return s;
       }
       case "attack": {
@@ -685,7 +884,6 @@ export function apply(prev: GameState, from: PlayerId, action: Action, env: Env)
         if (!tile || !tile.owner || tile.owner === from) return prev;
         const cost = attackCost(s, tile);
         if (s.round < s.settings.attackFromRound || me.coins < cost) return prev;
-        if (tile.immuneUntilRound >= s.round) return prev;
         if (!canReach(s, me, tile)) return prev;
         me.coins -= cost;
         if (tile.shield) {
@@ -694,7 +892,7 @@ export function apply(prev: GameState, from: PlayerId, action: Action, env: Env)
           endTurn(s, env, `O escudo de ${playerName(s, tile.owner)} anulou o ataque de ${me.name}!`);
           return s;
         }
-        s.phase = { kind: "pickCategory", attacker: from, defender: tile.owner, tile: tile.id, deadline: env.now + PICK_SECONDS * 1000 };
+        s.phase = { kind: "pickCategory", attacker: from, defender: tile.owner, tile: tile.id, deadline: env.now + PICK_SECONDS * 1000, themes: pickThemes(env, DEFENSE_THEMES) };
         log(s, `${me.name} atacou ${playerName(s, tile.owner)}! O defensor escolhe o tema.`);
         return s;
       }
@@ -761,7 +959,7 @@ export function apply(prev: GameState, from: PlayerId, action: Action, env: Env)
           if (!target || target.id === from || stealableTrophies(target) < 1) return prev;
           me.hand.splice(action.index, 1);
           me.cardsPlayed++;
-          s.phase = { kind: "pickCategory", attacker: from, defender: target.id, tile: -1, stake: "trophy", deadline: env.now + PICK_SECONDS * 1000 };
+          s.phase = { kind: "pickCategory", attacker: from, defender: target.id, tile: -1, stake: "trophy", deadline: env.now + PICK_SECONDS * 1000, themes: pickThemes(env, DEFENSE_THEMES) };
           announce(s, `${me.name} usou Ladrão de Troféu contra ${target.name}! Duelo valendo 1 troféu.`, from, [target.id]);
           return s;
         } else if (card === "chantagem") {
@@ -781,6 +979,37 @@ export function apply(prev: GameState, from: PlayerId, action: Action, env: Env)
             me.coins += all;
             announce(s, `${target.name} estava liso: ${me.name} levou ${all === 0 ? "nada" : `as últimas ${coinsWord(all)}`}.`, from, [target.id]);
           }
+        } else if (card === "dica") {
+          if (me.hint) return prev;
+          me.hint = true;
+          announce(s, `${me.name} hackeou a próxima pergunta: 2 alternativas erradas vão sumir para ele.`, from);
+        } else if (card === "seguro") {
+          if (me.insured) return prev;
+          me.insured = true;
+          announce(s, `${me.name} fez um Seguro: se perder terreno antes do próximo turno, recebe 6 moedas.`, from);
+        } else if (card === "overclock") {
+          if (me.overclock) return prev;
+          me.overclock = true;
+          announce(s, `${me.name} ligou o Overclock: pontos x1,25 no próximo minigame!`, from);
+        } else if (card === "sabotagem") {
+          const tile = s.tiles[action.tile ?? -1];
+          if (!tile || !tile.owner || tile.owner === from || (!tile.wall && !tile.shield)) return prev;
+          tile.wall = false;
+          tile.shield = false;
+          announce(s, `${me.name} sabotou um terreno de ${playerName(s, tile.owner)}: muralha e escudo no chão!`, from, [tile.owner]);
+        } else if (card === "imposto") {
+          const payers = s.players.filter((p) => p.id !== from && p.coins > me.coins);
+          let got = 0;
+          for (const p of payers) {
+            const n = Math.min(2, p.coins);
+            p.coins -= n;
+            got += n;
+          }
+          me.coins += got;
+          announce(s, payers.length ? `${me.name} cobrou Imposto: ${payers.map((p) => p.name).join(", ")} pagaram, total ${coinsWord(got)}.` : `${me.name} cobrou Imposto, mas ninguém tinha mais moedas que ele.`, from, payers.map((p) => p.id));
+        } else if (card === "hackerLoja") {
+          me.offer = rollOffer(s, env);
+          announce(s, `${me.name} hackeou a loja e ganhou ofertas novas.`, from);
         }
         me.hand.splice(action.index, 1);
         me.cardsPlayed++;
@@ -790,8 +1019,25 @@ export function apply(prev: GameState, from: PlayerId, action: Action, env: Env)
   }
 
   if (ph.kind === "pickCategory" && action.type === "pickCategory" && from === ph.defender) {
-    if (!categories(env.bank).includes(action.category)) return prev;
+    const allowed = ph.themes?.length ? ph.themes : categories(env.bank);
+    if (!allowed.includes(action.category)) return prev;
     startDuel(s, env, ph, action.category);
+    return s;
+  }
+
+  if (ph.kind === "occupyPick" && action.type === "pickTheme" && from === ph.player) {
+    if (!ph.themes.includes(action.category)) return prev;
+    startOccupyQuestion(s, env, ph.player, ph.tile, action.category);
+    return s;
+  }
+
+  if (ph.kind === "minigame" && action.type === "mgScore") {
+    if (ph.scores[from] != null || env.now < ph.startAt) return prev;
+    const raw = Number(action.score);
+    if (!Number.isFinite(raw)) return prev;
+    const score = Math.max(0, Math.min(2000, Math.round(raw * (me.overclock ? 1.25 : 1))));
+    ph.scores = { ...ph.scores, [from]: score };
+    if (s.players.filter((p) => p.connected).every((p) => ph.scores[p.id] != null)) resolveMinigame(s, env);
     return s;
   }
 

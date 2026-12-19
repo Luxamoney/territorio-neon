@@ -1,7 +1,9 @@
 import "./style.css";
-import bankJson from "./data/perguntas_lote3.json";
+import bankJson from "./data/perguntas_lote4.json";
 import {
+  Action,
   CARDS,
+  MINIGAMES,
   COLS,
   GameState,
   Player,
@@ -14,7 +16,7 @@ import {
   attackCost,
   canReach,
   cardLimit,
-  hiddenOption,
+  hiddenOptions,
   itemPrice,
   categories,
   coinsWord,
@@ -30,6 +32,7 @@ import { ART, artColor } from "./art";
 import { sfx } from "./sfx";
 import { Session, hostLocal, hostOnline, joinOnline } from "./net";
 import { mockState } from "./mock";
+import { mountMinigame } from "./minigames";
 
 const bank = (bankJson as { perguntas: Question[] }).perguntas;
 const app = document.getElementById("app")!;
@@ -98,6 +101,8 @@ function goHome() {
   chatDraft = "";
   stageKey = "";
   leaveArmed = 0;
+  pending = null;
+  clearMinigame();
   leftRoom = true;
   document.querySelectorAll(".toast, .duel-intro").forEach((x) => x.remove());
   try { if (location.search) history.replaceState(null, "", location.pathname); } catch { /* página sem histórico */ }
@@ -183,6 +188,8 @@ function playSounds(prev: GameState | null, st: GameState) {
   const k = st.phase.kind;
   if (k !== prev.phase.kind) {
     if (k === "occupyQuestion") sfx.question();
+    else if (k === "occupyPick") sfx.select();
+    else if (k === "minigame") sfx.round();
     else if (k === "pickCategory") sfx.duel();
     else if (k === "duel" && prev.phase.kind === "pickCategory") sfx.question();
     else if (k === "gameOver") sfx.fanfare();
@@ -228,16 +235,21 @@ function autoActor(st: GameState) {
   const ph = st.phase;
   if (ph.kind === "turn") session!.setActor!(currentPlayer(st)!);
   else if (ph.kind === "pickCategory") session!.setActor!(ph.defender);
+  else if (ph.kind === "occupyPick") session!.setActor!(ph.player);
 }
 
 // ---------- Renderização principal ----------
 
 function render() {
-  if (!session) return renderHome();
+  if (!session) {
+    clearMinigame();
+    return renderHome();
+  }
   keepChatFocus(() => {
     if (!state || state.phase.kind === "lobby") renderLobby();
     else renderGame(state);
   });
+  if (state) syncMinigame(state);
 }
 
 // ---------- Chat da sala ----------
@@ -268,7 +280,7 @@ function chatPanel(st: GameState, cls: string): HTMLElement {
   for (const q of QUICK) quick.append(button(esc(q), () => sendChat(q), { kind: "small" }));
   box.append(quick);
   const form = el("form", { class: "chat-form" });
-  const input = el("input", { class: "input chat-input", placeholder: isLocal ? "Mensagem (no modo local sai como quem está na vez)" : "Digite uma mensagem...", maxlength: "140", autocomplete: "off" }) as HTMLInputElement;
+  const input = el("input", { class: "input chat-input", placeholder: "Mensagem…", title: isLocal ? "No modo local, a mensagem sai como quem está na vez" : "", maxlength: "140", autocomplete: "off" }) as HTMLInputElement;
   input.value = chatDraft;
   input.addEventListener("input", () => (chatDraft = input.value));
   input.addEventListener("keydown", (e) => e.stopPropagation());
@@ -428,9 +440,10 @@ function renderGame(st: GameState) {
   const lastN = lines[lines.length - 1]?.n ?? 0;
   if (chatOpen) chatSeen = lastN;
   const unread = lines.filter((c) => c.n > chatSeen && c.from !== me).length;
+  const hideFab = st.phase.kind === "gameOver" || (shopOpen && st.phase.kind === "turn");
   const fab = button(`${icon("chat", 26)}${unread ? `<span class="badge">${unread}</span>` : ""}`, () => { chatOpen = !chatOpen; render(); }, { kind: "chat-fab", title: "Chat da sala" });
-  app.append(fab);
-  if (chatOpen) app.append(chatPanel(st, "game-chat"));
+  if (!hideFab) app.append(fab);
+  if (chatOpen && !hideFab) app.append(chatPanel(st, "game-chat"));
 
   const overlay = renderOverlay(st, me);
   if (overlay) {
@@ -443,6 +456,7 @@ function renderGame(st: GameState) {
     if (isLocal) overlay.classList.add("local");
     app.append(overlay);
   } else stageKey = "";
+  if (pending && st.phase.kind === "turn") app.append(pendingBox());
 }
 let stageKey = "";
 
@@ -464,6 +478,39 @@ function seeded(seed: number): () => number {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+/** Rachaduras, escombros e fumaça por cima do prédio do terreno. */
+function damageSvg(cx: number, cy: number, lvl: number, seed: number): string {
+  const r = seeded(seed * 97 + lvl);
+  const by = cy - 18;
+  let out = `<g class="dmg l${Math.min(3, lvl)}" pointer-events="none">`;
+  const cracks = lvl >= 2 ? 3 : 2;
+  for (let i = 0; i < cracks; i++) {
+    let x = cx - 16 + r() * 32;
+    let y = by - 22 + r() * 10;
+    let d = `M${x.toFixed(1)},${y.toFixed(1)}`;
+    for (let k = 0; k < 4; k++) {
+      x += -8 + r() * 16;
+      y += 7 + r() * 6;
+      d += ` L${x.toFixed(1)},${y.toFixed(1)}`;
+    }
+    out += `<path d="${d}" fill="none" stroke="#05070c" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#ffb347" stroke-width="1.8" stroke-linejoin="round" filter="url(#glow)"/>`;
+  }
+  if (lvl >= 2) {
+    // Telhado arrancado e escombros no chão.
+    out += `<polygon points="${cx - 20},${by - 26} ${cx - 6},${by - 36} ${cx + 2},${by - 24} ${cx + 12},${by - 34} ${cx + 22},${by - 22} ${cx + 18},${by - 14} ${cx - 16},${by - 12}" fill="#1a1d26" stroke="#ff8a1f" stroke-width="1.5" opacity=".92"/>`;
+    for (let i = 0; i < 6; i++) {
+      const x = cx - 30 + r() * 60;
+      const y = cy - 4 + r() * 14;
+      out += `<polygon points="${x.toFixed(1)},${y.toFixed(1)} ${(x + 6 + r() * 5).toFixed(1)},${(y + 1).toFixed(1)} ${(x + 3).toFixed(1)},${(y - 6 - r() * 4).toFixed(1)}" fill="#3a3f4c" stroke="#05070c" stroke-width="1.2"/>`;
+    }
+    out += `<circle cx="${cx - 8}" cy="${by - 4}" r="5" fill="#ff3355" class="spark" filter="url(#glow)"/>`;
+  }
+  if (lvl >= 3) {
+    for (let i = 0; i < 3; i++) out += `<circle class="smoke s${i}" cx="${cx - 8 + i * 8}" cy="${by - 34}" r="${11 + i * 3}" fill="#8a909c"/>`;
+  }
+  return out + `</g>`;
 }
 
 /** Prédio em perspectiva com janelas acesas e letreiro. */
@@ -535,12 +582,20 @@ function renderMap(st: GameState, me: PlayerId, turnOf: PlayerId | undefined): H
     if (firstOfRegion && regionOwner(st, t.region)) {
       g += `<g class="holo"><path d="M${cx - 18},${cy - 30} L${cx - 8},${cy - 70} L${cx + 8},${cy - 70} L${cx + 18},${cy - 30}Z" fill="#ffcb2e" opacity=".14"/><image href="${ART.trophy}" x="${cx - 24}" y="${cy - 118}" width="48" height="48" filter="url(#bigglow)"/></g>`;
     }
-    const badges = [t.wall ? "wall" : "", t.shield ? "shield" : "", t.immuneUntilRound >= st.round ? "hourglass" : ""].filter(Boolean);
+    // Prédio avariado (pedido do Victor, 19/12): 1 defesa rachado, 2 quebrado, 3+ pegando fumaça.
+    const dmg = owner ? Math.max(t.defesas ?? 0, (t.hitRound ?? 0) >= st.round - 1 && t.hitRound ? 1 : 0) : 0;
+    if (dmg) g += damageSvg(cx, cy, dmg, t.id);
+    const badges = [t.wall ? "wall" : "", t.shield ? "shield" : ""].filter(Boolean);
     badges.forEach((b, i) => {
       const bx = cx - 30 + i * 24;
       const by = cy - 4;
       g += `<circle cx="${bx}" cy="${by}" r="12" fill="#14223b" stroke="#3fd8ff" stroke-width="2"/><g transform="translate(${bx - 8},${by - 8})" style="color:#bff3ff">${icon(b, 16)}</g>`;
     });
+    if (owner && t.defesas) {
+      const bx = cx + 30;
+      const by = cy - 4;
+      g += `<g class="defs"><title>${t.defesas} ${t.defesas === 1 ? "defesa" : "defesas"} (2ª, 4ª e 6ª dão troféu ao dono; tomar com 3+ dá troféu a quem tomar)</title><circle cx="${bx}" cy="${by}" r="12" fill="#3a1420" stroke="#ff8a1f" stroke-width="2"/><text x="${bx}" y="${by + 5}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="15" fill="#ffd27a">${t.defesas}</text></g>`;
+    }
     if (sel) markerSvg = `<g class="marker" pointer-events="none"><path d="M${cx - 15},${cy - 92} h30 l-15,22z" fill="#ffcb2e" stroke="#8a5a00" stroke-width="2.5" stroke-linejoin="round" filter="url(#glow)"/></g>`;
     g += `</g></g>`;
     svg += g;
@@ -574,8 +629,25 @@ const CARD_LOOK: Record<string, { color: string; art: string }> = {
   bomba: { color: "#ff8a1f", art: "bolt" },
   ladrao: { color: "#e2364a", art: "trophy" },
   chantagem: { color: "#2fd6c8", art: "coin" },
+  dica: { color: "#3fd8ff", art: "💡" },
+  seguro: { color: "#3ee07f", art: "🛟" },
+  overclock: { color: "#ff4fa3", art: "⚡" },
+  sabotagem: { color: "#ff8a1f", art: "🧨" },
+  imposto: { color: "#ffcb2e", art: "🧾" },
+  hackerLoja: { color: "#a66bff", art: "🛒" },
 };
-const cardImg = (id: string) => ART["card-" + id] ?? ART["card-escudo"];
+// Cartas sem arte da IA ganham uma arte provisória: degradê na cor da carta + ícone.
+const fallbackArt = new Map<string, string>();
+function cardImg(id: string): string {
+  const real = ART["card-" + id];
+  if (real) return real;
+  if (!fallbackArt.has(id)) {
+    const look = CARD_LOOK[id] ?? { color: "#19b8c9", art: "🃏" };
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420"><defs><radialGradient id="g" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="${look.color}"/><stop offset=".55" stop-color="#1b2440"/><stop offset="1" stop-color="#0b1020"/></radialGradient></defs><rect x="6" y="6" width="288" height="408" rx="28" fill="url(#g)" stroke="${look.color}" stroke-width="8"/><rect x="26" y="26" width="248" height="368" rx="18" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-dasharray="10 8"/><text x="150" y="215" text-anchor="middle" font-size="130">${look.art}</text></svg>`;
+    fallbackArt.set(id, `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`);
+  }
+  return fallbackArt.get(id)!;
+}
 
 function priceTag(n: number): string {
   return `<span class="price">${coin()}${n}</span>`;
@@ -593,21 +665,26 @@ function renderHand(st: GameState, me: PlayerId): HTMLElement {
   meP.hand.forEach((cid, i) => {
     const card = CARDS[cid];
     const look = CARD_LOOK[cid] ?? { color: "#19b8c9", art: "cards" };
-    const c = el("div", { class: "card", style: `--cc:${look.color};--art:url(${cardImg(cid)})` });
+    const c = el("div", { class: "card", style: `--cc:${look.color};--art:url("${cardImg(cid)}")` });
     c.append(el("b", {}, esc(card.name)));
+    c.title = `${card.name}: ${card.text}`;
     c.append(el("span", { class: "ctext" }, esc(card.text)));
     const r = el("div", { class: "row" });
     const off = !myTurn || meP.cardsPlayed >= cardLimit(st, meP);
     if (card.target === "ownTile") {
       const ok = tile && tile.owner === me && !tile.shield;
       r.append(button("Usar", () => act({ type: "playCard", index: i, tile: tile!.id }), { kind: "small green", disabled: off || !ok, title: "Selecione um terreno seu" }));
+    } else if (card.target === "enemyTile") {
+      const ok = tile && tile.owner && tile.owner !== me && (tile.wall || tile.shield);
+      r.append(button("Usar", () => act({ type: "playCard", index: i, tile: tile!.id }), { kind: "small green", disabled: off || !ok, title: "Selecione no mapa um terreno inimigo com muralha ou escudo" }));
     } else if (card.target === "player") {
       for (const p of st.players.filter((x) => x.id !== me)) {
         const noTrophy = cid === "ladrao" && stealableTrophies(p) < 1;
         r.append(button(esc(p.name), () => act({ type: "playCard", index: i, player: p.id }), { kind: "small", disabled: off || noTrophy, title: noTrophy ? "Sem troféu comprado ou roubado (troféu de distrito não pode ser roubado)" : off ? "Só na sua vez (limite de cartas por turno)" : "" }));
       }
     } else {
-      r.append(button("Usar", () => act({ type: "playCard", index: i }), { kind: "small green", disabled: off }));
+      const already = (cid === "dica" && meP.hint) || (cid === "seguro" && meP.insured) || (cid === "overclock" && meP.overclock);
+      r.append(button("Usar", () => act({ type: "playCard", index: i }), { kind: "small green", disabled: off || already, title: already ? "Já está ativo" : "" }));
     }
     r.append(button(`+${set.cardSellPrice}`, () => act({ type: "sellCard", index: i }), { kind: "small gold", disabled: !myTurn, title: "Vender carta" }));
     c.append(r);
@@ -657,13 +734,12 @@ function renderSide(st: GameState, me: PlayerId, turnOf: PlayerId | undefined): 
       body.append(el("div", { class: "power" }, `<b>${icon("bolt", 16)} Poder do distrito: ${esc(pw.name)}</b><small>${esc(pw.text)}</small><small class="who">${lord ? `Ativo para ${esc(lord.name)}` : "Domine os 4 terrenos do distrito para ativar"}</small>`));
       const reach = canReach(st, meP, tile);
       if (!tile.owner) {
-        body.append(button(`${icon("flag", 22)}<span>Conquistar<span class="sub">grátis: todos respondem, mas só você pode levar</span></span>`, () => act({ type: "occupy", tile: tile.id }), { kind: "green wide", disabled: !reach }));
+        body.append(button(`${icon("flag", 22)}<span>Conquistar<span class="sub">grátis: escolha 1 de 3 temas; só você leva</span></span>`, () => confirmAct({ type: "occupy", tile: tile.id }, `Conquistar o terreno livre em ${REGION_NAMES[tile.region]}`), { kind: "green wide", disabled: !reach }));
       } else if (tile.owner !== me) {
         const locked = st.round < set.attackFromRound;
         const cost = attackCost(st, tile);
-        const immune = tile.immuneUntilRound >= st.round;
-        const why = locked ? `ataques a partir da rodada ${set.attackFromRound}` : immune ? "terreno protegido nesta rodada (acabou de se defender)" : !reach ? "longe demais" : meP.coins < cost ? `faltam ${coinsWord(cost - meP.coins)}` : tile.shield ? "tem escudo: o ataque será anulado" : "duelo 1x1, empate é da defesa";
-        body.append(button(`${icon("swords", 22)}<span>Atacar<span class="sub">${why}</span></span>${priceTag(cost)}`, () => act({ type: "attack", tile: tile.id }), { kind: "danger wide", disabled: locked || !reach || meP.coins < cost || immune }));
+        const why = locked ? `ataques a partir da rodada ${set.attackFromRound}` : !reach ? "longe demais" : meP.coins < cost ? `faltam ${coinsWord(cost - meP.coins)}` : tile.shield ? "tem escudo: o ataque será anulado" : tile.defesas >= 3 ? `fortaleza com ${tile.defesas} defesas: tomar vale +1 troféu!` : "duelo 1x1, empate é da defesa";
+        body.append(button(`${icon("swords", 22)}<span>Atacar<span class="sub">${why}</span></span>${priceTag(cost)}`, () => confirmAct({ type: "attack", tile: tile.id }, `Atacar o terreno de ${owner!.name} em ${REGION_NAMES[tile.region]} (${coinsWord(cost)})`), { kind: "danger wide", disabled: locked || !reach || meP.coins < cost }));
       } else {
         const why = tile.wall ? "já tem muralha" : meP.coins < set.wallCost ? `faltam ${coinsWord(set.wallCost - meP.coins)}` : "o próximo ataque vira melhor de 3; a muralha cai depois";
         body.append(button(`${icon("wall", 22)}<span>Fortificar<span class="sub">${why}</span></span>${priceTag(set.wallCost)}`, () => act({ type: "fortify", tile: tile.id }), { kind: "primary wide", disabled: tile.wall || meP.coins < set.wallCost }));
@@ -691,15 +767,57 @@ function act(a: Parameters<Session["send"]>[0]) {
   session!.send(a);
 }
 
-function answerButtons(q: Question, onPick: (o: string) => void, disabled = false, hide: string | null = null, picked?: string, keys?: string): HTMLElement {
+// Pedido do Victor (19/12): depois de clicar em atacar/conquistar, 10 s para cancelar; se ninguém mexer, confirma sozinho.
+const CONFIRM_SECONDS = 10;
+let pending: { action: Action; label: string; until: number; key: string } | null = null;
+function confirmAct(a: Action, label: string) {
+  if (!state) return;
+  pending = { action: a, label, until: Date.now() + CONFIRM_SECONDS * 1000, key: `${state.round}-${state.turnIndex}` };
+  render();
+}
+function firePending() {
+  const p = pending;
+  pending = null;
+  if (p) act(p.action);
+  render();
+}
+function pendingBox(): HTMLElement {
+  const p = pending!;
+  const overlay = el("div", { class: "overlay pending-wrap" });
+  const box = el("div", { class: "modal panel pending" });
+  const left = secondsLeft(p.until);
+  box.append(el("div", { class: "ribbon", style: "--rc:#ff8a1f" }, "Confirmar ação?"));
+  box.append(el("p", { class: "big" }, esc(p.label)));
+  box.append(el("div", { class: "pend-ring" }, `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" style="animation-duration:${CONFIRM_SECONDS}s"/></svg><b class="pend-num">${left}</b>`));
+  box.append(el("p", { class: "muted" }, "Confirma sozinho quando o tempo acabar."));
+  const row = el("div", { class: "btnrow" });
+  row.append(button("Cancelar", () => { pending = null; render(); }, { kind: "dark big" }));
+  row.append(button("Confirmar já", firePending, { kind: "green big" }));
+  box.append(row);
+  overlay.append(box);
+  return overlay;
+}
+setInterval(() => {
+  if (!pending) return;
+  if (!state || state.phase.kind !== "turn" || `${state.round}-${state.turnIndex}` !== pending.key) {
+    pending = null;
+    render();
+    return;
+  }
+  document.querySelectorAll(".pend-num").forEach((t) => (t.textContent = String(secondsLeft(pending!.until))));
+  if (Date.now() >= pending.until) firePending();
+}, 200);
+
+function answerButtons(q: Question, onPick: (o: string) => void, disabled = false, hide: string[] = [], picked?: string, keys?: string): HTMLElement {
   const grid = el("div", { class: "answers" });
   (q.opcoes ?? []).forEach((o, i) => {
     const letter = keys ? keys[i].toUpperCase() : "ABCD"[i] ?? String(i + 1);
-    const b = button(`<span class="letter">${esc(letter)}</span><span>${esc(o)}</span>`, () => onPick(o), { disabled: disabled || o === hide });
+    const hidden = hide.includes(o);
+    const b = button(`<span class="letter">${esc(letter)}</span><span>${esc(o)}</span>`, () => onPick(o), { disabled: disabled || hidden });
     if (picked === o) b.classList.add("picked");
-    if (o === hide) {
+    if (hidden) {
       b.classList.add("chipped");
-      b.title = "Chip de Dica: esta não é a resposta";
+      b.title = "Dica: esta não é a resposta";
     }
     grid.append(b);
   });
@@ -742,9 +860,13 @@ function stopwatch(deadline: number): HTMLElement {
 }
 
 const LEVELS = ["", "Fácil", "Médio", "Difícil"];
+/** Temas que o outro está escolhendo, mostrados como etiquetas (só olhar). */
+function themeChips(themes: string[]): HTMLElement {
+  return el("div", { class: "theme-chips" }, themes.map((t) => `<span>${esc(t)}</span>`).join(""));
+}
 function qpanel(category: string, question: string, wide = false, level = 0): HTMLElement {
   const panel = el("div", { class: `qpanel ${wide ? "wide" : ""}` });
-  const lv = level ? `<span class="lvl l${level}">${"★".repeat(level)}${"☆".repeat(3 - level)} ${LEVELS[level]}</span>` : "";
+  const lv = level ? `<span class="lvl l${level}">${"★".repeat(level)}<i class="off">${"★".repeat(3 - level)}</i> ${LEVELS[level]}</span>` : "";
   panel.innerHTML = `<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span class="cat-tab">${esc(category)}</span>${lv}<h2>${esc(question)}</h2>`;
   return panel;
 }
@@ -788,7 +910,7 @@ document.addEventListener("keydown", (e) => {
     if (ph.kind === "duel" && p.id !== ph.attacker && p.id !== ph.defender) return;
     if (ph.answers[p.id]) return;
     const o = ph.question.opcoes?.[i];
-    if (!o || o === hiddenOption(state, p.id, ph.question)) return;
+    if (!o || hiddenOptions(state, p.id, ph.question).includes(o)) return;
     session.setActor(p.id);
     session.send({ type: "answer", option: o });
     e.preventDefault();
@@ -796,16 +918,17 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-function answerColumns(st: GameState, ids: PlayerId[], q: Question, answered: Record<PlayerId, { option: string }>, label: (id: PlayerId) => string): HTMLElement {
-  const cols = el("div", { class: "duelcols", style: `grid-template-columns:repeat(${ids.length},1fr)` });
+function answerColumns(st: GameState, ids: PlayerId[], q: Question, answered: Record<PlayerId, { option: string }>, label: (id: PlayerId) => string, readOnly = false): HTMLElement {
+  const cols = el("div", { class: `duelcols ${readOnly ? "watch" : ""}`, style: `grid-template-columns:repeat(${ids.length},1fr)` });
   for (const id of ids) {
     const p = playerById(st, id)!;
     const col = el("div", { class: `duelcol ${answered[id] ? "answered" : ""}`, style: `--pc:${p.color}` });
-    col.append(el("h4", {}, `${label(id)} <small class="keys">teclas ${esc(keysOf(st, id).toUpperCase().split("").join(" "))}</small>`));
+    col.append(el("h4", {}, readOnly ? `${label(id)} <small class="keys">${answered[id] ? "respondeu!" : "pensando..."}</small>` : `${label(id)} <small class="keys kb">teclas ${esc(keysOf(st, id).toUpperCase().split("").join(" "))}</small>`));
     col.append(answerButtons(q, (o) => {
+      if (readOnly) return;
       session!.setActor!(id);
       session!.send({ type: "answer", option: o });
-    }, !!answered[id], hiddenOption(st, id, q), answered[id]?.option, keysOf(st, id)));
+    }, readOnly || !!answered[id], hiddenOptions(st, id, q), answered[id]?.option, readOnly ? undefined : keysOf(st, id)));
     cols.append(col);
   }
   return cols;
@@ -840,7 +963,8 @@ function renderShop(st: GameState, me: PlayerId): HTMLElement {
     box.innerHTML = `<div class="ocard"><img src="${it ? cardImg(shown) : ART["card-escudo"]}" alt="">${it === "trofeu" ? `<span class="rare-tag">RARA!</span>` : ""}${it ? "" : `<span class="stamp">VENDIDA</span>`}<span class="nm">${esc(name)}</span></div>${it ? `<span class="pricechip">${coin()} ${price} moedas</span><p class="note">${esc(text)}</p>` : ""}`;
     if (it) {
       const blocked = !myTurn || meP.coins < price || (it !== "trofeu" && full);
-      box.append(button("COMPRAR", () => act({ type: "buyCard", slot }), { kind: `${it === "trofeu" ? "gold" : "green"} big`, disabled: blocked, title: full && it !== "trofeu" ? "Mão cheia" : "" }));
+      const label = !myTurn ? "COMPRAR" : meP.coins < price ? `FALTAM ${price - meP.coins}` : it !== "trofeu" && full ? "MÃO CHEIA" : "COMPRAR";
+      box.append(button(label, () => act({ type: "buyCard", slot }), { kind: `${it === "trofeu" ? "gold" : "green"} big`, disabled: blocked, title: full && it !== "trofeu" ? "Mão cheia" : meP.coins < price ? `Faltam ${coinsWord(price - meP.coins)}` : "" }));
     }
     items.append(box);
   });
@@ -860,8 +984,18 @@ function renderOverlay(st: GameState, me: PlayerId): HTMLElement | null {
     const box = el("div", { class: "modal panel result" });
     const overlay = el("div", { class: "overlay" });
     overlay.append(box);
-    box.append(el("div", { class: "ribbon", style: "--rc:#8b55f0" }, "Resultado"));
+    box.append(el("div", { class: "ribbon", style: "--rc:#8b55f0" }, ph.minigame ? `Minigame: ${esc(MINIGAMES[ph.minigame.game].name)}` : "Resultado"));
     box.append(el("p", { class: "big" }, esc(ph.message)));
+    if (ph.minigame) {
+      const tbl = el("div", { class: "mg-table" });
+      for (const r of ph.minigame.rows) {
+        const p = playerById(st, r.player);
+        if (!p) continue;
+        tbl.append(el("div", { class: `mg-row ${r.place === 1 && r.score > 0 ? "win" : ""}`, style: `--pc:${p.color}` }, `<span class="pl">${r.place}º</span>${avatarBox(p, 40)}<b>${esc(p.name)}</b><span class="sc">${r.score} pts</span><span class="pz">${esc(r.prize)}</span>`));
+      }
+      box.append(tbl);
+      box.append(el("p", { class: "muted" }, st.round >= st.settings.rounds ? "Última rodada: o minigame valeu 2 troféus!" : "1º: +1 troféu · 2º: moedas · 3º: moedas"));
+    }
     if (ph.marks?.length) {
       const row = el("div", { class: "marks" });
       for (const m of ph.marks) {
@@ -876,6 +1010,24 @@ function renderOverlay(st: GameState, me: PlayerId): HTMLElement | null {
   if (ph.kind === "turn" && shopOpen && currentPlayer(st) === me) return renderShop(st, me);
   if (ph.kind !== "turn") shopOpen = false;
 
+  if (ph.kind === "occupyPick") {
+    const stage = el("div", { class: "stage" });
+    stage.innerHTML = `${bannerHtml("TERRENO LIVRE!")}${cornerCard(st, ph.player, "left")}`;
+    stage.append(stopwatch(ph.deadline));
+    stage.append(heroSlot(st, ph.player, "left", "feliz"));
+    const mine = ph.player === me;
+    const panel = qpanel("Tema", mine ? `${isLocal ? `${name(ph.player)}, escolha` : "Escolha"} o tema da pergunta! Todos vão responder. (se demorar, sorteia)` : `${name(ph.player)} está escolhendo o tema...`, false);
+    if (!mine) panel.append(themeChips(ph.themes));
+    if (mine) {
+      const grid = el("div", { class: "answers cats three" });
+      for (const c of ph.themes) grid.append(button(esc(c), () => session!.send({ type: "pickTheme", category: c }), { kind: "primary" }));
+      panel.append(grid);
+    }
+    stage.append(panel);
+    stage.append(el("div", { class: "stake" }, `Prêmio: 1 terreno em ${esc(REGION_NAMES[st.tiles[ph.tile].region])}`));
+    return stage;
+  }
+  if (ph.kind === "minigame") return null;
   if (ph.kind === "occupyQuestion") {
     const stage = el("div", { class: "stage" });
     stage.innerHTML = `${bannerHtml("TERRENO LIVRE!")}${cornerCard(st, ph.player, "left")}`;
@@ -889,7 +1041,7 @@ function renderOverlay(st: GameState, me: PlayerId): HTMLElement | null {
     panel.append(el("p", { class: "rule-note" }, `Todos respondem! ${c.length === 1 ? "O mais rápido que acertar" : `Os ${c.length} mais rápidos que acertarem`} ${prize}. O terreno só fica com ${name(ph.player)}, e só se acertar.`));
     if (isLocal) panel.append(answerColumns(st, st.players.map((p) => p.id), ph.question, ph.answers, (id) => `${name(id)}${id === ph.player ? " (escolheu)" : ""}`));
     else {
-      panel.append(answerButtons(ph.question, (o) => session!.send({ type: "answer", option: o }), !!ph.answers[me], hiddenOption(st, me, ph.question), ph.answers[me]?.option));
+      panel.append(answerButtons(ph.question, (o) => session!.send({ type: "answer", option: o }), !!ph.answers[me], hiddenOptions(st, me, ph.question), ph.answers[me]?.option));
       if (ph.answers[me]) panel.append(el("p", { class: "waiting" }, "Resposta enviada! Esperando os outros..."));
     }
     stage.append(panel);
@@ -900,7 +1052,7 @@ function renderOverlay(st: GameState, me: PlayerId): HTMLElement | null {
     const stage = el("div", { class: "stage" });
     stage.innerHTML = `${bannerHtml(ph.kind === "duel" ? "DUELO!" : "ATAQUE!")}${cornerCard(st, ph.attacker, "left")}${cornerCard(st, ph.defender, "right")}${confetti(24)}`;
     stage.append(heroSlot(st, ph.attacker, "left", "brava"));
-    stage.append(heroSlot(st, ph.defender, "right", "triste"));
+    stage.append(heroSlot(st, ph.defender, "right", "brava"));
     if (ph.kind === "pickCategory") {
       const key = `${st.round}-${st.turnIndex}-${ph.attacker}-${ph.tile}`;
       if (introPlayed !== key) {
@@ -910,26 +1062,31 @@ function renderOverlay(st: GameState, me: PlayerId): HTMLElement | null {
       stage.insertAdjacentHTML("beforeend", VS_BURST);
       if (ph.deadline) stage.append(stopwatch(ph.deadline));
       const iDefend = ph.defender === me;
+      const themes = ph.themes?.length ? ph.themes : categories(bank);
       const panel = qpanel("Tema", iDefend ? `${isLocal ? `${name(ph.defender)}, você` : "Você"} defende: escolha o tema do duelo! (se demorar, o tema é sorteado)` : `${name(ph.defender)} está escolhendo o tema...`);
+      if (ph.defender !== me) panel.append(themeChips(themes));
       if (ph.defender === me) {
         const grid = el("div", { class: "answers cats" });
-        for (const c of categories(bank)) grid.append(button(esc(c), () => session!.send({ type: "pickCategory", category: c }), { kind: "primary" }));
+        for (const c of themes) grid.append(button(esc(c), () => session!.send({ type: "pickCategory", category: c }), { kind: "primary" }));
         panel.append(grid);
       }
       stage.append(panel);
       return stage;
     }
     stage.append(stopwatch(ph.deadline));
-    stage.insertAdjacentHTML("beforeend", VS_BURST);
     const needed = Math.ceil(ph.bestOf / 2);
     const panel = qpanel(ph.question.categoria, ph.question.pergunta, false, ph.question.dificuldade ?? 1);
     panel.append(el("p", { class: "rule-note" }, `${name(ph.attacker)} só ${ph.stake === "trophy" ? "rouba o troféu" : "toma o terreno"} se acertar e ${name(ph.defender)} errar. Empate é da defesa.${ph.bestOf > 1 ? ` Muralha: melhor de ${ph.bestOf} (${ph.wins[ph.attacker] ?? 0} x ${ph.wins[ph.defender] ?? 0}), precisa de ${needed}.` : ""}`));
     const duelists = [ph.attacker, ph.defender];
     if (isLocal) panel.append(answerColumns(st, duelists, ph.question, ph.answers, (id) => name(id)));
     else if (duelists.includes(me)) {
-      panel.append(answerButtons(ph.question, (o) => session!.send({ type: "answer", option: o }), !!ph.answers[me], hiddenOption(st, me, ph.question), ph.answers[me]?.option));
+      panel.append(answerButtons(ph.question, (o) => session!.send({ type: "answer", option: o }), !!ph.answers[me], hiddenOptions(st, me, ph.question), ph.answers[me]?.option));
       if (ph.answers[me]) panel.append(el("p", { class: "waiting" }, "Resposta enviada! Esperando o rival..."));
-    } else panel.append(el("p", { class: "waiting" }, "Você está assistindo ao duelo."));
+    } else {
+      // Pedido do Victor (19/12): quem assiste vê ao vivo o que cada um marcou (só olhar, sem mexer).
+      panel.append(el("p", { class: "waiting" }, "Você está assistindo: veja ao vivo o que cada um marca."));
+      panel.append(answerColumns(st, duelists, ph.question, ph.answers, (id) => name(id), true));
+    }
     stage.append(panel);
     stage.append(el("div", { class: "stake" }, ph.stake === "trophy" ? `Em jogo: 1 ${trophySvg(24)} troféu de ${name(ph.defender)}` : `Em jogo: terreno em ${esc(REGION_NAMES[st.tiles[ph.tile].region])} + 1 ${coin()}`));
     return stage;
@@ -951,7 +1108,7 @@ function renderOverlay(st: GameState, me: PlayerId): HTMLElement | null {
     html += `</div><div class="table">`;
     r.forEach((x, i) => {
       const p = playerById(st, x.player)!;
-      html += `<div class="trow" style="--pc:${p.color}"><span>${i + 1}º</span>${avatarBox(p, 34)}<span>${esc(p.name)}</span><span class="tr">${trophySvg(22)} ${trophiesWord(x.trophies)}</span><span class="pts">+${x.lobbyPoints}</span></div>`;
+      html += `<div class="trow" style="--pc:${p.color}"><span>${i + 1}º</span>${avatarBox(p, 34)}<span>${esc(p.name)}</span><span class="tr">${trophySvg(22)} ${trophiesWord(x.trophies)}</span><span class="mgw">${x.minigameWins ?? 0} ${x.minigameWins === 1 ? "minigame" : "minigames"}</span><span class="pts">+${x.lobbyPoints}</span></div>`;
     });
     html += `</div>`;
     if (r[3]) {
@@ -970,9 +1127,151 @@ function renderOverlay(st: GameState, me: PlayerId): HTMLElement | null {
   return null;
 }
 
+// ---------- Minigame do fim da rodada ----------
+// Fica fora do #app para o jogo não ser apagado quando a tela é redesenhada (chat, pontuação dos outros...).
+let mgKey = "";
+let mgHost: HTMLElement | null = null;
+let mgUnmount: (() => void) | null = null;
+let mgMode = "";
+let mgPlaying: PlayerId | null = null;
+const mgDone = new Set<PlayerId>();
+
+// Depois do FIM, a resposta fica na tela alguns segundos mesmo que a rodada já tenha acabado.
+let mgHoldUntil = 0;
+let mgHoldTimer = 0;
+function clearMinigame() {
+  mgHoldUntil = 0;
+  clearTimeout(mgHoldTimer);
+  mgUnmount?.();
+  mgUnmount = null;
+  mgHost?.remove();
+  mgHost = null;
+  mgKey = "";
+  mgMode = "";
+  mgPlaying = null;
+  mgDone.clear();
+}
+
+function syncMinigame(st: GameState) {
+  const ph = st.phase;
+  if (ph.kind !== "minigame") {
+    if (mgHost && Date.now() < mgHoldUntil) {
+      clearTimeout(mgHoldTimer);
+      mgHoldTimer = window.setTimeout(() => {
+        if (state && state.phase.kind !== "minigame") clearMinigame();
+      }, mgHoldUntil - Date.now());
+      return;
+    }
+    if (mgHost) clearMinigame();
+    return;
+  }
+  const key = `${st.round}-${ph.seed}`;
+  if (key !== mgKey) {
+    clearMinigame();
+    mgKey = key;
+    mgHost = el("div", { class: "mg-host" });
+    mgHost.innerHTML = `<div class="mg-shell"><div class="mg-info"></div><div class="mg-stage"></div></div>`;
+    document.body.append(mgHost);
+  }
+  paintMinigame(st);
+}
+
+function paintMinigame(st: GameState) {
+  const ph = st.phase;
+  if (ph.kind !== "minigame" || !mgHost || !session) return;
+  const info = MINIGAMES[ph.game];
+  const me = session.myId;
+  const now = Date.now();
+  const started = now >= ph.startAt;
+  // Quem ainda falta jogar (no modo local, um de cada vez na ordem da mesa).
+  const sent = (id: PlayerId) => ph.scores[id] != null || mgDone.has(id);
+  const nextLocal = st.players.find((p) => p.connected && !sent(p.id));
+  let mode: string;
+  if (!started) mode = "intro";
+  else if (mgPlaying) mode = `play-${mgPlaying}`;
+  else if (isLocal) mode = nextLocal ? `turn-${nextLocal.id}` : "wait";
+  else mode = sent(me) || !playerById(st, me) ? "wait" : `play-${me}`;
+
+  const infoBox = mgHost.querySelector(".mg-info")!;
+  const status = st.players.map((p) => `<span class="mg-st ${sent(p.id) ? "ok" : ""} ${mgPlaying === p.id ? "now" : ""}" style="--pc:${p.color}">${avatarBox(p, 34)}<b>${esc(p.name)}</b><em>${sent(p.id) ? "✓ terminou" : mgPlaying === p.id ? "jogando..." : "falta"}</em></span>`).join("");
+  const last = st.round >= st.settings.rounds;
+  infoBox.innerHTML = `${bannerHtml("MINIGAME!")}<p class="mg-how">${esc(info.how)}</p><p class="mg-prize">1º lugar: <b>+${last ? "2 troféus" : "1 troféu"}</b> · 2º: moedas · 3º: moedas</p><div class="mg-sts">${status}</div>`;
+
+  if (mode === mgMode) return;
+  if (mode.startsWith("play-") && mgMode.startsWith("play-")) return;
+  mgMode = mode;
+  const stage = mgHost.querySelector(".mg-stage") as HTMLElement;
+  if (mode === "intro") {
+    stage.innerHTML = `<div class="mg-intro"><span>Cada um recebe um desafio sorteado!</span><b class="mg-count">${Math.max(0, Math.ceil((ph.startAt - now) / 1000))}</b><span>${isLocal ? "No modo local, cada um joga na sua vez." : "Prepare-se..."}</span></div>`;
+    return;
+  }
+  if (mode === "wait") {
+    stage.innerHTML = `<div class="mg-intro"><span>Pontuação enviada!</span><b class="mg-wait">⏳</b><span>Esperando os outros terminarem...</span></div>`;
+    return;
+  }
+  if (mode.startsWith("turn-")) {
+    const p = nextLocal!;
+    stage.innerHTML = "";
+    const box = el("div", { class: "mg-intro", style: `--pc:${p.color}` });
+    box.innerHTML = `${heroSvg(p.symbol, p.color, "brava")}<span>Vez de <b style="color:${p.color}">${esc(p.name)}</b> jogar</span><small>Os outros, sem espiar a pontuação!</small>`;
+    box.append(button(`Começar (${esc(p.name)})`, () => startMg(st, p.id), { kind: "green big" }));
+    stage.append(box);
+    return;
+  }
+  if (mode.startsWith("play-") && !isLocal) startMg(st, me);
+}
+
+function startMg(st: GameState, id: PlayerId) {
+  const ph = st.phase;
+  if (ph.kind !== "minigame" || !mgHost) return;
+  const p = playerById(st, id);
+  if (!p) return;
+  mgPlaying = id;
+  mgMode = `play-${id}`;
+  const stage = mgHost.querySelector(".mg-stage") as HTMLElement;
+  stage.innerHTML = "";
+  const key = mgKey;
+  // Pedido do Victor (19/12): cada jogador recebe um desafio diferente dos outros (senha, palavra,
+  // obstáculos, fios...), para quem joga depois não decorar o que o anterior viu.
+  mgUnmount = mountMinigame(ph.game, stage, {
+    seed: ph.seed,
+    slot: Math.max(0, st.players.findIndex((x) => x.id === id)),
+    color: p.color,
+    symbol: p.symbol,
+    onDone: (score) => {
+      if (key !== mgKey) return;
+      mgDone.add(id);
+      mgHoldUntil = Date.now() + 4500;
+      const leave = () => {
+        if (key !== mgKey) return;
+        if (state && state.phase.kind !== "minigame") return clearMinigame();
+        mgHoldUntil = 0;
+        mgUnmount?.();
+        mgUnmount = null;
+        mgPlaying = null;
+        if (state) paintMinigame(state);
+      };
+      const over = stage.querySelector(".mg-over");
+      if (over) over.append(button("OK", leave, { kind: "green big" }));
+      if (isLocal) session?.setActor?.(id);
+      session?.send({ type: "mgScore", score });
+      setTimeout(leave, 4500);
+    },
+  });
+  paintMinigame(st);
+}
+
+setInterval(() => {
+  if (!state || state.phase.kind !== "minigame" || !mgHost) return;
+  const ph = state.phase;
+  const left = Math.max(0, Math.ceil((ph.startAt - Date.now()) / 1000));
+  mgHost.querySelectorAll(".mg-count").forEach((t) => (t.textContent = String(left)));
+  if (Date.now() >= ph.startAt && mgMode === "intro") paintMinigame(state);
+}, 200);
+
 // Redesenha o relógio das perguntas.
 setInterval(() => {
-  if (state && ["duel", "occupyQuestion", "pickCategory"].includes(state.phase.kind)) {
+  if (state && ["duel", "occupyQuestion", "pickCategory", "occupyPick"].includes(state.phase.kind)) {
     const ph = state.phase as { deadline?: number };
     if (!ph.deadline) return;
     const sec = secondsLeft(ph.deadline);
@@ -981,9 +1280,20 @@ setInterval(() => {
   }
 }, 250);
 
+// Prévia de um minigame sozinho (para revisar a arte): #mg-fuga, #mg-codigo, #mg-palavra, #mg-puzzle, #mg-bomba, #mg-memoria.
+if (location.hash.startsWith("#mg-")) {
+  const game = location.hash.slice(4) as keyof typeof MINIGAMES;
+  if (MINIGAMES[game]) {
+    const host = el("div", { class: "mg-host" });
+    host.innerHTML = `<div class="mg-shell"><div class="mg-info">${bannerHtml("MINIGAME!")}<p class="mg-how">${esc(MINIGAMES[game].how)}</p><p class="mg-prize">1º lugar: <b>+1 troféu</b> · 2º: moedas · 3º: moedas</p></div><div class="mg-stage"></div></div>`;
+    document.body.append(host);
+    setTimeout(() => mountMinigame(game, host.querySelector(".mg-stage")!, { seed: 12345, slot: 0, color: "#FF4D5E", symbol: "▲", onDone() {} }), 50);
+  }
+}
+
 // Prévias para as capturas de tela: #mock, #mock-pergunta, #mock-duelo, #mock-fim.
 if (location.hash.startsWith("#mock")) {
-  session = { myId: "p0", send() {}, onState() {}, onStatus() {} };
+  session = { myId: location.hash === "#mock-assistir" ? "p2" : "p0", send() {}, onState() {}, onStatus() {} };
   roomCode = "K7Q2M";
   state = mockState(bank, location.hash.slice(6));
   selectedTile = location.hash === "#mock" ? 8 : null;

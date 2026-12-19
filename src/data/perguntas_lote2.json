@@ -1,0 +1,1135 @@
+{
+  "versao": "lote2",
+  "nota": "Primeiro lote, escrito à mão. Formatos inspirados em Quest (Grow: apostar fichas no tema), War e Tavernia (pergunta numérica para todos). Revisar antes de usar. Lote 2: perguntas numéricas e de ordem viraram múltipla escolha; +38 novas.",
+  "categorias": [
+    "Futebol",
+    "TV e Novela",
+    "Games",
+    "Internet e Memes",
+    "Música",
+    "Artes",
+    "Tecnologia",
+    "Mundo"
+  ],
+  "perguntas": [
+    {
+      "id": "FUT01",
+      "categoria": "Futebol",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual seleção ganhou mais Copas do Mundo masculinas?",
+      "opcoes": [
+        "Brasil",
+        "Alemanha",
+        "Itália",
+        "Argentina"
+      ],
+      "resposta": "Brasil"
+    },
+    {
+      "id": "FUT02",
+      "categoria": "Futebol",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Em que ano o Brasil conquistou o pentacampeonato?",
+      "opcoes": [
+        "1994",
+        "1998",
+        "2002",
+        "2006"
+      ],
+      "resposta": "2002"
+    },
+    {
+      "id": "FUT03",
+      "categoria": "Futebol",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual clube é chamado de \"Timão\"?",
+      "opcoes": [
+        "Palmeiras",
+        "Corinthians",
+        "Santos",
+        "Grêmio"
+      ],
+      "resposta": "Corinthians"
+    },
+    {
+      "id": "FUT04",
+      "categoria": "Futebol",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Em qual clube brasileiro Pelé jogou a maior parte da carreira?",
+      "opcoes": [
+        "Santos",
+        "Flamengo",
+        "São Paulo",
+        "Botafogo"
+      ],
+      "resposta": "Santos"
+    },
+    {
+      "id": "FUT05",
+      "categoria": "Futebol",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Em que ano aconteceu o 7 a 1 da Alemanha sobre o Brasil?",
+      "resposta": "2014",
+      "opcoes": [
+        "2010",
+        "2014",
+        "2018",
+        "2006"
+      ]
+    },
+    {
+      "id": "FUT06",
+      "categoria": "Futebol",
+      "formato": "multipla",
+      "dificuldade": 2,
+      "pergunta": "Onde o Brasil ganhou sua primeira Copa do Mundo, em 1958?",
+      "opcoes": [
+        "Suécia",
+        "Chile",
+        "México",
+        "Inglaterra"
+      ],
+      "resposta": "Suécia"
+    },
+    {
+      "id": "TV01",
+      "categoria": "TV e Novela",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual emissora exibe o Jornal Nacional?",
+      "opcoes": [
+        "SBT",
+        "Record",
+        "Globo",
+        "Band"
+      ],
+      "resposta": "Globo"
+    },
+    {
+      "id": "TV02",
+      "categoria": "TV e Novela",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "A série \"Chaves\" foi criada em qual país?",
+      "opcoes": [
+        "Espanha",
+        "México",
+        "Argentina",
+        "Colômbia"
+      ],
+      "resposta": "México"
+    },
+    {
+      "id": "TV03",
+      "categoria": "TV e Novela",
+      "formato": "multipla",
+      "dificuldade": 2,
+      "pergunta": "Qual é o nome da vilã de \"Avenida Brasil\"?",
+      "opcoes": [
+        "Nazaré",
+        "Carminha",
+        "Odete Roitman",
+        "Flora"
+      ],
+      "resposta": "Carminha"
+    },
+    {
+      "id": "TV04",
+      "categoria": "TV e Novela",
+      "formato": "multipla",
+      "dificuldade": 2,
+      "pergunta": "Odete Roitman é a vilã de qual novela?",
+      "opcoes": [
+        "Vale Tudo",
+        "Senhora do Destino",
+        "A Favorita",
+        "Avenida Brasil"
+      ],
+      "resposta": "Vale Tudo"
+    },
+    {
+      "id": "TV05",
+      "categoria": "TV e Novela",
+      "formato": "multipla",
+      "dificuldade": 2,
+      "pergunta": "Em que ano estreou o primeiro Big Brother Brasil?",
+      "resposta": "2002",
+      "opcoes": [
+        "2000",
+        "2002",
+        "2005",
+        "1999"
+      ]
+    },
+    {
+      "id": "TV06",
+      "categoria": "TV e Novela",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quem comandou o \"Domingão\" na Globo de 1989 a 2021?",
+      "opcoes": [
+        "Gugu",
+        "Faustão",
+        "Luciano Huck",
+        "Silvio Santos"
+      ],
+      "resposta": "Faustão"
+    },
+    {
+      "id": "GAM01",
+      "categoria": "Games",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual empresa criou o personagem Mario?",
+      "opcoes": [
+        "Sega",
+        "Sony",
+        "Nintendo",
+        "Capcom"
+      ],
+      "resposta": "Nintendo"
+    },
+    {
+      "id": "GAM02",
+      "categoria": "Games",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Em Minecraft, qual criatura verde explode quando chega perto?",
+      "opcoes": [
+        "Zumbi",
+        "Creeper",
+        "Enderman",
+        "Slime"
+      ],
+      "resposta": "Creeper"
+    },
+    {
+      "id": "GAM03",
+      "categoria": "Games",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual é o nome do herói de \"The Legend of Zelda\"?",
+      "opcoes": [
+        "Zelda",
+        "Link",
+        "Ganon",
+        "Navi"
+      ],
+      "resposta": "Link"
+    },
+    {
+      "id": "GAM04",
+      "categoria": "Games",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Em Among Us, como se chama quem sabota a nave?",
+      "opcoes": [
+        "Traidor",
+        "Impostor",
+        "Espião",
+        "Sabotador"
+      ],
+      "resposta": "Impostor"
+    },
+    {
+      "id": "GAM05",
+      "categoria": "Games",
+      "formato": "multipla",
+      "dificuldade": 2,
+      "pergunta": "Em que ano o primeiro PlayStation foi lançado no Japão?",
+      "resposta": "1994",
+      "opcoes": [
+        "1990",
+        "1994",
+        "1998",
+        "2000"
+      ]
+    },
+    {
+      "id": "GAM06",
+      "categoria": "Games",
+      "formato": "multipla",
+      "dificuldade": 2,
+      "pergunta": "Qual destes jogos foi lançado primeiro?",
+      "opcoes": [
+        "Pong",
+        "Super Mario Bros.",
+        "Minecraft",
+        "Fortnite"
+      ],
+      "resposta": "Pong"
+    },
+    {
+      "id": "NET01",
+      "categoria": "Internet e Memes",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual rede social tinha um passarinho azul como logo antes de virar X?",
+      "opcoes": [
+        "Facebook",
+        "Twitter",
+        "Instagram",
+        "Orkut"
+      ],
+      "resposta": "Twitter"
+    },
+    {
+      "id": "NET02",
+      "categoria": "Internet e Memes",
+      "formato": "multipla",
+      "dificuldade": 2,
+      "pergunta": "O meme \"Nazaré confusa\" mostra qual atriz?",
+      "opcoes": [
+        "Renata Sorrah",
+        "Regina Duarte",
+        "Glória Pires",
+        "Susana Vieira"
+      ],
+      "resposta": "Renata Sorrah"
+    },
+    {
+      "id": "NET03",
+      "categoria": "Internet e Memes",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual música é usada no \"Rickroll\"?",
+      "opcoes": [
+        "Take On Me",
+        "Never Gonna Give You Up",
+        "Africa",
+        "Billie Jean"
+      ],
+      "resposta": "Never Gonna Give You Up"
+    },
+    {
+      "id": "NET04",
+      "categoria": "Internet e Memes",
+      "formato": "multipla",
+      "dificuldade": 2,
+      "pergunta": "Em que ano o YouTube foi criado?",
+      "resposta": "2005",
+      "opcoes": [
+        "1999",
+        "2005",
+        "2008",
+        "2010"
+      ]
+    },
+    {
+      "id": "NET05",
+      "categoria": "Internet e Memes",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual rede social, febre no Brasil nos anos 2000, tinha \"comunidades\" e \"depoimentos\"?",
+      "opcoes": [
+        "Orkut",
+        "MySpace",
+        "Fotolog",
+        "Hi5"
+      ],
+      "resposta": "Orkut"
+    },
+    {
+      "id": "MUS01",
+      "categoria": "Música",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quem compôs \"Garota de Ipanema\" com Vinicius de Moraes?",
+      "opcoes": [
+        "Tom Jobim",
+        "Chico Buarque",
+        "Caetano Veloso",
+        "João Gilberto"
+      ],
+      "resposta": "Tom Jobim"
+    },
+    {
+      "id": "MUS02",
+      "categoria": "Música",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quem é conhecida como \"Rainha dos Baixinhos\"?",
+      "opcoes": [
+        "Angélica",
+        "Eliana",
+        "Xuxa",
+        "Mara Maravilha"
+      ],
+      "resposta": "Xuxa"
+    },
+    {
+      "id": "MUS03",
+      "categoria": "Música",
+      "formato": "multipla",
+      "dificuldade": 2,
+      "pergunta": "De qual cidade eram os Mamonas Assassinas?",
+      "opcoes": [
+        "Guarulhos",
+        "Campinas",
+        "Santos",
+        "Osasco"
+      ],
+      "resposta": "Guarulhos"
+    },
+    {
+      "id": "MUS04",
+      "categoria": "Música",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quantas cordas tem um violão comum?",
+      "resposta": "6",
+      "opcoes": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "id": "MUS05",
+      "categoria": "Música",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual ritmo nasceu em Pernambuco e é dançado com sombrinha colorida?",
+      "opcoes": [
+        "Frevo",
+        "Samba",
+        "Forró",
+        "Axé"
+      ],
+      "resposta": "Frevo"
+    },
+    {
+      "id": "ART01",
+      "categoria": "Artes",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quem pintou a Mona Lisa?",
+      "opcoes": [
+        "Michelangelo",
+        "Leonardo da Vinci",
+        "Rafael",
+        "Van Gogh"
+      ],
+      "resposta": "Leonardo da Vinci"
+    },
+    {
+      "id": "ART02",
+      "categoria": "Artes",
+      "formato": "multipla",
+      "dificuldade": 2,
+      "pergunta": "Quem pintou o \"Abaporu\"?",
+      "opcoes": [
+        "Anita Malfatti",
+        "Tarsila do Amaral",
+        "Di Cavalcanti",
+        "Portinari"
+      ],
+      "resposta": "Tarsila do Amaral"
+    },
+    {
+      "id": "ART03",
+      "categoria": "Artes",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quem escreveu \"Dom Casmurro\"?",
+      "opcoes": [
+        "José de Alencar",
+        "Machado de Assis",
+        "Jorge Amado",
+        "Clarice Lispector"
+      ],
+      "resposta": "Machado de Assis"
+    },
+    {
+      "id": "ART04",
+      "categoria": "Artes",
+      "formato": "multipla",
+      "dificuldade": 3,
+      "pergunta": "Em que ano o Cristo Redentor foi inaugurado?",
+      "resposta": "1931",
+      "opcoes": [
+        "1908",
+        "1931",
+        "1950",
+        "1965"
+      ]
+    },
+    {
+      "id": "TEC01",
+      "categoria": "Tecnologia",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quem fundou a Microsoft com Paul Allen?",
+      "opcoes": [
+        "Steve Jobs",
+        "Bill Gates",
+        "Mark Zuckerberg",
+        "Elon Musk"
+      ],
+      "resposta": "Bill Gates"
+    },
+    {
+      "id": "TEC02",
+      "categoria": "Tecnologia",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quantos bits tem um byte?",
+      "resposta": "8",
+      "opcoes": [
+        "4",
+        "8",
+        "16",
+        "32"
+      ]
+    },
+    {
+      "id": "TEC03",
+      "categoria": "Tecnologia",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Em que ano foi lançado o primeiro iPhone?",
+      "resposta": "2007",
+      "opcoes": [
+        "2003",
+        "2007",
+        "2010",
+        "2012"
+      ]
+    },
+    {
+      "id": "TEC04",
+      "categoria": "Tecnologia",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual peça do computador é chamada de \"cérebro\"?",
+      "opcoes": [
+        "Memória RAM",
+        "Processador",
+        "Placa de vídeo",
+        "Fonte"
+      ],
+      "resposta": "Processador"
+    },
+    {
+      "id": "MUN01",
+      "categoria": "Mundo",
+      "formato": "multipla",
+      "dificuldade": 2,
+      "pergunta": "Qual é a capital da Austrália?",
+      "opcoes": [
+        "Sydney",
+        "Melbourne",
+        "Canberra",
+        "Perth"
+      ],
+      "resposta": "Canberra"
+    },
+    {
+      "id": "MUN02",
+      "categoria": "Mundo",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual é o maior oceano do mundo?",
+      "opcoes": [
+        "Atlântico",
+        "Índico",
+        "Pacífico",
+        "Ártico"
+      ],
+      "resposta": "Pacífico"
+    },
+    {
+      "id": "MUN03",
+      "categoria": "Mundo",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quantos estados tem o Brasil, sem contar o Distrito Federal?",
+      "resposta": "26",
+      "opcoes": [
+        "24",
+        "26",
+        "27",
+        "30"
+      ]
+    },
+    {
+      "id": "MUN04",
+      "categoria": "Mundo",
+      "formato": "multipla",
+      "dificuldade": 3,
+      "pergunta": "Qual a altura aproximada do Monte Everest?",
+      "resposta": "8.849 m",
+      "opcoes": [
+        "6.962 m",
+        "7.546 m",
+        "8.849 m",
+        "9.120 m"
+      ]
+    },
+    {
+      "id": "MUN05",
+      "categoria": "Mundo",
+      "formato": "multipla",
+      "dificuldade": 2,
+      "pergunta": "Qual país tem a maior população do mundo, segundo a ONU (2023)?",
+      "opcoes": [
+        "China",
+        "Índia",
+        "Estados Unidos",
+        "Indonésia"
+      ],
+      "resposta": "Índia"
+    },
+    {
+      "id": "MUN06",
+      "categoria": "Mundo",
+      "formato": "falsa",
+      "dificuldade": 1,
+      "pergunta": "Qual destas frases é falsa?",
+      "opcoes": [
+        "O Sol é uma estrela",
+        "A capital do Canadá é Toronto",
+        "O Brasil faz fronteira com a Argentina"
+      ],
+      "resposta": "A capital do Canadá é Toronto"
+    },
+    {
+      "id": "FUT07",
+      "categoria": "Futebol",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quantos jogadores cada time tem em campo numa partida oficial de futebol?",
+      "opcoes": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "resposta": "11"
+    },
+    {
+      "id": "FUT08",
+      "categoria": "Futebol",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual clube é conhecido como \"Mengão\"?",
+      "opcoes": [
+        "Fluminense",
+        "Flamengo",
+        "Vasco",
+        "Botafogo"
+      ],
+      "resposta": "Flamengo"
+    },
+    {
+      "id": "FUT09",
+      "categoria": "Futebol",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Em que país foi disputada a Copa do Mundo de 2014?",
+      "opcoes": [
+        "Brasil",
+        "Alemanha",
+        "Rússia",
+        "África do Sul"
+      ],
+      "resposta": "Brasil"
+    },
+    {
+      "id": "FUT10",
+      "categoria": "Futebol",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual jogador argentino é famoso pela \"mão de Deus\" na Copa de 1986?",
+      "opcoes": [
+        "Messi",
+        "Maradona",
+        "Batistuta",
+        "Riquelme"
+      ],
+      "resposta": "Maradona"
+    },
+    {
+      "id": "TV07",
+      "categoria": "TV e Novela",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Em \"Chaves\", onde o personagem Chaves costuma se esconder?",
+      "opcoes": [
+        "No armário",
+        "No barril",
+        "Debaixo da escada",
+        "Na fonte"
+      ],
+      "resposta": "No barril"
+    },
+    {
+      "id": "TV08",
+      "categoria": "TV e Novela",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual apresentador ficou famoso pelo bordão \"Quem quer dinheiro?\"",
+      "opcoes": [
+        "Gugu",
+        "Silvio Santos",
+        "Faustão",
+        "Raul Gil"
+      ],
+      "resposta": "Silvio Santos"
+    },
+    {
+      "id": "TV09",
+      "categoria": "TV e Novela",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual canal de TV foi fundado por Silvio Santos?",
+      "opcoes": [
+        "Globo",
+        "Record",
+        "SBT",
+        "Band"
+      ],
+      "resposta": "SBT"
+    },
+    {
+      "id": "TV10",
+      "categoria": "TV e Novela",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Como se chama o apresentador do BBB que comandou o programa de 2002 a 2016?",
+      "opcoes": [
+        "Tiago Leifert",
+        "Pedro Bial",
+        "Tadeu Schmidt",
+        "Marcos Mion"
+      ],
+      "resposta": "Pedro Bial"
+    },
+    {
+      "id": "GAM07",
+      "categoria": "Games",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual é o nome do ouriço azul mascote da Sega?",
+      "opcoes": [
+        "Sonic",
+        "Knuckles",
+        "Tails",
+        "Shadow"
+      ],
+      "resposta": "Sonic"
+    },
+    {
+      "id": "GAM08",
+      "categoria": "Games",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Em Pokémon, qual é o tipo do Pikachu?",
+      "opcoes": [
+        "Fogo",
+        "Água",
+        "Elétrico",
+        "Planta"
+      ],
+      "resposta": "Elétrico"
+    },
+    {
+      "id": "GAM09",
+      "categoria": "Games",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual empresa fabrica o console Xbox?",
+      "opcoes": [
+        "Sony",
+        "Nintendo",
+        "Microsoft",
+        "Sega"
+      ],
+      "resposta": "Microsoft"
+    },
+    {
+      "id": "GAM10",
+      "categoria": "Games",
+      "formato": "multipla",
+      "dificuldade": 2,
+      "pergunta": "Em \"Free Fire\", quantos jogadores começam uma partida clássica?",
+      "opcoes": [
+        "50",
+        "64",
+        "100",
+        "150"
+      ],
+      "resposta": "50"
+    },
+    {
+      "id": "NET06",
+      "categoria": "Internet e Memes",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual app ficou famoso pelos vídeos curtos de dancinha e é dono do \"For You\"?",
+      "opcoes": [
+        "Snapchat",
+        "TikTok",
+        "Vine",
+        "Kwai"
+      ],
+      "resposta": "TikTok"
+    },
+    {
+      "id": "NET07",
+      "categoria": "Internet e Memes",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual rede social da Meta é conhecida pelos \"stories\" e \"reels\"?",
+      "opcoes": [
+        "Instagram",
+        "TikTok",
+        "Snapchat",
+        "X"
+      ],
+      "resposta": "Instagram"
+    },
+    {
+      "id": "NET08",
+      "categoria": "Internet e Memes",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Como se chama a transmissão ao vivo no Instagram e em outras redes?",
+      "opcoes": [
+        "Story",
+        "Live",
+        "Reels",
+        "Feed"
+      ],
+      "resposta": "Live"
+    },
+    {
+      "id": "NET09",
+      "categoria": "Internet e Memes",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "O que significa a sigla \"kkkk\" nas conversas brasileiras?",
+      "opcoes": [
+        "Raiva",
+        "Risada",
+        "Tristeza",
+        "Sono"
+      ],
+      "resposta": "Risada"
+    },
+    {
+      "id": "NET10",
+      "categoria": "Internet e Memes",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual plataforma é mais usada para transmitir partidas de games ao vivo?",
+      "opcoes": [
+        "LinkedIn",
+        "Twitch",
+        "Pinterest",
+        "Tumblr"
+      ],
+      "resposta": "Twitch"
+    },
+    {
+      "id": "MUS06",
+      "categoria": "Música",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quem é conhecido como o \"Rei do Baião\"?",
+      "opcoes": [
+        "Luiz Gonzaga",
+        "Dominguinhos",
+        "Gilberto Gil",
+        "Alceu Valença"
+      ],
+      "resposta": "Luiz Gonzaga"
+    },
+    {
+      "id": "MUS07",
+      "categoria": "Música",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual cantora brasileira lançou o hit \"Envolver\"?",
+      "opcoes": [
+        "Ludmilla",
+        "Anitta",
+        "Pabllo Vittar",
+        "Iza"
+      ],
+      "resposta": "Anitta"
+    },
+    {
+      "id": "MUS08",
+      "categoria": "Música",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual banda britânica tinha John Lennon e Paul McCartney?",
+      "opcoes": [
+        "Rolling Stones",
+        "Queen",
+        "The Beatles",
+        "Oasis"
+      ],
+      "resposta": "The Beatles"
+    },
+    {
+      "id": "MUS09",
+      "categoria": "Música",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quem é chamado de \"Rei do Pop\"?",
+      "opcoes": [
+        "Elvis Presley",
+        "Michael Jackson",
+        "Prince",
+        "Freddie Mercury"
+      ],
+      "resposta": "Michael Jackson"
+    },
+    {
+      "id": "MUS10",
+      "categoria": "Música",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quem é chamado de \"Rei\" da música brasileira, cantor de \"Detalhes\"?",
+      "opcoes": [
+        "Roberto Carlos",
+        "Erasmo Carlos",
+        "Tim Maia",
+        "Wando"
+      ],
+      "resposta": "Roberto Carlos"
+    },
+    {
+      "id": "ART05",
+      "categoria": "Artes",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quem pintou \"A Noite Estrelada\"?",
+      "opcoes": [
+        "Monet",
+        "Van Gogh",
+        "Picasso",
+        "Dalí"
+      ],
+      "resposta": "Van Gogh"
+    },
+    {
+      "id": "ART06",
+      "categoria": "Artes",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quem escreveu \"O Pequeno Príncipe\"?",
+      "opcoes": [
+        "Júlio Verne",
+        "Antoine de Saint-Exupéry",
+        "Victor Hugo",
+        "Albert Camus"
+      ],
+      "resposta": "Antoine de Saint-Exupéry"
+    },
+    {
+      "id": "ART07",
+      "categoria": "Artes",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quem criou a Turma da Mônica?",
+      "opcoes": [
+        "Ziraldo",
+        "Mauricio de Sousa",
+        "Monteiro Lobato",
+        "Laerte"
+      ],
+      "resposta": "Mauricio de Sousa"
+    },
+    {
+      "id": "ART08",
+      "categoria": "Artes",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quem escreveu \"Romeu e Julieta\"?",
+      "opcoes": [
+        "Shakespeare",
+        "Cervantes",
+        "Dante",
+        "Molière"
+      ],
+      "resposta": "Shakespeare"
+    },
+    {
+      "id": "ART09",
+      "categoria": "Artes",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quem criou o Sítio do Picapau Amarelo?",
+      "opcoes": [
+        "Monteiro Lobato",
+        "Ziraldo",
+        "Ariano Suassuna",
+        "Jorge Amado"
+      ],
+      "resposta": "Monteiro Lobato"
+    },
+    {
+      "id": "ART10",
+      "categoria": "Artes",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quem escreveu \"O Auto da Compadecida\"?",
+      "opcoes": [
+        "Ariano Suassuna",
+        "Graciliano Ramos",
+        "Nelson Rodrigues",
+        "Jorge Amado"
+      ],
+      "resposta": "Ariano Suassuna"
+    },
+    {
+      "id": "TEC05",
+      "categoria": "Tecnologia",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual empresa criou o sistema Android?",
+      "opcoes": [
+        "Apple",
+        "Google",
+        "Microsoft",
+        "Samsung"
+      ],
+      "resposta": "Google"
+    },
+    {
+      "id": "TEC06",
+      "categoria": "Tecnologia",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "O que significa a sigla \"Wi-Fi\" na prática?",
+      "opcoes": [
+        "Rede sem fio",
+        "Cabo de rede",
+        "Tipo de bateria",
+        "Placa de vídeo"
+      ],
+      "resposta": "Rede sem fio"
+    },
+    {
+      "id": "TEC07",
+      "categoria": "Tecnologia",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quem fundou a Apple com Steve Wozniak?",
+      "opcoes": [
+        "Bill Gates",
+        "Steve Jobs",
+        "Jeff Bezos",
+        "Larry Page"
+      ],
+      "resposta": "Steve Jobs"
+    },
+    {
+      "id": "TEC08",
+      "categoria": "Tecnologia",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual destas é uma linguagem de programação?",
+      "opcoes": [
+        "HTML5",
+        "Python",
+        "JPEG",
+        "USB"
+      ],
+      "resposta": "Python"
+    },
+    {
+      "id": "TEC09",
+      "categoria": "Tecnologia",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual empresa é dona do WhatsApp?",
+      "opcoes": [
+        "Google",
+        "Meta",
+        "Microsoft",
+        "Apple"
+      ],
+      "resposta": "Meta"
+    },
+    {
+      "id": "TEC10",
+      "categoria": "Tecnologia",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Quantos bytes tem, aproximadamente, 1 kilobyte?",
+      "opcoes": [
+        "10",
+        "100",
+        "1.000",
+        "1.000.000"
+      ],
+      "resposta": "1.000"
+    },
+    {
+      "id": "MUN07",
+      "categoria": "Mundo",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual é o maior país do mundo em área?",
+      "opcoes": [
+        "China",
+        "Canadá",
+        "Rússia",
+        "Brasil"
+      ],
+      "resposta": "Rússia"
+    },
+    {
+      "id": "MUN08",
+      "categoria": "Mundo",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual é a capital do Japão?",
+      "opcoes": [
+        "Quioto",
+        "Tóquio",
+        "Osaka",
+        "Pequim"
+      ],
+      "resposta": "Tóquio"
+    },
+    {
+      "id": "MUN09",
+      "categoria": "Mundo",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Qual rio passa pela floresta amazônica e é um dos maiores do mundo?",
+      "opcoes": [
+        "Nilo",
+        "Amazonas",
+        "Mississippi",
+        "Paraná"
+      ],
+      "resposta": "Amazonas"
+    },
+    {
+      "id": "MUN10",
+      "categoria": "Mundo",
+      "formato": "multipla",
+      "dificuldade": 1,
+      "pergunta": "Em qual continente fica o Egito?",
+      "opcoes": [
+        "Ásia",
+        "Europa",
+        "África",
+        "Oceania"
+      ],
+      "resposta": "África"
+    }
+  ]
+}

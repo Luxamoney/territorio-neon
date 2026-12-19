@@ -1,6 +1,6 @@
 import Peer, { DataConnection, PeerOptions } from "peerjs";
 import { Relay, openRelay, topics } from "./relay";
-import { Action, Env, GameState, Question, apply, newGame, PlayerId } from "./rules";
+import { Action, DEFAULT_SETTINGS, Env, GameState, Question, Settings, apply, newGame, PlayerId } from "./rules";
 
 // O anfitrião guarda o estado oficial e aplica as ações; os convidados só enviam ações.
 export interface Session {
@@ -28,8 +28,8 @@ export function makeEnv(bank: Question[]): Env {
   return { now: Date.now(), bank, random: Math.random };
 }
 
-function makeHostCore(bank: Question[], myId: PlayerId) {
-  let state = newGame();
+function makeHostCore(bank: Question[], myId: PlayerId, settings: Settings = DEFAULT_SETTINGS) {
+  let state = newGame(settings);
   const listeners: ((s: GameState) => void)[] = [];
   const set = (s: GameState) => {
     if (s === state) return;
@@ -206,7 +206,7 @@ export function joinOnline(myId: PlayerId, name: string, code: string): Session 
 // Modo de teste num PC só: vários jogadores revezando no mesmo navegador.
 export function hostLocal(bank: Question[], names: string[]): Session & { setActor(id: PlayerId): void } {
   const ids = names.map((_, i) => `local-${i}`);
-  const core = makeHostCore(bank, ids[0]);
+  const core = makeHostCore(bank, ids[0], { ...DEFAULT_SETTINGS, hotseat: true });
   names.forEach((n, i) => core.handle(ids[i], { type: "join", id: ids[i], name: n }));
   let actor = ids[0];
   return {

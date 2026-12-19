@@ -11,6 +11,9 @@ export function mockState(bank: Question[], variant = ""): GameState {
   for (const [p, ids] of Object.entries(own)) for (const id of ids) s.tiles[id].owner = p;
   s.tiles[17].wall = true;
   s.tiles[10].shield = true;
+  s.tiles[10].defesas = 1;
+  s.tiles[5].defesas = 2;
+  s.tiles[22].defesas = 3;
   s.round = 6;
   s.order = ["p0", "p1", "p2", "p3"];
   s.turnIndex = 0;
@@ -37,16 +40,18 @@ export function mockState(bank: Question[], variant = ""): GameState {
     s.phase = { kind: "occupyQuestion", player: "p0", tile: 8, question: q, deadline: later, answers: { p2: { option: q.opcoes![0], at: 0 } } };
   } else if (variant === "duelo") {
     s.phase = { kind: "duel", attacker: "p0", defender: "p1", tile: 10, question: q, deadline: later, answers: {}, bestOf: 3, wins: { p0: 1, p1: 0 } };
+  } else if (variant === "assistir") {
+    s.phase = { kind: "duel", attacker: "p0", defender: "p1", tile: 10, question: q, deadline: later, answers: { p0: { option: q.opcoes![2], at: 0 } }, bestOf: 1, wins: {} };
   } else if (variant === "vs") {
     s.phase = { kind: "pickCategory", attacker: "p0", defender: "p1", tile: 10 };
   } else if (variant === "fim") {
     s.phase = {
       kind: "gameOver",
       ranking: [
-        { player: "p0", trophies: 7, tiles: 8, coins: 12, lobbyPoints: 10 },
-        { player: "p3", trophies: 5, tiles: 7, coins: 9, lobbyPoints: 6 },
-        { player: "p1", trophies: 4, tiles: 5, coins: 3, lobbyPoints: 3 },
-        { player: "p2", trophies: 1, tiles: 4, coins: 2, lobbyPoints: 1, title: "Banco do Rei" },
+        { player: "p0", trophies: 7, tiles: 8, coins: 12, minigameWins: 2, lobbyPoints: 10 },
+        { player: "p3", trophies: 5, tiles: 7, coins: 9, minigameWins: 2, lobbyPoints: 6 },
+        { player: "p1", trophies: 4, tiles: 5, coins: 3, minigameWins: 2, lobbyPoints: 3 },
+        { player: "p2", trophies: 1, tiles: 4, coins: 2, minigameWins: 2, lobbyPoints: 1, title: "Banco do Rei" },
       ],
     };
   }

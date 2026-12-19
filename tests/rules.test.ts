@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import bankJson from "../src/data/perguntas_lote3.json";
-import { Action, Env, GameState, POWER, Question, apply, attackCost, canReach, currentPlayer, hiddenOption, itemPrice, neighbors, newGame, trophiesOf } from "../src/rules";
+import bankJson from "../src/data/perguntas_lote4.json";
+import { Action, Env, GameState, POWER, Question, apply, attackCost, canReach, currentPlayer, hiddenOptions, itemPrice, neighbors, newGame, trophiesOf } from "../src/rules";
 
 const bank = (bankJson as { perguntas: Question[] }).perguntas;
 let clock = 0;
@@ -10,6 +10,12 @@ function setup(n = 2): GameState {
   let s = newGame();
   for (let i = 0; i < n; i++) s = apply(s, `p${i}`, { type: "join", id: `p${i}`, name: `J${i}` }, env());
   return apply(s, "p0", { type: "start" }, env());
+}
+
+// Defensor escolhe o 1º dos temas oferecidos.
+function pickDef(s: GameState): GameState {
+  const ph = s.phase as { kind: string; defender: string; themes: string[] };
+  return apply(s, ph.defender, { type: "pickCategory", category: ph.themes[0] }, env());
 }
 
 function skipResult(s: GameState): GameState {
@@ -33,6 +39,7 @@ describe("regras", () => {
     const target = s.tiles.find((t) => !t.owner && Math.abs(t.row - base.row) + Math.abs(t.col - base.col) === 1)!;
     const coins = s.players.find((p) => p.id === me)!.coins;
     s = apply(s, me, { type: "occupy", tile: target.id }, env());
+    s = apply(s, me, { type: "pickTheme", category: (s.phase as { themes: string[] }).themes[1] }, env());
     const q = (s.phase as { question: Question }).question;
     const right = String(q.resposta);
     const wrong = q.opcoes!.find((o) => o !== right)!;
@@ -124,7 +131,7 @@ describe("regras", () => {
 
   function duelSetup() {
     let s = setup(2);
-    s.round = 4;
+    s.round = 2;
     const [a, d] = s.order;
     return { s, a, d };
   }
@@ -135,7 +142,7 @@ describe("regras", () => {
     s.players.find((p) => p.id === a)!.hand = ["ladrao", "ladrao"];
     let t = apply(s, a, { type: "playCard", index: 0, player: d }, env());
     expect(t.phase.kind).toBe("pickCategory");
-    t = apply(t, d, { type: "pickCategory", category: "Games" }, env());
+    t = pickDef(t);
     const q = (t.phase as { question: Question }).question;
     const wrong = q.opcoes!.find((o) => o !== String(q.resposta))!;
     const tie = apply(apply(t, a, { type: "answer", option: String(q.resposta) }, env()), d, { type: "answer", option: String(q.resposta) }, env());
@@ -184,11 +191,12 @@ describe("regras", () => {
     expect(attackCost(s, holoTile)).toBe(s.settings.attackCost + 3);
     // Distrito Chip: some uma errada
     const q = { id: "x", categoria: "c", formato: "m", pergunta: "?", opcoes: ["a", "b", "c", "d"], resposta: "c" };
-    expect(hiddenOption(s, a, q)).toBeNull();
+    expect(hiddenOptions(s, a, q)).toEqual([]);
     dominate(s, a, POWER.chip);
-    const hid = hiddenOption(s, a, q);
-    expect(["a", "b", "d"]).toContain(hid);
-    expect(hiddenOption(s, a, q)).toBe(hid);
+    const hid = hiddenOptions(s, a, q);
+    expect(hid.length).toBe(1);
+    expect(["a", "b", "d"]).toContain(hid[0]);
+    expect(hiddenOptions(s, a, q)).toEqual(hid);
     // Porto Laser: alcança terreno inimigo a 2 casas
     for (const t of s.tiles) t.owner = null;
     dominate(s, a, POWER.laser);
@@ -220,12 +228,12 @@ describe("regras", () => {
 
   it("duelo: os dois acertam, empate é da defesa", () => {
     let s = setup(2);
-    s.round = 4;
+    s.round = 2;
     const [a, d] = s.order;
     const target = s.tiles.find((t) => t.owner === d)!;
     neighbors(target, s.tiles)[0].owner = a;
     s = apply(s, a, { type: "attack", tile: target.id }, env());
-    s = apply(s, d, { type: "pickCategory", category: "Mundo" }, env());
+    s = pickDef(s);
     const q = (s.phase as { question: Question }).question;
     s = apply(s, d, { type: "answer", option: String(q.resposta) }, env());
     clock += 3000;
@@ -235,14 +243,14 @@ describe("regras", () => {
 
   it("duelo: ninguém acerta, defensor vence; atacante vence se acerta", () => {
     let s = setup(2);
-    s.round = 4;
+    s.round = 2;
     const [a, d] = s.order;
     s.tiles[1].owner = a;
     s.tiles[2].owner = d;
     s.players.forEach((p) => (p.coins = 20));
     s = apply(s, a, { type: "attack", tile: 2 }, env());
     expect(s.phase.kind).toBe("pickCategory");
-    s = apply(s, d, { type: "pickCategory", category: "Games" }, env());
+    s = pickDef(s);
     expect(s.phase.kind).toBe("duel");
     const q = (s.phase as { question: Question }).question;
     const wrong = q.opcoes!.find((o) => o !== String(q.resposta))!;
@@ -265,13 +273,14 @@ describe("regras", () => {
 
   it("defensor que demora tem o tema sorteado", () => {
     let s = setup(2);
-    s.round = 4;
+    s.round = 2;
     const [a, d] = s.order;
     const target = s.tiles.find((t) => t.owner === d)!;
     neighbors(target, s.tiles)[0].owner = a;
     s = apply(s, a, { type: "attack", tile: target.id }, env());
     expect(s.phase.kind).toBe("pickCategory");
-    clock += 13_000;
+    expect((s.phase as { themes: string[] }).themes.length).toBe(6);
+    clock += 31_000;
     s = apply(s, a, { type: "tick" }, env());
     expect(s.phase.kind).toBe("duel");
   });
@@ -292,7 +301,8 @@ describe("regras", () => {
       const base = s.tiles.find((t) => t.owner === me)!;
       const free = neighbors(base, s.tiles).find((t) => !t.owner) ?? s.tiles.find((t) => !t.owner)!;
       s.players.find((p) => p.id === me)!.cartographer = true;
-      const t = apply(s, me, { type: "occupy", tile: free.id }, env());
+      let t = apply(s, me, { type: "occupy", tile: free.id }, env());
+      t = apply(t, me, { type: "pickTheme", category: (t.phase as { themes: string[] }).themes[0] }, env());
       const q = (t.phase as { question: Question }).question;
       expect(seen.has(q.id)).toBe(false);
       seen.add(q.id);
@@ -316,7 +326,12 @@ describe("regras", () => {
         const opts = acts(id, s);
         const next = apply(s, id, opts[Math.floor(Math.random() * opts.length)], env());
         s = next === s ? apply(s, id, { type: "pass" }, env()) : next;
-      } else if (ph.kind === "pickCategory") s = apply(s, ph.defender, { type: "pickCategory", category: "Mundo" }, env());
+      } else if (ph.kind === "pickCategory") s = pickDef(s);
+      else if (ph.kind === "occupyPick") s = apply(s, ph.player, { type: "pickTheme", category: ph.themes[2] }, env());
+      else if (ph.kind === "minigame") {
+        clock = Math.max(clock, ph.startAt);
+        for (const p of s.players) if (s.phase.kind === "minigame") s = apply(s, p.id, { type: "mgScore", score: Math.floor(Math.random() * 300) }, env());
+      }
       else if (ph.kind === "duel") {
         s = apply(s, ph.attacker, { type: "answer", option: ph.question.opcoes![0] }, env());
         if (s.phase.kind === "duel") s = apply(s, ph.defender, { type: "answer", option: ph.question.opcoes![1] }, env());
@@ -329,6 +344,175 @@ describe("regras", () => {
     const r = (s.phase as { ranking: { lobbyPoints: number; title?: string }[] }).ranking;
     expect(r.map((x) => x.lobbyPoints)).toEqual([10, 6, 3, 1]);
     expect(r[3].title).toBe("Banco do Rei");
+    const wins = (s.phase as { ranking: { minigameWins: number }[] }).ranking.reduce((t, x) => t + x.minigameWins, 0);
+    expect(wins).toBeGreaterThanOrEqual(10);
+  });
+
+  // ---------- Pedidos do Victor (19/12) ----------
+
+  function attackSetup() {
+    let s = setup(2);
+    s.round = 2;
+    const [a, d] = s.order;
+    const target = s.tiles.find((t) => t.owner === d)!;
+    neighbors(target, s.tiles)[0].owner = a;
+    s.players.forEach((p) => (p.coins = 50));
+    return { s, a, d, target };
+  }
+  function duelOnce(s: GameState, a: string, d: string, attackerWins: boolean, tile: number): GameState {
+    s = apply(s, a, { type: "attack", tile }, env());
+    s = pickDef(s);
+    const q = (s.phase as { question: Question }).question;
+    const right = String(q.resposta);
+    const wrong = q.opcoes!.find((o) => o !== right)!;
+    s = apply(s, a, { type: "answer", option: attackerWins ? right : wrong }, env());
+    return apply(s, d, { type: "answer", option: attackerWins ? wrong : right }, env());
+  }
+  // Volta para a vez do atacante numa rodada nova (pula o resto como se fosse outra rodada).
+  function againNextRound(s: GameState, a: string): GameState {
+    s = structuredClone(s);
+    s.round++;
+    s.phase = { kind: "turn" };
+    s.turnIndex = s.order.indexOf(a);
+    return s;
+  }
+
+  it("ataque liberado na 2ª rodada (bloqueado na 1ª)", () => {
+    const { s, a, target } = attackSetup();
+    s.round = 1;
+    expect(apply(s, a, { type: "attack", tile: target.id }, env())).toBe(s);
+    s.round = 2;
+    expect(apply(s, a, { type: "attack", tile: target.id }, env()).phase.kind).toBe("pickCategory");
+  });
+
+  it("sem escudo pós-defesa: pode atacar de novo; prédio quebra e 2ª defesa dá troféu", () => {
+    let { s, a, d, target } = attackSetup();
+    s = duelOnce(s, a, d, false, target.id);
+    expect(s.tiles[target.id].defesas).toBe(1);
+    expect(trophiesOf(s, d)).toBe(0);
+    // Mesma rodada: defende de novo, mas só conta 1 defesa por rodada.
+    s = againNextRound(s, a);
+    s.round--;
+    s = duelOnce(s, a, d, false, target.id);
+    expect(s.tiles[target.id].defesas).toBe(1);
+    s = againNextRound(s, a);
+    s = duelOnce(s, a, d, false, target.id);
+    expect(s.tiles[target.id].defesas).toBe(2);
+    expect(trophiesOf(s, d)).toBe(1);
+  });
+
+  it("quem toma terreno com 3+ defesas ganha troféu de recompensa; Seguro paga 6", () => {
+    let { s, a, d, target } = attackSetup();
+    s.tiles[target.id].defesas = 3;
+    s.players.find((p) => p.id === d)!.insured = true;
+    const before = s.players.find((p) => p.id === d)!.coins;
+    s = duelOnce(s, a, d, true, target.id);
+    expect(s.tiles[target.id].owner).toBe(a);
+    expect(s.tiles[target.id].defesas).toBe(0);
+    expect(trophiesOf(s, a)).toBe(1);
+    expect(s.players.find((p) => p.id === d)!.coins).toBe(before - 1 + 6);
+  });
+
+  it("terreno livre: escolhe 1 entre 3 temas e a pergunta é desse tema; demora = sorteio", () => {
+    let s = setup(2);
+    const me = currentPlayer(s)!;
+    const base = s.tiles.find((t) => t.owner === me)!;
+    const free = neighbors(base, s.tiles).find((t) => !t.owner)!;
+    s = apply(s, me, { type: "occupy", tile: free.id }, env());
+    expect(s.phase.kind).toBe("occupyPick");
+    const themes = (s.phase as { themes: string[] }).themes;
+    expect(new Set(themes).size).toBe(3);
+    expect(apply(s, me, { type: "pickTheme", category: "Tema que não existe" }, env())).toBe(s);
+    const other = s.order.find((id) => id !== me)!;
+    expect(apply(s, other, { type: "pickTheme", category: themes[0] }, env())).toBe(s);
+    const t = apply(s, me, { type: "pickTheme", category: themes[2] }, env());
+    expect((t.phase as { question: Question }).question.categoria).toBe(themes[2]);
+    clock += 31_000;
+    const u = apply(s, me, { type: "tick" }, env());
+    expect(u.phase.kind).toBe("occupyQuestion");
+    expect(themes).toContain((u.phase as { question: Question }).question.categoria);
+  });
+
+  function toMinigame(n = 3): GameState {
+    let s = setup(n);
+    for (let i = 0; i < n; i++) {
+      s = apply(s, currentPlayer(s)!, { type: "pass" }, env());
+      s = skipResult(s);
+    }
+    return s;
+  }
+
+  it("minigame no fim de cada rodada: 1º ganha troféu, 2º 4 moedas, 3º 2 moedas; Overclock x1,25", () => {
+    let s = toMinigame(3);
+    expect(s.phase.kind).toBe("minigame");
+    const ph = s.phase as { startAt: number };
+    const [x, y, z] = s.players.map((p) => p.id);
+    expect(apply(s, x, { type: "mgScore", score: 100 }, env())).toBe(s); // antes de começar
+    clock = ph.startAt;
+    s.players.find((p) => p.id === z)!.overclock = true;
+    const c = s.players.map((p) => p.coins);
+    s = apply(s, x, { type: "mgScore", score: 100 }, env());
+    s = apply(s, y, { type: "mgScore", score: 50 }, env());
+    s = apply(s, z, { type: "mgScore", score: 90 }, env()); // 90 x 1,25 = 112
+    expect(s.phase.kind).toBe("result");
+    expect(trophiesOf(s, z)).toBe(1);
+    expect(s.players.find((p) => p.id === z)!.minigameWins).toBe(1);
+    expect(s.players[0].coins - c[0]).toBe(4);
+    expect(s.players[1].coins - c[1]).toBe(2);
+    expect(s.players.find((p) => p.id === z)!.overclock).toBe(false);
+    s = skipResult(s);
+    clock += 7000; // resultado do minigame fica 9 s
+    s = apply(s, "p0", { type: "tick" }, env());
+    expect(s.round).toBe(2);
+    expect(s.phase.kind).toBe("turn");
+  });
+
+  it("minigame: quem não manda pontuação fica com 0 quando o tempo acaba; gira sem repetir", () => {
+    const seen: string[] = [];
+    let s = toMinigame(2);
+    for (let r = 0; r < 6; r++) {
+      const ph = s.phase as { kind: string; game: string; deadline: number; startAt: number };
+      expect(ph.kind).toBe("minigame");
+      seen.push(ph.game);
+      clock = ph.startAt;
+      s = apply(s, "p0", { type: "mgScore", score: 10 }, env());
+      clock = ph.deadline + 1;
+      s = apply(s, "p0", { type: "tick" }, env());
+      expect(s.phase.kind).toBe("result");
+      s = skipResult(s);
+      clock += 7000;
+      s = apply(s, "p0", { type: "tick" }, env());
+      for (let i = 0; i < 2; i++) {
+        s = apply(s, currentPlayer(s)!, { type: "pass" }, env());
+        s = skipResult(s);
+      }
+    }
+    expect(new Set(seen).size).toBe(6);
+    expect(s.players.find((p) => p.id === "p0")!.minigameWins).toBe(6);
+  });
+
+  it("cartas novas: Dica, Imposto, Sabotagem, Hacker de Loja", () => {
+    const { s, a, d, target } = attackSetup();
+    const P = (st: GameState, id: string) => st.players.find((p) => p.id === id)!;
+    P(s, a).hand = ["dica", "imposto", "sabotagem", "hackerLoja"];
+    s.tiles[target.id].wall = true;
+    s.tiles[target.id].shield = true;
+    s.players.forEach((p) => (p.coins = 10));
+    P(s, a).coins = 3;
+    dominate(s, a, POWER.circuito);
+    let t = apply(s, a, { type: "playCard", index: 0 }, env());
+    expect(P(t, a).hint).toBe(true);
+    const q = { id: "y", categoria: "c", formato: "m", pergunta: "?", opcoes: ["a", "b", "c", "d"], resposta: "b" };
+    expect(hiddenOptions(t, a, q).length).toBe(2);
+    expect(hiddenOptions(t, a, q)).not.toContain("b");
+    t = apply(t, a, { type: "playCard", index: 0 }, env()); // imposto
+    expect(P(t, a).coins).toBe(5);
+    expect(P(t, d).coins).toBe(8);
+    const u = structuredClone(t);
+    u.players.find((p) => p.id === a)!.cardsPlayed = 0;
+    const v = apply(u, a, { type: "playCard", index: 0, tile: target.id }, env()); // sabotagem
+    expect(v.tiles[target.id].wall).toBe(false);
+    expect(v.tiles[target.id].shield).toBe(false);
   });
 });
 

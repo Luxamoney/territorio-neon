@@ -1,0 +1,56 @@
+{
+  "versao": "lote1-rascunho",
+  "nota": "Primeiro lote, escrito à mão. Formatos inspirados em Quest (Grow: apostar fichas no tema), War e Tavernia (pergunta numérica para todos). Revisar antes de usar.",
+  "categorias": ["Futebol", "TV e Novela", "Games", "Internet e Memes", "Música", "Artes", "Tecnologia", "Mundo"],
+  "perguntas": [
+    {"id":"FUT01","categoria":"Futebol","formato":"multipla","dificuldade":1,"pergunta":"Qual seleção ganhou mais Copas do Mundo masculinas?","opcoes":["Brasil","Alemanha","Itália","Argentina"],"resposta":"Brasil"},
+    {"id":"FUT02","categoria":"Futebol","formato":"multipla","dificuldade":1,"pergunta":"Em que ano o Brasil conquistou o pentacampeonato?","opcoes":["1994","1998","2002","2006"],"resposta":"2002"},
+    {"id":"FUT03","categoria":"Futebol","formato":"multipla","dificuldade":1,"pergunta":"Qual clube é chamado de \"Timão\"?","opcoes":["Palmeiras","Corinthians","Santos","Grêmio"],"resposta":"Corinthians"},
+    {"id":"FUT04","categoria":"Futebol","formato":"multipla","dificuldade":1,"pergunta":"Em qual clube brasileiro Pelé jogou a maior parte da carreira?","opcoes":["Santos","Flamengo","São Paulo","Botafogo"],"resposta":"Santos"},
+    {"id":"FUT05","categoria":"Futebol","formato":"numerica","dificuldade":1,"pergunta":"Em que ano aconteceu o 7 a 1 da Alemanha sobre o Brasil?","resposta":2014},
+    {"id":"FUT06","categoria":"Futebol","formato":"ordem","dificuldade":2,"pergunta":"Coloque os títulos mundiais do Brasil do mais antigo ao mais recente","itens":["Primeira Copa, na Suécia","Tri, no México","Tetra, nos Estados Unidos","Penta, na Coreia e no Japão"],"resposta":["Primeira Copa, na Suécia","Tri, no México","Tetra, nos Estados Unidos","Penta, na Coreia e no Japão"]},
+
+    {"id":"TV01","categoria":"TV e Novela","formato":"multipla","dificuldade":1,"pergunta":"Qual emissora exibe o Jornal Nacional?","opcoes":["SBT","Record","Globo","Band"],"resposta":"Globo"},
+    {"id":"TV02","categoria":"TV e Novela","formato":"multipla","dificuldade":1,"pergunta":"A série \"Chaves\" foi criada em qual país?","opcoes":["Espanha","México","Argentina","Colômbia"],"resposta":"México"},
+    {"id":"TV03","categoria":"TV e Novela","formato":"multipla","dificuldade":2,"pergunta":"Qual é o nome da vilã de \"Avenida Brasil\"?","opcoes":["Nazaré","Carminha","Odete Roitman","Flora"],"resposta":"Carminha"},
+    {"id":"TV04","categoria":"TV e Novela","formato":"multipla","dificuldade":2,"pergunta":"Odete Roitman é a vilã de qual novela?","opcoes":["Vale Tudo","Senhora do Destino","A Favorita","Avenida Brasil"],"resposta":"Vale Tudo"},
+    {"id":"TV05","categoria":"TV e Novela","formato":"numerica","dificuldade":2,"pergunta":"Em que ano estreou o primeiro Big Brother Brasil?","resposta":2002},
+    {"id":"TV06","categoria":"TV e Novela","formato":"multipla","dificuldade":1,"pergunta":"Quem comandou o \"Domingão\" na Globo de 1989 a 2021?","opcoes":["Gugu","Faustão","Luciano Huck","Silvio Santos"],"resposta":"Faustão"},
+
+    {"id":"GAM01","categoria":"Games","formato":"multipla","dificuldade":1,"pergunta":"Qual empresa criou o personagem Mario?","opcoes":["Sega","Sony","Nintendo","Capcom"],"resposta":"Nintendo"},
+    {"id":"GAM02","categoria":"Games","formato":"multipla","dificuldade":1,"pergunta":"Em Minecraft, qual criatura verde explode quando chega perto?","opcoes":["Zumbi","Creeper","Enderman","Slime"],"resposta":"Creeper"},
+    {"id":"GAM03","categoria":"Games","formato":"multipla","dificuldade":1,"pergunta":"Qual é o nome do herói de \"The Legend of Zelda\"?","opcoes":["Zelda","Link","Ganon","Navi"],"resposta":"Link"},
+    {"id":"GAM04","categoria":"Games","formato":"multipla","dificuldade":1,"pergunta":"Em Among Us, como se chama quem sabota a nave?","opcoes":["Traidor","Impostor","Espião","Sabotador"],"resposta":"Impostor"},
+    {"id":"GAM05","categoria":"Games","formato":"numerica","dificuldade":2,"pergunta":"Em que ano o primeiro PlayStation foi lançado no Japão?","resposta":1994},
+    {"id":"GAM06","categoria":"Games","formato":"ordem","dificuldade":2,"pergunta":"Ordene pelo ano de lançamento, do mais antigo ao mais novo","itens":["Pong","Super Mario Bros.","Minecraft","Fortnite"],"resposta":["Pong","Super Mario Bros.","Minecraft","Fortnite"]},
+
+    {"id":"NET01","categoria":"Internet e Memes","formato":"multipla","dificuldade":1,"pergunta":"Qual rede social tinha um passarinho azul como logo antes de virar X?","opcoes":["Facebook","Twitter","Instagram","Orkut"],"resposta":"Twitter"},
+    {"id":"NET02","categoria":"Internet e Memes","formato":"multipla","dificuldade":2,"pergunta":"O meme \"Nazaré confusa\" mostra qual atriz?","opcoes":["Renata Sorrah","Regina Duarte","Glória Pires","Susana Vieira"],"resposta":"Renata Sorrah"},
+    {"id":"NET03","categoria":"Internet e Memes","formato":"multipla","dificuldade":1,"pergunta":"Qual música é usada no \"Rickroll\"?","opcoes":["Take On Me","Never Gonna Give You Up","Africa","Billie Jean"],"resposta":"Never Gonna Give You Up"},
+    {"id":"NET04","categoria":"Internet e Memes","formato":"numerica","dificuldade":2,"pergunta":"Em que ano o YouTube foi criado?","resposta":2005},
+    {"id":"NET05","categoria":"Internet e Memes","formato":"multipla","dificuldade":1,"pergunta":"Qual rede social brasileira mais famosa dos anos 2000 tinha \"comunidades\" e \"depoimentos\"?","opcoes":["Orkut","MySpace","Fotolog","MSN"],"resposta":"Orkut"},
+
+    {"id":"MUS01","categoria":"Música","formato":"multipla","dificuldade":1,"pergunta":"Quem compôs \"Garota de Ipanema\" com Vinicius de Moraes?","opcoes":["Tom Jobim","Chico Buarque","Caetano Veloso","João Gilberto"],"resposta":"Tom Jobim"},
+    {"id":"MUS02","categoria":"Música","formato":"multipla","dificuldade":1,"pergunta":"Quem é conhecida como \"Rainha dos Baixinhos\"?","opcoes":["Angélica","Eliana","Xuxa","Mara Maravilha"],"resposta":"Xuxa"},
+    {"id":"MUS03","categoria":"Música","formato":"multipla","dificuldade":2,"pergunta":"De qual cidade eram os Mamonas Assassinas?","opcoes":["Guarulhos","Campinas","Santos","Osasco"],"resposta":"Guarulhos"},
+    {"id":"MUS04","categoria":"Música","formato":"numerica","dificuldade":1,"pergunta":"Quantas cordas tem um violão comum?","resposta":6},
+    {"id":"MUS05","categoria":"Música","formato":"multipla","dificuldade":1,"pergunta":"Qual ritmo é a base dos desfiles das escolas de samba?","opcoes":["Frevo","Samba","Forró","Axé"],"resposta":"Samba"},
+
+    {"id":"ART01","categoria":"Artes","formato":"multipla","dificuldade":1,"pergunta":"Quem pintou a Mona Lisa?","opcoes":["Michelangelo","Leonardo da Vinci","Rafael","Van Gogh"],"resposta":"Leonardo da Vinci"},
+    {"id":"ART02","categoria":"Artes","formato":"multipla","dificuldade":2,"pergunta":"Quem pintou o \"Abaporu\"?","opcoes":["Anita Malfatti","Tarsila do Amaral","Di Cavalcanti","Portinari"],"resposta":"Tarsila do Amaral"},
+    {"id":"ART03","categoria":"Artes","formato":"multipla","dificuldade":1,"pergunta":"Quem escreveu \"Dom Casmurro\"?","opcoes":["José de Alencar","Machado de Assis","Jorge Amado","Clarice Lispector"],"resposta":"Machado de Assis"},
+    {"id":"ART04","categoria":"Artes","formato":"numerica","dificuldade":3,"pergunta":"Em que ano o Cristo Redentor foi inaugurado?","resposta":1931},
+
+    {"id":"TEC01","categoria":"Tecnologia","formato":"multipla","dificuldade":1,"pergunta":"Quem fundou a Microsoft com Paul Allen?","opcoes":["Steve Jobs","Bill Gates","Mark Zuckerberg","Elon Musk"],"resposta":"Bill Gates"},
+    {"id":"TEC02","categoria":"Tecnologia","formato":"numerica","dificuldade":1,"pergunta":"Quantos bits tem um byte?","resposta":8},
+    {"id":"TEC03","categoria":"Tecnologia","formato":"numerica","dificuldade":1,"pergunta":"Em que ano foi lançado o primeiro iPhone?","resposta":2007},
+    {"id":"TEC04","categoria":"Tecnologia","formato":"multipla","dificuldade":1,"pergunta":"Qual peça do computador é chamada de \"cérebro\"?","opcoes":["Memória RAM","Processador","Placa de vídeo","Fonte"],"resposta":"Processador"},
+
+    {"id":"MUN01","categoria":"Mundo","formato":"multipla","dificuldade":2,"pergunta":"Qual é a capital da Austrália?","opcoes":["Sydney","Melbourne","Canberra","Perth"],"resposta":"Canberra"},
+    {"id":"MUN02","categoria":"Mundo","formato":"multipla","dificuldade":1,"pergunta":"Qual é o maior oceano do mundo?","opcoes":["Atlântico","Índico","Pacífico","Ártico"],"resposta":"Pacífico"},
+    {"id":"MUN03","categoria":"Mundo","formato":"numerica","dificuldade":1,"pergunta":"Quantos estados tem o Brasil, sem contar o Distrito Federal?","resposta":26},
+    {"id":"MUN04","categoria":"Mundo","formato":"numerica","dificuldade":3,"pergunta":"Qual a altura do Monte Everest, em metros?","resposta":8849},
+    {"id":"MUN05","categoria":"Mundo","formato":"ordem","dificuldade":2,"pergunta":"Ordene pela população, do maior para o menor","itens":["Índia","China","Estados Unidos","Brasil"],"resposta":["Índia","China","Estados Unidos","Brasil"]},
+    {"id":"MUN06","categoria":"Mundo","formato":"falsa","dificuldade":1,"pergunta":"Qual destas frases é falsa?","opcoes":["O Sol é uma estrela","A capital do Canadá é Toronto","O Brasil faz fronteira com a Argentina"],"resposta":"A capital do Canadá é Toronto"}
+  ]
+}
