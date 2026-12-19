@@ -146,7 +146,7 @@ export const DEFAULT_SETTINGS: Settings = {
   trophyBasePrice: 15,
   trophyPriceStep: 5,
   attackFromRound: 4,
-  answerSeconds: 15,
+  answerSeconds: 30,
   regionCrownTrophies: 2,
   cardSellPrice: 2,
   handLimit: 3,

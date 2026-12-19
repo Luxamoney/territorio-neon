@@ -1,7 +1,7 @@
 {
   "name": "territorio-neon",
   "version": "1.0.0",
-  "description": "Jogo de tabuleiro de festa com trivia para jogar com os amigos no navegador",
+  "description": "",
   "main": "index.js",
   "scripts": {
     "test": "vitest run",
@@ -19,6 +19,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "mqtt": "^5.18.0",
     "peerjs": "^1.5.5"
   },
   "type": "module"
